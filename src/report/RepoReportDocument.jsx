@@ -20,7 +20,11 @@ export function RepoReportDocument({ model, t, locale, meta }) {
 
   return (
     <Document title={`${t('report.repo.title')} — ${header.fullName}`} author={theme.productName} creator={theme.productName}>
-      {/* One flowing page run: sections follow each other and break only when they must (rows and charts never split) */}
+      {/* One flowing page run: sections follow each other and break only when they must (rows and charts never split).
+          The parts below (and Section) return fragments, not a grouping <View>: when a container starts so low that
+          not even its first child fits, react-pdf (layout splitNodes) looks only at that container's earlier children
+          to decide whether the page is empty, finds none and keeps the whole block on the page, drawn over the footer
+          (v3.31.0, "Dinâmica de Revisão" at the foot of page 1). Rows, charts and bar lists are the only <View>s. */}
       <ReportPage title={t('report.repo.title')} subtitle={subtitle} footer={footer}>
         <Summary />
         <Process />
@@ -36,7 +40,7 @@ export function RepoReportDocument({ model, t, locale, meta }) {
   function Summary() {
     const issues = cards.volume.find((c) => c.id === 'openIssues');
     return (
-      <View>
+      <>
         <Text style={{ fontSize: 16, fontWeight: 700, color: theme.navy }}>{header.fullName}</Text>
         <Text style={[s.p, { marginTop: 3 }]}>{header.description}</Text>
         <Text style={[s.muted, { marginTop: 4, fontSize: 8 }]}>
@@ -77,7 +81,7 @@ export function RepoReportDocument({ model, t, locale, meta }) {
           </Section>
           <MaturityBlock />
         </Section>
-      </View>
+      </>
     );
   }
 
@@ -88,7 +92,7 @@ export function RepoReportDocument({ model, t, locale, meta }) {
         <Checklist items={m.detectors} />
         {m.detectors.filter((d) => d.note).map((d) => <Text key={d.label} style={[s.muted, { fontSize: 7.5 }]}>{`${d.label}: ${d.note}`}</Text>)}
         <StatRow title={m.codeReview.text} value="" sub={m.codeReview.detail} />
-        {m.alert && <Text style={[s.p, { marginTop: 3 }]}>{`${m.alert.title}: ${m.alert.message}`}</Text>}
+        {m.alert && <Text style={[s.p, { marginTop: 3, marginBottom: 4 }]}>{`${m.alert.title}: ${m.alert.message}`}</Text>}
         <StatRow title={m.zombies.text} value="" sub={m.zombies.detail} />
       </Section>
     );
@@ -96,10 +100,10 @@ export function RepoReportDocument({ model, t, locale, meta }) {
 
   function Process() {
     return (
-      <View>
+      <>
         <Section title={t('app.reviewDynamics')}>{cards.review.map(stat)}</Section>
         <Section title={t('app.projectPractices')}>{cards.practices.map(stat)}</Section>
-      </View>
+      </>
     );
   }
 
@@ -107,7 +111,7 @@ export function RepoReportDocument({ model, t, locale, meta }) {
     const bus = model.bus;
     const c = model.contributors;
     return (
-      <View>
+      <>
         {bus && (
           <Section title={t('busFactor.sectionTitle')} note={bus.scope}>
             <Text style={{ fontSize: 14, fontWeight: 700 }}>{`${t('busFactor.title')}: ${bus.value} · ${bus.risk}`}</Text>
@@ -131,7 +135,7 @@ export function RepoReportDocument({ model, t, locale, meta }) {
           )}
           {c.more > 0 && <Text style={[s.muted, { fontSize: 8 }]}>{t('report.repo.moreContributors', { count: c.more })}</Text>}
         </Section>
-      </View>
+      </>
     );
   }
 
@@ -139,7 +143,7 @@ export function RepoReportDocument({ model, t, locale, meta }) {
     const a = model.activity;
     const w = model.weekdays;
     return (
-      <View>
+      <>
         <Section title={a.title} note={t('charts.commitActivity.tooltip')}>
           {a.unavailable ? <Text style={s.muted}>{a.unavailable}</Text> : <ColumnChart values={a.values} labels={a.labels} />}
         </Section>
@@ -151,7 +155,7 @@ export function RepoReportDocument({ model, t, locale, meta }) {
             ? <CompareBars items={model.languages.map((l) => ({ key: l.language, label: l.language, value: l.percentage, text: `${l.percentage}%` }))} max={100} median={null} />
             : <Text style={s.muted}>N/A</Text>}
         </Section>
-      </View>
+      </>
     );
   }
 
@@ -159,7 +163,7 @@ export function RepoReportDocument({ model, t, locale, meta }) {
     const ai = model.ai;
     if (ai.unavailable) return <Text style={s.p}>{ai.unavailable}</Text>;
     return (
-      <View>
+      <>
         {ai.notes.length > 0 && <Bullets lines={ai.notes} style={s.muted} />}
         <Section title={t('aiProcess.toolsTitle')}><Bullets lines={ai.tools} /></Section>
         <Section title={t('aiProcess.depth.title')}>{ai.depth.length ? <Bullets lines={ai.depth} /> : <Text style={s.muted}>N/A</Text>}</Section>
@@ -178,14 +182,14 @@ export function RepoReportDocument({ model, t, locale, meta }) {
           {ai.badge.criteria.length > 0 && <Bullets lines={ai.badge.criteria} />}
         </Section>
         <Text style={[s.muted, { fontSize: 8, marginTop: 6 }]}>{ai.lowerBound}</Text>
-      </View>
+      </>
     );
   }
 
   function Recent() {
     const r = model.recent;
     return (
-      <View>
+      <>
         <Section title={t('activity.sections.commits')}>
           {r.commitsNote && <Text style={s.muted}>{r.commitsNote}</Text>}
           {r.commits?.map((c, i) => (
@@ -206,18 +210,18 @@ export function RepoReportDocument({ model, t, locale, meta }) {
             </View>
           ))}
         </Section>
-      </View>
+      </>
     );
   }
 
   function Method() {
     const items = ['version', 'registry', header.isSnapshot ? 'snapshot' : 'live', ...(header.private ? ['private'] : []), 'nd', 'samples', 'ai'];
     return (
-      <View>
+      <>
         {items.map((k) => (
           <Text key={k} style={[s.p, { marginBottom: 6 }]}>{t(`report.repo.method.${k}`, { version: meta.appVersion, registry: meta.registryVersion, date: when ?? 'N/A', host: header.host })}</Text>
         ))}
-      </View>
+      </>
     );
   }
 }

@@ -6,14 +6,21 @@ import { axisTicks, cleanSeries } from './chartScale.js';
 const PLOT_H = 100;
 const AXIS_W = 30;
 
-/** Section title with a short muted line under it (what the section is / its scope). */
+/**
+ * Section title with a short muted line under it (what the section is / its scope). A fragment, not a <View>:
+ * the title, the note and the rows stay siblings of everything before them on the page, which is what
+ * react-pdf's pagination needs: `minPresenceAhead` only moves a title that has earlier siblings (so the title
+ * of a <View> section could be left alone at the foot of a page), and a container that starts too low for its
+ * first child is kept whole on the page when that container has no earlier children (RepoReportDocument).
+ */
 export function Section({ title, note, children }) {
   return (
-    <View style={{ marginBottom: 6 }}>
+    <>
       <Text style={s.h2} minPresenceAhead={110}>{title}</Text>
       {note ? <Text style={[s.muted, { fontSize: 8, marginBottom: 4 }]}>{note}</Text> : null}
       {children}
-    </View>
+      <View style={{ height: 6 }} />
+    </>
   );
 }
 

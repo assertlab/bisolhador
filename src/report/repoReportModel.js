@@ -14,13 +14,11 @@ import { AI_MIN_GROUP, BRANCH_SCAN_MAX, ZOMBIE_BRANCH_DAYS } from '../constants.
 
 const CONTRIBUTOR_ROWS = 15;
 const RECENT_ITEMS = 10;
-const stripTags = (text) =>
-  String(text)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+// The contributors message is a <Trans> text: "<bold>{{contributor}}</bold> concentra…". The PDF prints plain
+// text, so the markup goes. Not an HTML sanitizer (react-pdf draws text, it never parses HTML): escaping
+// here, as a CodeQL autofix did in 972104c, printed "&lt;bold&gt;" in the report.
+const TRANS_TAGS = ['<bold>', '</bold>'];
+const stripTags = (text) => TRANS_TAGS.reduce((acc, tag) => acc.replaceAll(tag, ''), String(text));
 
 /**
  * @param {object} data - the report (live or snapshot-normalized)

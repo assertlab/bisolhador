@@ -85,8 +85,12 @@ export function CompareBars({ items, max, median }) {
   );
 }
 
-/** Full-grid table (landscape). Header repeats on each page; rows never split. */
-export function GridTable({ columns, rows }) {
+/**
+ * Full-grid table. Header repeats on each page; rows never split. With `labelKey`, each row's label (a
+ * repository name, often longer than any column) gets a line of its own across the whole table and the
+ * columns below it hold only values, so a long name never runs into the cells next to it.
+ */
+export function GridTable({ columns, rows, labelKey }) {
   const last = columns.length - 1;
   const box = (c) => (c.width ? { width: c.width } : { flex: 1 });
   return (
@@ -99,12 +103,19 @@ export function GridTable({ columns, rows }) {
         ))}
       </View>
       {rows.map((r, ri) => (
-        <View key={ri} style={[s.row, s.gridEdge, { paddingVertical: 0 }]} wrap={false}>
-          {columns.map((c, i) => (
-            <View key={c.key} style={[i < last ? s.cell : { paddingHorizontal: 4, paddingVertical: 2.5 }, box(c)]}>
-              <Text style={[c.align ? s.num : {}, { fontSize: 7.5 }]}>{r[c.key]}</Text>
+        <View key={ri} style={[s.gridEdge, s.rowEdge]} wrap={false}>
+          {labelKey && (
+            <View style={s.rowLabel}>
+              <Text style={{ fontSize: 7.5, fontWeight: 700 }}>{r[labelKey]}</Text>
             </View>
-          ))}
+          )}
+          <View style={{ flexDirection: 'row' }}>
+            {columns.map((c, i) => (
+              <View key={c.key} style={[i < last ? s.cell : { paddingHorizontal: 4, paddingVertical: 2.5 }, box(c)]}>
+                <Text style={[c.align ? s.num : {}, { fontSize: 7.5 }]}>{r[c.key]}</Text>
+              </View>
+            ))}
+          </View>
         </View>
       ))}
     </View>

@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.31.1 - Relatórios PDF sem sobreposição e com nomes longos legíveis
+- **🐛 O PDF do repositório não espreme mais uma seção sobre o rodapé**, "Contribuidores" deixa de mostrar `&lt;bold&gt;`, e as tabelas do PDF da turma dão uma linha própria a cada nome de repositório
+
 ### v3.31.0 - Repositórios privados no Dashboard
 - **✨ O Dashboard analisa repositórios privados do GitHub e projetos internos e privados do GitLab**, com o token de quem usa, para estudar cada equipe individualmente; nada é gravado, não há link permanente nem Linha do Tempo, e o Google Analytics fica desligado nessas buscas
 
