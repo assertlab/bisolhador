@@ -121,6 +121,12 @@ describe('buildRepoReportModel', () => {
     expect(m.title).toBe('contributors.busFactor.notRecorded.title');
   });
 
+  it('contributors message: the <Trans> markup goes, the text stays as text (no HTML entities: react-pdf prints them as typed)', () => {
+    const trans = (key, opts) => (key.endsWith('.message') ? `<bold>${opts.contributor}</bold> concentra <bold>${opts.percentage}%</bold> & mais` : t(key, opts));
+    const m = buildRepoReportModel({ ...full(), busFactor: { level: 'critical', topContributor: "D'Ana", percentage: 80 } }, trans, 'pt', { now: NOW });
+    expect(m.contributors.message).toBe("D'Ana concentra 80% & mais");
+  });
+
   it('activity series trimmed like the screen; unavailable says why', () => {
     const a = model(full()).activity;
     expect(a.values).toEqual([0, 2, 4]);

@@ -144,8 +144,8 @@ export function ClassroomReportDocument({ model, t, locale, meta, i18nHas = () =
     return (
       <View>
         <GridTable
+          labelKey="repo"
           columns={[
-            { key: 'repo', header: t('classroom.columns.repo'), width: 150 },
             { key: 'tools', header: t('report.ai.tools') },
             { key: 'badge', header: t('report.ai.badge'), width: 150 },
             { key: 'sources', header: t('report.ai.coherence'), width: 80 },
@@ -173,10 +173,8 @@ export function ClassroomReportDocument({ model, t, locale, meta, i18nHas = () =
     });
     return (
       <GridTable
-        columns={[
-          { key: 'repo', header: t('classroom.columns.repo'), width: 130 },
-          ...keys.map((key) => ({ key, header: t(`classroom.columns.${key}`), align: 'right' })),
-        ]}
+        labelKey="repo"
+        columns={keys.map((key) => ({ key, header: t(`classroom.columns.${key}`), align: 'right' }))}
         rows={rows}
       />
     );

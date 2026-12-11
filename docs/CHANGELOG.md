@@ -11,6 +11,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.31.1] - 2026-12-11
+
+### 🐛 Fixed
+
+- **Relatório PDF do repositório: a seção que começava no fim de uma página saía espremida sobre o rodapé.** Nos relatórios de projetos do GitLab, "Dinâmica de Revisão" ficava com as quatro linhas umas sobre as outras no pé da página 1, e a página 2 começava em "Práticas do Projeto". Causa: na paginação do react-pdf (`splitNodes`), quando um contêiner começa tão baixo que nem o primeiro filho cabe, a biblioteca só olha os filhos anteriores *daquele contêiner* para decidir se a página está vazia; como não há nenhum, mantém o bloco inteiro na página. As partes do documento e a `Section` passam a ser fragmentos, não um `<View>` de agrupamento, então títulos, notas e linhas são irmãos na página. Efeito colateral bom: o `minPresenceAhead` do título, que só age quando há irmãos antes dele, volta a levar para a página seguinte um título que ficaria sozinho no pé da página.
+- **Relatório PDF do repositório: "Contribuidores" mostrava `&lt;bold&gt;` em volta do nome e do percentual.** Uma correção automática do CodeQL (972104c) trocou a remoção das tags do texto `<Trans>` por um escape HTML, e o react-pdf imprime entidades como foram escritas. As tags `<bold>` voltam a ser removidas; o texto não é HTML e não passa por nenhum parser.
+- **Relatório PDF da turma: nomes longos de repositório invadiam as colunas vizinhas** nas tabelas "IA no Processo" e "Todos os repositórios" (nomes do GitLab com grupo e subgrupo, como `gitlab.cin.ufpe.br/clinicadigitalufpe/cadastro/…`, não cabem numa coluna e não quebram, porque a hifenização está desligada). Cada repositório tem agora uma linha própria com o nome na largura da tabela, e as colunas abaixo trazem só os valores.
+- **Parágrafos dos dois PDFs com entrelinha de quase 20 pt em texto de 9 pt.** O react-pdf multiplica um `lineHeight` sem unidade pelo `fontSize` do próprio estilo e, sem ele, por 18 (o tamanho herdado não conta). O estilo `p` passa a declarar `fontSize: 9`; os relatórios ficam mais curtos (na reprodução da turma de 8 repositórios do GitLab, 14 páginas passaram a 12).
+
+### 🧪 Tests
+
+- `repoReportModel`: a mensagem de contribuidores sai sem as tags e sem entidades HTML (`&`, `'` e `%` como foram escritos).
+
+---
+
 ## [3.31.0] - 2026-11-14
 
 ### ✨ Added
