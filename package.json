@@ -18,7 +18,7 @@
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@react-pdf/renderer": "^4.9.2",
     "@supabase/supabase-js": "^2.120.0",
-    "@tanstack/react-query": "^5.108.6",
+    "@tanstack/react-query": "^5.108.7",
     "chart.js": "^4.6.3",
     "chartjs-adapter-date-fns": "^3.0.0",
     "i18next": "^27.2.11",
