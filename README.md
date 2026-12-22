@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.31.2 - Atualização de dependências
+- **🔧 Bibliotecas atualizadas**, incluindo uma correção de segurança do i18next, sem mudança nas funcionalidades nem nos indicadores
+
 ### v3.31.1 - Relatórios PDF sem sobreposição e com nomes longos legíveis
 - **🐛 O PDF do repositório não espreme mais uma seção sobre o rodapé**, "Contribuidores" deixa de mostrar `&lt;bold&gt;`, e as tabelas do PDF da turma dão uma linha própria a cada nome de repositório
 

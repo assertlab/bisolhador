@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.31.2] - 2026-12-22
+
+Atualização de dependências, sem mudança nas funcionalidades nem nos indicadores.
+
+### 🔧 Internal
+
+- **Runtime**: `i18next` 27.2.13 (inclui uma correção de segurança da biblioteca na interpolação), `react-chartjs-2` 6.0.1 (a major 6 só remove o build CommonJS; o app já o importa como ES module), `@supabase/supabase-js` 2.120.1, `@tanstack/react-query` 5.108.8 e `react-router-dom` 7.18.8 (#159, #161, #163, #166, #168).
+- **DEV**: `vite` 8.4.4 (com Rolldown 1.5), `eslint` 10.17, `postcss` 8.5.35, `playwright` 1.66.1 (requer `npx playwright install chromium`), `@types/react` 19.3.4 e `baseline-browser-mapping` 2.11.45 (#160, #162, #164, #167, #170).
+- **DEV**: `semver` 6.3.2 no lockfile (GHSA-rfgr-cjwv-66j6, moderada). Chega só pelo `eslint-plugin-react-hooks` e não entra no bundle.
+- **Deploy**: `actions/upload-pages-artifact` 5.0.1 (#165).
+
+---
+
 ## [3.31.1] - 2026-12-11
 
 ### 🐛 Fixed
