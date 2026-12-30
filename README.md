@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.31.5 - Todas as páginas mais leves
+- **⚡ Cerca de 200 KB a menos de JavaScript em todas as páginas** (~50 KB gzip; a página inicial passou de ~886 para ~684 KB): o app usa só a parte do cliente do Supabase de que precisa
+
 ### v3.31.4 - Ranking e guias mais leves
 - **⚡ Menos JavaScript ao abrir Ranking, guias, Timeline e Benchmark** (16 a 37 KB a menos): o código do GitLab deixou de vir em todas as páginas. O Dashboard e o Modo Turma, que o usam, não mudam
 
@@ -358,7 +361,7 @@ Mostra o registro mais recente até o fim desse dia (fuso de Recife); o aviso no
 - **Frontend**: React 18 + Vite
 - **Styling**: Tailwind CSS
 - **Charts**: Chart.js + react-chartjs-2
-- **Database**: Supabase (@supabase/supabase-js)
+- **Database**: Supabase (@supabase/postgrest-js)
 - **API**: GitHub REST API v3
 - **Analytics**: Google Analytics 4 (react-ga4)
 - **Build**: Vite
