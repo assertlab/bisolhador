@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.31.5] - 2026-12-30
+
+### ⚡ Performance
+
+- **`@supabase/supabase-js` trocado por `@supabase/postgrest-js`**, o módulo dele que faz as chamadas de RPC, as únicas que o app usa. Autenticação, realtime e storage deixam de ser baixados: ~200 KB a menos de JS em todas as páginas (~50 KB gzip). Página inicial: ~886 → ~684 KB (~265 → ~214 KB gzip); Ranking: ~734 → ~532 KB. As requisições ao Supabase são as mesmas (endereço, corpo, schema e chaves), exceto a identificação do cliente (`X-Client-Info`).
+
+### 🧪 Tests
+
+- `supabase`: fixa a requisição enviada às RPCs e o erro do banco devolvido sem exceção.
+
+---
+
 ## [3.31.4] - 2026-12-30
 
 ### ⚡ Performance

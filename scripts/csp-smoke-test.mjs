@@ -328,7 +328,7 @@ async function runBrowserFlow(baseUrl, label) {
   // endpoints are stubbed — gtag.js itself still loads, so script-src and
   // the request-side CSP checks stay real.
   // Supabase is cross-origin from localhost: without CORS headers Chromium
-  // rejects the fulfilled response, and supabase-js would see a network
+  // rejects the fulfilled response, and postgrest-js would see a network
   // error instead of this stub (a different path than real users get).
   const corsHeaders = {
     'Access-Control-Allow-Origin': '*',
