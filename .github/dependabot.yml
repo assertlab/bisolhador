@@ -29,9 +29,9 @@ updates:
         update-types: [minor, patch]
         exclude-patterns: ['eslint', '@eslint/*', 'eslint-plugin-*', 'vite', '@vitejs/*', 'vitest', '@vitest/*']
     ignore:
-      # Substitui um check obrigatório que o CI ainda não tem: o v4 passa em lint+build mas
-      # quebra o export de PDF (ver docs/ROADMAP.md). O job `smoke` do CI já
-      # pega isso, mas ainda não é obrigatório: remover quando for.
+      # O v4 é uma migração manual (utilitários renomeados em ~37 arquivos, revisão
+      # visual; ver docs/ROADMAP.md): um PR automático de major passaria em lint+build
+      # com a tela quebrada. Remover quando a migração for feita.
       - dependency-name: tailwindcss
         update-types: [version-update:semver-major]
 

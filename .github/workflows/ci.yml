@@ -45,7 +45,7 @@ jobs:
 
   # E2E (Playwright): busca por snapshot + export de PDF contra build e dev
   # server, falhando em qualquer violação de CSP. Pega o que lint/build não
-  # pegam (ex: Tailwind v4 quebra o PDF por causa de oklch()). Só lê o
+  # pegam (ex: a CSP bloqueando o WebAssembly do gerador de PDF). Só lê o
   # Supabase de produção; gravações e coleta do GA4 são interceptadas no
   # próprio script. NÃO é check obrigatório (depende de rede/Supabase) —
   # promover depois de algumas semanas estável.

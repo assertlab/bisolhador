@@ -11,6 +11,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.31.4] - 2026-12-30
+
+### ⚡ Performance
+
+- **O serviço do GitLab saiu do chunk de entrada** (~757 KB → ~720 KB, ~226 → ~213 KB gzip). Total de JS por página: Ranking e Como interpretar baixam ~37 KB a menos, Guia de IA ~21 KB, Timeline e Benchmark ~16 KB; Dashboard (a página inicial) e Modo Turma usam o serviço e ficam iguais, em ~885 e ~835 KB (+2 a 3 KB pela divisão em mais arquivos). O `RouteErrorBoundary` fica no chunk de entrada e traz o modal de configurações, que importava o `gitlabService` só para verificar o token ao salvar; com ele vinham o registro de IA e as métricas de revisão. A verificação do token passou para um módulo próprio (`gitlabTokenCheck.js`), sem mudança de comportamento.
+
+### 🧪 Tests
+
+- `entryGraph`: percorre os imports estáticos a partir do `main.jsx` e falha se uma página, um módulo dos relatórios PDF ou um serviço de plataforma voltar ao chunk de entrada.
+
+### 🔧 Internal
+
+- Comentários do `dependabot.yml` e do `ci.yml` e o item do Tailwind v4 no roadmap atualizados: o bloqueio pelo export de PDF acabou na v3.21.0.
+
+---
+
 ## [3.31.3] - 2026-12-30
 
 Atualização de dependências, sem mudança nas funcionalidades nem nos indicadores.

@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.31.4 - Ranking e guias mais leves
+- **⚡ Menos JavaScript ao abrir Ranking, guias, Timeline e Benchmark** (16 a 37 KB a menos): o código do GitLab deixou de vir em todas as páginas. O Dashboard e o Modo Turma, que o usam, não mudam
+
 ### v3.31.3 - Atualização de dependências
 - **🔧 Bibliotecas atualizadas**, incluindo uma correção de segurança do i18next e correções no desenho dos gráficos, sem mudança nas funcionalidades nem nos indicadores
 
