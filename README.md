@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.31.6 - Atualização de dependências
+- **🔧 Bibliotecas atualizadas**, incluindo uma correção de segurança do i18next, sem mudança nas funcionalidades nem nos indicadores
+
 ### v3.31.5 - Todas as páginas mais leves
 - **⚡ Cerca de 200 KB a menos de JavaScript em todas as páginas** (~50 KB gzip; a página inicial passou de ~886 para ~684 KB): o app usa só a parte do cliente do Supabase de que precisa
 
