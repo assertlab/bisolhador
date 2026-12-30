@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.31.3 - Atualização de dependências
+- **🔧 Bibliotecas atualizadas**, incluindo uma correção de segurança do i18next e correções no desenho dos gráficos, sem mudança nas funcionalidades nem nos indicadores
+
 ### v3.31.2 - Atualização de dependências
 - **🔧 Bibliotecas atualizadas**, incluindo uma correção de segurança do i18next, sem mudança nas funcionalidades nem nos indicadores
 
