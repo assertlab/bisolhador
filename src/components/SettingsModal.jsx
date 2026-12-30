@@ -3,7 +3,7 @@ import { usePlatformTranslation } from '../lib/platformText.js';
 import { getItem, setItem, removeItem } from '../utils/storage.js';
 import { GITHUB_TOKEN_KEY, tokenKey, getToken } from '../services/tokens.js';
 import { GITLAB_HOSTS, gitlabTokenPage } from '../utils/repoRef.js';
-import { checkGitlabToken } from '../services/gitlabService.js';
+import { checkGitlabToken } from '../services/gitlabTokenCheck.js';
 import { intlLocale } from '../i18n.js';
 
 const gitlabKey = (host) => tokenKey({ provider: 'gitlab', host });

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { createGitlabService, checkGitlabToken } from './gitlabService.js';
+import { createGitlabService } from './gitlabService.js';
+import { checkGitlabToken } from './gitlabTokenCheck.js';
 import { GITLAB_TREE_MAX_PAGES, GITLAB_COMMIT_MAX_PAGES, GITLAB_PAGE_PARALLEL } from '../constants.js';
 
 // fetch is stubbed: each test lists the responses by URL fragment.
