@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.31.7] - 2026-12-30
+
+### 🐛 Fixed
+
+- **Compartilhar explica por que a análise não foi salva quando faltam as estatísticas de contribuidores.** Enquanto o GitHub as recalcula (comum logo depois de um push), a análise usa a lista simples de contribuidores e não é gravada, de propósito, para não misturar métodos no histórico. A mensagem era "Erro: Dados não salvos. Tente recarregar a página.", como se fosse um defeito. A regra de gravação não mudou.
+- A mensagem de indicadores que falharam passa a dizer "Recarregue a página" em vez de "Tente de novo": repetir a busca em menos de 5 minutos mostra o mesmo resultado guardado.
+
+### 🧪 Tests
+
+- `shareStatus`: um motivo por caso, com texto nos dois idiomas; `useRepository`: contribuidores pela lista simples não são gravados, e o relatório diz o motivo.
+
+---
+
 ## [3.31.6] - 2026-12-30
 
 Atualização de dependências, sem mudança nas funcionalidades nem nos indicadores.

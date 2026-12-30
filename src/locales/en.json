@@ -584,7 +584,8 @@
     "buttonLabel": "Share",
     "linkCopied": "Link copied!",
     "errorNoData": "Error: Data not saved. Try reloading the page.",
-    "errorNotSaved": "This result wasn't saved because some indicators couldn't be loaded (see the partial-data warning), so there's no permanent link. Try again in a moment or set a GitHub token.",
+    "errorNotSaved": "This result wasn't saved because some indicators couldn't be loaded (see the partial-data warning), so there's no permanent link. Reload the page in a moment or set a GitHub token.",
+    "notSavedContributors": "GitHub hasn't delivered the full contributor statistics yet (common right after a push), so this analysis wasn't saved and there's no permanent link. Reload the page in a moment.",
     "errorGeneral": "Error generating share link",
     "notSavedPrivate": "Analyses of private repositories are never saved, so there is no permanent link. This page's address only shows the analysis to people with access to the repository and a saved token.",
     "notSavedGitlab": "GitLab project analyses aren't saved yet, so there is no permanent link. Copy this page's address to share the live analysis."

@@ -102,6 +102,7 @@ src/
 │   ├── formatters.js           # Date/number formatting
 │   ├── dashboardCards.js       # The Dashboard's stat cards as plain data (screen StatCard and PDF share it), buildStatCards
 │   ├── repoAge.js              # "13 anos" project age text (card and PDF)
+│   ├── shareStatus.js          # notSavedKey: why a live analysis has no permalink (Share message); mirrors the persistence blockers in useRepository.js
 │   ├── downloadBlob.js         # Blob → file download (PDF reports)
 │   ├── exportJson.js           # JSON data export with provenance metadata
 │   └── csvExporter.js          # CSV export (native, no dependencies)

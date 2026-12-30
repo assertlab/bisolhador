@@ -584,7 +584,8 @@
     "buttonLabel": "Compartilhar",
     "linkCopied": "Link copiado!",
     "errorNoData": "Erro: Dados não salvos. Tente recarregar a página.",
-    "errorNotSaved": "Este resultado não foi salvo porque alguns indicadores não puderam ser carregados (veja o aviso de dados parciais), então não há link permanente. Tente de novo em instantes ou configure um token do GitHub.",
+    "errorNotSaved": "Este resultado não foi salvo porque alguns indicadores não puderam ser carregados (veja o aviso de dados parciais), então não há link permanente. Recarregue a página em instantes ou configure um token do GitHub.",
+    "notSavedContributors": "O GitHub ainda não entregou as estatísticas completas de contribuidores (é comum logo depois de um push), por isso esta análise não foi salva e não há link permanente. Recarregue a página em instantes.",
     "errorGeneral": "Erro ao gerar link de compartilhamento",
     "notSavedPrivate": "Análises de repositórios privados nunca são gravadas, por isso não há link permanente. O endereço desta página só mostra a análise para quem tiver acesso ao repositório e um token salvo.",
     "notSavedGitlab": "Análises de projetos do GitLab ainda não são gravadas, por isso não há link permanente. Copie o endereço desta página para compartilhar a análise ao vivo."

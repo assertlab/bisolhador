@@ -12,6 +12,7 @@ import { parseSafeRepoName } from '../utils/repoName.js';
 import { repoAgeText } from '../utils/repoAge.js';
 import { GuideLink } from './GuideLink.jsx';
 import { repoFileSlug } from '../utils/repoRef.js';
+import { notSavedKey } from '../utils/shareStatus.js';
 
 export function RepoInfoCard({ data, onShareSuccess, isSnapshot = false }) {
   const { t, i18n } = usePlatformTranslation();
@@ -74,9 +75,7 @@ export function RepoInfoCard({ data, onShareSuccess, isSnapshot = false }) {
   const handleShare = async () => {
     try {
       if (!data.searchId) {
-        // Partial results aren't saved (useRepository PERSIST_BLOCKERS), so there's no permalink.
-        // GitLab analyses aren't saved at all yet.
-        showToast(t(data.private ? 'share.notSavedPrivate' : !isGithub ? 'share.notSavedGitlab' : data._warnings?.length ? 'share.errorNotSaved' : 'share.errorNoData'), 'error');
+        showToast(t(notSavedKey(data)), 'error');
         return;
       }
 

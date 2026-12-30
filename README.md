@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.31.7 - Compartilhar explica por que não salvou
+- **💬 Mensagem mais clara no Compartilhar** quando o GitHub ainda está calculando as estatísticas de contribuidores: diz o motivo e o que fazer, em vez de "Dados não salvos"
+
 ### v3.31.6 - Atualização de dependências
 - **🔧 Bibliotecas atualizadas**, incluindo uma correção de segurança do i18next, sem mudança nas funcionalidades nem nos indicadores
 

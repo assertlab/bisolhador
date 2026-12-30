@@ -11,6 +11,7 @@ vi.mock('../i18n.js', () => ({ default: { t: (key) => key }, intlLocale: () => '
 vi.mock('../lib/chartSetup.js', () => ({ ensureChartSetup: () => Promise.resolve() }));
 
 import { fetchRepositoryData } from './useRepository.js';
+import { notSavedKey } from '../utils/shareStatus.js';
 
 const statsError = (code) => Object.assign(new Error(`GitHub stats ${code}`), { code });
 const tooLarge = () => Object.assign(new Error('Contributors failed: HTTP 403'), { code: 'TOO_LARGE' });
@@ -102,6 +103,14 @@ describe('fetchRepositoryData: read-only mirrors and contributors GitHub won\'t 
     expect(report.busFactor).toEqual({ level: 'unavailable' });
     expect(saveSearch).not.toHaveBeenCalled();
     expect(report.searchId).toBeNull();
+  });
+
+  it('contributor stats not ready, simple list used: not saved, no warning, and the report says why', async () => {
+    mockLinux({ fetchContributors: vi.fn(async () => [{ login: 'ana', contributions: 10, type: 'User' }]) });
+    const report = await fetchRepositoryData('torvalds/linux');
+    expect(saveSearch).not.toHaveBeenCalled();
+    expect(report._warnings).toBeUndefined();
+    expect(notSavedKey(report)).toBe('share.notSavedContributors');
   });
 
   it('PRs/issues enabled: the counts are requested and kept as measured', async () => {
