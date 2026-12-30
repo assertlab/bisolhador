@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.31.3] - 2026-12-30
+
+Atualização de dependências, sem mudança nas funcionalidades nem nos indicadores.
+
+### 🔧 Internal
+
+- **Runtime**: `i18next` 27.2.16 (inclui uma correção de segurança da biblioteca nas opções de `$t()`), `react-i18next` 18.0.4, `i18next-browser-languagedetector` 8.3.2, `chart.js` 4.6.4 (correções de desenho em eixos, preenchimento e tooltips), `react-chartjs-2` 6.0.2, `@supabase/supabase-js` 2.121.0 e `@tanstack/react-query` 5.108.9 (#172, #174).
+- **DEV**: `vite` 8.4.6 (com Rolldown 1.6), `@vitejs/plugin-react` 6.4.0, `globals` 17.15.1 e `baseline-browser-mapping` 2.11.46 (#173, #175).
+- **DEV**: `minimatch` 11.0.31 (GHSA-p9q2-3w37-w9wr, moderada; chega pelo `eslint`) e `postcss-selector-parser` 6.1.6 (GHSA-67xj-gfww-g738, moderada; chega pelo `tailwindcss`) no lockfile. Nenhum dos dois entra no bundle (#176, #177).
+
+---
+
 ## [3.31.2] - 2026-12-22
 
 Atualização de dependências, sem mudança nas funcionalidades nem nos indicadores.
