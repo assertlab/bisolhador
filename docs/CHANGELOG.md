@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.31.6] - 2026-12-30
+
+Atualização de dependências, sem mudança nas funcionalidades nem nos indicadores.
+
+### 🔧 Internal
+
+- **Runtime**: `i18next` 27.2.17 (inclui uma correção de segurança da biblioteca, GHSA-w4q2-6pcp-m7vr: textos longos com muitos marcadores sem fechamento deixavam a tradução lenta), `react-i18next` 18.0.5 (#180) e `@tanstack/react-query` 5.108.11 (#181).
+- O Dependabot passa a ignorar versões major de `@fontsource/ibm-plex-sans`: a 6 só traz `.woff2`, que o gerador de PDF não lê (#182).
+- Roadmap: registrado o tamanho da resposta de `get_repo_history` (Timeline e Benchmark).
+
+---
+
 ## [3.31.5] - 2026-12-30
 
 ### ⚡ Performance

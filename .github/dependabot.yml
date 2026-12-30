@@ -34,6 +34,11 @@ updates:
       # com a tela quebrada. Remover quando a migração for feita.
       - dependency-name: tailwindcss
         update-types: [version-update:semver-major]
+      # A v6 só traz .woff2, e o gerador de PDF (react-pdf) lê .woff/.ttf: o build
+      # quebra (#182; ver src/report/fonts.js). Remover se o pacote voltar a ter
+      # .woff ou se o react-pdf passar a ler .woff2.
+      - dependency-name: '@fontsource/ibm-plex-sans'
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
