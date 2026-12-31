@@ -386,7 +386,7 @@ Feita em 2026-11-12 (v3.27.0):
 - ✅ Migração com `provider text default 'github'` e `host text default 'github.com'` (SQL em `supabase-migrations/`).
 - ✅ Novas assinaturas das RPCs (DROP + CREATE, atenção ao PGRST203 de overload ambíguo) com chave `(provider, host, lower(repo_name))`; sem os parâmetros novos, valem para o GitHub.
 - ✅ Ligar `saveSearch` para o GitLab, **só para `visibility: public`** (privados e internos nunca são gravados, decisão de 2026-11-14). Feito na v3.33.0, sem os nomes das pessoas (decisão de 2026-12-31), com link permanente e busca por data. Projetos acima do teto de commits por ano não são gravados: os contribuidores ficam parciais.
-- Timeline com rota splat + host; Benchmark com filtro e rótulo de plataforma.
+- ✅ Timeline com rota splat + host; Benchmark com a instância no nome e aviso quando a comparação mistura plataformas (v3.34.0; sem filtro por plataforma).
 - ✅ **Ranking só com o GitHub** (decisão de 2026-11-14): o `get_leaderboard` filtra `provider = 'github'`, para que as análises do GitLab gravadas a partir desta fase não apareçam lá.
 
 ### Fase 5: documentação
@@ -407,7 +407,7 @@ Feita em 2026-11-12 (v3.27.1); `AGENTS.md`, `CHANGELOG` e o guia foram atualizad
 2. ~~**Buscar páginas em paralelo**~~ (feito na v3.29.3). Depois da 1ª página, as seguintes vão em lotes de `GITLAB_PAGE_PARALLEL` (3), na ordem das páginas e sem passar do teto. Com `x-total-pages`, só as páginas que existem; sem ele (commits e, no gitlab.com, pipelines), o lote para na primeira página incompleta e gasta no máximo 2 requisições vazias.
 3. ~~**CI da Turma sem MRs de bots e de forks**~~ (feito na v3.30.0). Os MRs dos pipelines de MR são lidos (`iids[]`, até 100 por requisição, em geral 1 por projeto), e a regra fica igual à do GitHub: saem MRs de forks, do Dependabot ou do Renovate e com outro branch de destino; agentes de código contam.
 4. **IA no Processo:** reconhecer os commits de agentes do GitLab Duo, feitos por contas de serviço. A origem template continua não verificável no GitLab.
-5. **Fase 4 (histórico):** ~~versionar o `obter_snapshot` e o DDL de `analytics_searches`~~ (feito em 2026-12-31, em `supabase-migrations/`). ~~A migração com `provider`/`host`, já com o Ranking restrito ao GitHub~~ (SQL feito). ~~Gravar as análises públicas do GitLab~~ (v3.33.0). Faltam a Timeline e o Benchmark.
+5. **Fase 4 (histórico):** ~~versionar o `obter_snapshot` e o DDL de `analytics_searches`~~ (feito em 2026-12-31, em `supabase-migrations/`). ~~A migração com `provider`/`host`, já com o Ranking restrito ao GitHub~~ (SQL feito). ~~Gravar as análises públicas do GitLab~~ (v3.33.0). ~~Timeline e Benchmark~~ (v3.34.0). Fase concluída.
 
 ### Riscos
 

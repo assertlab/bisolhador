@@ -7,6 +7,7 @@ vi.mock('react-ga4', () => ({ default: { initialize: vi.fn(), gtag: vi.fn(), sen
 vi.mock('./supabase.js', () => ({ supabase: { rpc: vi.fn() } }));
 vi.mock('./tokens.js', () => ({ hasToken: (ref) => tokens.has(ref.provider === 'github' ? 'github' : ref.host) }));
 
+import ReactGA from 'react-ga4';
 import analytics, { searchMayBePrivate } from './analytics.js';
 import { supabase } from './supabase.js';
 
@@ -72,6 +73,32 @@ describe('GA switched off for a possibly private search', () => {
   });
 });
 
+describe('Timeline address (the name is in the path)', () => {
+  it.each([
+    ['/timeline/gitlab.com/g/sub/p', 'gitlab.com', true],
+    ['/timeline/o/r?alias=a/b', 'github', true],
+    ['/timeline/o/r', 'gitlab.com', false],
+    ['/ranking', 'github', false],
+  ])('%s with a token for %s → GA off: %s', (path, token, off) => {
+    tokens.add(token);
+    analytics.trackPageView(path);
+    expect(Boolean(flag())).toBe(off);
+  });
+
+  it('the hit carries /timeline, never the name', () => {
+    ReactGA.send.mockClear();
+    analytics.trackPageView('/timeline/o/r?alias=a/b');
+    expect(ReactGA.send).toHaveBeenCalledWith({ hitType: 'pageview', page: '/timeline', location: 'https://bisolhador.assertlab.com/timeline' });
+  });
+
+  it('opened directly: off before the first hit', () => {
+    tokens.add('gitlab.com');
+    window.location.pathname = '/timeline/gitlab.com/g/p';
+    analytics.initialize();
+    expect(flag()).toBe(true);
+  });
+});
+
 describe('repository history', () => {
   beforeEach(() => {
     vi.stubEnv('VITE_SUPABASE_URL', 'https://x.supabase.co');
@@ -82,15 +109,15 @@ describe('repository history', () => {
 
   it('reads the summary RPC, once per name whatever the case', async () => {
     supabase.rpc.mockResolvedValue({ data: [{ id: 1 }], error: null });
-    expect(await analytics.getMergedHistory(['Facebook/React', 'facebook/react', 'react/react'])).toEqual([{ id: 1 }, { id: 1 }]);
+    expect(await analytics.getMergedHistory(['Facebook/React', 'facebook/react', 'react/react'], { provider: 'github', host: 'github.com' })).toEqual([{ id: 1 }, { id: 1 }]);
     expect(supabase.rpc.mock.calls).toEqual([
-      ['get_repo_history_summary', { p_repo_name: 'facebook/react' }],
-      ['get_repo_history_summary', { p_repo_name: 'react/react' }],
+      ['get_repo_history_summary', { p_repo_name: 'facebook/react', p_provider: 'github', p_host: 'github.com' }],
+      ['get_repo_history_summary', { p_repo_name: 'react/react', p_provider: 'github', p_host: 'github.com' }],
     ]);
   });
 
   it('every lookup failed → error, not "no history"', async () => {
     supabase.rpc.mockResolvedValue({ data: null, error: { message: 'canceling statement due to statement timeout' } });
-    await expect(analytics.getMergedHistory(['o/r'])).rejects.toThrow('HISTORY_UNAVAILABLE');
+    await expect(analytics.getMergedHistory(['o/r'], { provider: 'github', host: 'github.com' })).rejects.toThrow('HISTORY_UNAVAILABLE');
   });
 });

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { vi } from 'vitest';
-import { parseRepoRef, withPath, repoKey, repoWebUrl, repoFileSlug, parseGitlabHosts, parseGitlabGroup, repoListName, ownerAndRepo, GITLAB_MAX_SEGMENTS } from './repoRef.js';
+import { parseRepoRef, withPath, repoKey, repoWebUrl, repoFileSlug, parseGitlabHosts, parseGitlabGroup, repoListName, ownerAndRepo, GITLAB_MAX_SEGMENTS, shortRepoName } from './repoRef.js';
 
 const HOSTS = { gitlabHosts: ['gitlab.com', 'gitlab.cin.ufpe.br'] };
 const parse = (input) => parseRepoRef(input, HOSTS);
@@ -127,4 +127,8 @@ describe('Classroom helpers', () => {
     expect(parseGitlabGroup('https://gitlab.com/grupo/sub/-/merge_requests', HOSTS)).toEqual({ host: 'gitlab.com', path: 'grupo/sub' });
     for (const bad of ['ufpe-org', 'gitlab.example.org/g', 'gitlab.com', 'gitlab.com/../x', 'gitlab.com/-g']) expect(parseGitlabGroup(bad, HOSTS), bad).toBeNull();
   });
+});
+
+it.each([['facebook/react', 'facebook/react'], ['gitlab.com/g/p', 'gitlab.com/g/p'], ['gitlab.com/g/turma/time-1/app', '…/time-1/app']])('shortRepoName: %s → %s', (name, short) => {
+  expect(shortRepoName(name)).toBe(short);
 });

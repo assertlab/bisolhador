@@ -11,6 +11,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.34.0] - 2026-12-31
+
+### ✨ Features
+
+- **Linha do Tempo para o GitLab:** o botão "Ver Evolução" aparece nos projetos públicos do GitLab, e o endereço leva a instância e o caminho inteiro, com subgrupos (`/timeline/gitlab.com/grupo/subgrupo/projeto`). Watchers não existem no GitLab e ficam fora do gráfico. Os links do GitHub não mudam.
+- **Benchmark para o GitLab:** aceita o endereço do projeto (`gitlab.com/grupo/projeto` ou a URL) e compara com repositórios do GitHub ou entre si. Os projetos do GitLab aparecem com a instância no nome, e um aviso lembra que parte dos indicadores é medida de outro jeito quando a comparação mistura as plataformas.
+
+As duas telas leem as análises salvas (públicas, desde a v3.33.0), então um projeto do GitLab precisa ter sido analisado antes. O Ranking continua só do GitHub.
+
+### 🐛 Fixes
+
+- **Benchmark:** se a plataforma não informar a visibilidade do repositório, ele não é adicionado. Endereço colado do GitHub também é aceito.
+- **Privacidade:** com um token salvo para a plataforma, o Google Analytics também é desligado ao abrir a Linha do Tempo, porque o endereço leva o nome do projeto; sem token, a visita é registrada só como `/timeline`.
+- **Celular:** o filtro de período não passa mais da borda na Linha do Tempo.
+
+---
+
 ## [3.33.1] - 2026-12-31
 
 ### 📝 Documentation

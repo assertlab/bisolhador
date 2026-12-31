@@ -35,8 +35,17 @@ export function searchMayBePrivate(name) {
   return Boolean(ref && hasToken(ref));
 }
 
-/** origin + path, never the query string or hash (see initialize). */
-export const pathOnlyLocation = (path) => `${window.location.origin}${String(path).split(/[?#]/)[0]}`;
+/** The Timeline has the name in the path (/timeline/<name>): same rule, for an address typed or opened directly. */
+function disableIfPrivateTimeline(path) {
+  const name = /^\/timeline\/([^?#]+)/.exec(String(path))?.[1];
+  if (name && searchMayBePrivate(name)) disable();
+}
+
+/** The path GA gets: no query string or hash, and no repository name (/timeline/<name> → /timeline). */
+const pathForGa = (path) => String(path).split(/[?#]/)[0].replace(/^\/timeline\/.*/, '/timeline');
+
+/** origin + path (see initialize). */
+export const pathOnlyLocation = (path) => `${window.location.origin}${pathForGa(path)}`;
 
 const analytics = {
   // GA4 attaches the current URL (page_location) to every hit. With the
@@ -47,6 +56,7 @@ const analytics = {
   // site search read the real URL/links), hence disableIfClassroom.
   initialize() {
     disableIfClassroom(window.location.pathname);
+    disableIfPrivateTimeline(window.location.pathname);
     // A Dashboard link opened directly (/?q=…) that may be private: off before any hit
     if (searchMayBePrivate(new URLSearchParams(window.location.search).get("q"))) disable();
     ReactGA.initialize(import.meta.env.VITE_GA_ID, {
@@ -63,9 +73,10 @@ const analytics = {
 
   trackPageView(path) {
     if (disableIfClassroom(path)) return;
+    disableIfPrivateTimeline(path);
     const location = pathOnlyLocation(path);
     ReactGA.gtag("set", { page_location: location });
-    ReactGA.send({ hitType: "pageview", page: path, location });
+    ReactGA.send({ hitType: "pageview", page: pathForGa(path), location });
   },
 
   async saveSearch(data, fullData = null) {
@@ -202,9 +213,10 @@ const analytics = {
   /**
    * Histórico de um repositório para a Timeline e o Benchmark: a última análise de cada dia,
    * com um full_report só dos campos que as duas leem (supabase-migrations/get_repo_history_summary.sql).
-   * @param {string} repoName - Nome do repositório (ex: 'facebook/react')
+   * @param {string} repoName - Caminho do repositório (ex: 'facebook/react', 'grupo/sub/projeto')
+   * @param {{provider: string, host: string}} platform
    */
-  async getRepoHistory(repoName) {
+  async getRepoHistory(repoName, { provider, host }) {
     if (
       !import.meta.env.VITE_SUPABASE_URL ||
       !import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -215,6 +227,8 @@ const analytics = {
     try {
       const { data, error } = await supabase.rpc("get_repo_history_summary", {
         p_repo_name: repoName,
+        p_provider: provider,
+        p_host: host,
       });
 
       if (error) {
@@ -234,9 +248,9 @@ const analytics = {
    * when every lookup failed, so "Supabase unavailable" doesn't read as
    * "no history".
    */
-  async getMergedHistory(names) {
+  async getMergedHistory(names, platform) {
     const unique = [...new Set(names.filter(Boolean).map((n) => n.toLowerCase()))];
-    const results = await Promise.all(unique.map((name) => this.getRepoHistory(name)));
+    const results = await Promise.all(unique.map((name) => this.getRepoHistory(name, platform)));
     if (unique.length > 0 && results.every((r) => r === null)) {
       throw new Error("HISTORY_UNAVAILABLE");
     }

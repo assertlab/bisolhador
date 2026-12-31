@@ -1,13 +1,14 @@
 {
   "errors": {
     "privateRepo": "This repository is private. Benchmark compares saved history, and analyses of private repositories are never saved. Analyze it on the Dashboard or in Classroom Mode, with your token.",
+    "privateRepo_gitlab": "This project is private or internal. Benchmark compares saved history, and analyses of these projects are never saved. Analyze it on the Dashboard or in Classroom Mode, with your token.",
     "repoInputInvalid": "Invalid repository address. Use owner/repo for GitHub, or the full address (with the host) for GitLab.",
     "repoHostRequired": "This path has more than two levels, which only exists on GitLab. Include the host, for example gitlab.com/group/subgroup/project.",
     "repoHostNotAllowed": "This address is neither GitHub nor a GitLab instance enabled in Bisolhador, so it was not analyzed.",
     "repoNameUnsafe": "GitHub returned a repository name with characters Bisolhador does not accept, so the analysis was stopped.",
     "providerUnavailable": "Analysis of repositories on {{host}} is not available.",
     "privacyCheckFailed": "Could not confirm whether this repository is public (network issue or GitHub rate limit). For safety, it wasn't added — please try again shortly.",
-    "invalidRepoName": "Couldn't open the history: this repository's name contains invalid characters.",
+    "privacyCheckFailed_gitlab": "Could not confirm whether this project is public (network or GitLab issue). For safety, it wasn't added — please try again shortly.",
     "snapshotUnavailable": "Couldn't load this snapshot: it doesn't exist, the link is wrong, or history is temporarily unavailable. Check the link or try again in a moment.",
     "pdfExport": "Couldn't generate the PDF report. Try again in a moment.",
     "pdfModuleLoad": "Couldn't load the PDF generator, probably because Bisolhador was updated after this page was opened. Reload the page and try again.",
@@ -489,7 +490,7 @@
     },
     "gitlab": {
       "title": "GitLab projects",
-      "text": "On the Dashboard, public GitLab projects are analyzed without a token, and internal and private ones with the instance's token. The analysis of a public project is saved, with a permanent link and without people's names; internal and private ones are never saved. Timeline and Benchmark don't exist for GitLab yet, and the Ranking is GitHub-only. Some metrics are computed differently on GitLab: see \"Differences on GitLab\" in How to interpret. What is saved, and when nothing is, is explained there too."
+      "text": "On the Dashboard, public GitLab projects are analyzed without a token, and internal and private ones with the instance's token. The analysis of a public project is saved, with a permanent link and without people's names; internal and private ones are never saved. The Timeline and the Benchmark use these saved analyses; the Ranking is GitHub-only. Some metrics are computed differently on GitLab: see \"Differences on GitLab\" in How to interpret. What is saved, and when nothing is, is explained there too."
     },
     "classroom": {
       "title": "Classroom Mode",
@@ -538,6 +539,7 @@
     "error": {
       "title": "Error Loading History",
       "noData": "No history found for this repository. Perform an analysis first!",
+      "noData_gitlab": "No history found for this project. Analyze it first on the Dashboard. If the analysis isn't saved, the Share button explains why.",
       "unavailable": "Couldn't load the history right now (temporary database failure). Try again in a moment."
     }
   },
@@ -545,10 +547,11 @@
     "dataFrom": "Data from",
     "notRecorded": "None of these repositories has this data recorded with the current method: their saved records predate v3.8.0/v3.9.0. Analyze them again on the search page to fill in the comparison.",
     "dateGap": "The compared repositories have data from different dates (up to {{days}} days apart): each shows its latest saved record, dated in its card. To compare the same moment, analyze them again on the search page.",
+    "mixedPlatforms": "This comparison mixes GitHub and GitLab (names with the host in front). Health Score, divergence, Code Churn and Bus Factor are measured differently on GitLab: compare with care.",
     "title": "Repository Benchmark",
     "subtitle": "Compare up to 10 repositories simultaneously and visualize metrics evolution",
     "searchLabel": "Add repository",
-    "searchPlaceholder": "Ex: facebook/react, microsoft/vscode...",
+    "searchPlaceholder": "E.g. facebook/react, gitlab.com/group/project...",
     "addButton": "Add",
     "reposCount": "repositories",
     "selectedRepos": "Selected Repositories",
@@ -560,6 +563,7 @@
     "loading": "Loading repository data...",
     "loadedRepos": "Loaded Repositories",
     "partialError": "{{count}} repository(ies) without history. Analyze them first on the search page.",
+    "partialError_gitlab": "{{count}} repository(ies) with no history. Analyze it first on the search page. On GitLab, some projects aren't saved, such as those with more than {{commitCap}} commits in 12 months.",
     "loadingCharts": "Loading charts...",
     "evolutionChart": "Evolution of",
     "comparisonChart": "Metrics Comparison",
@@ -577,7 +581,6 @@
     "riskModerate": "Moderate",
     "riskCritical": "Critical",
     "alerts": {
-      "invalidFormat": "Please use the format: owner/repo",
       "alreadyAdded": "This repository has already been added",
       "maxRepos": "Maximum of {{count}} repositories allowed"
     },
@@ -886,7 +889,7 @@
     "tooltip_gitlab": "Traces GitLab keeps: versioned AI agent configuration (including .gitlab/duo, Google Antigravity's .agent/ and Pi's .pi/), co-authorship declared in commits, MRs opened by agents and reviews by AI bots, such as GitLab Duo. It does not measure how much code AI wrote."
   },
   "gitlab": {
-    "notice": "GitLab project ({{host}}). The analysis is saved, with a permanent link and without people's names; Timeline and Benchmark don't exist for GitLab yet, and the Ranking is GitHub-only. Contributors, weekly activity, weekdays and churn are computed from the commits of the last 12 months.",
+    "notice": "GitLab project ({{host}}). The analysis is saved, with a permanent link and without people's names; the Ranking is GitHub-only. Contributors, weekly activity, weekdays and churn are computed from the commits of the last 12 months.",
     "noticeLive": "GitLab project ({{host}}). Contributors, weekly activity, weekdays and churn are computed from the commits of the last 12 months.",
     "noticeSaved": "Saved analysis of a GitLab project ({{host}}). People's names aren't saved: they are numbered, in order of commits. Contributors, weekly activity, weekdays and churn are computed from the commits of the 12 months before the analysis."
   },

@@ -11,7 +11,7 @@ export function TimeRangeFilter({
   const { t } = usePlatformTranslation();
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       <span className="text-sm text-gray-600 dark:text-slate-400 font-medium">
         {t(`${i18nPrefix}.filters.label`)}
       </span>

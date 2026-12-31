@@ -7,7 +7,7 @@ import { SettingsModal } from "../components/SettingsModal";
 import { PageLoadingState } from "../components/skeletons/PageLoadingState.jsx";
 import { TimelineErrorState } from "../components/TimelineErrorState.jsx";
 import { SkeletonChart } from "../components/skeletons/SkeletonChart.jsx";
-import analytics from "../services/analytics.js";
+import { fetchTimelineRows } from "../services/repoHistory.js";
 import useChartTheme from "../hooks/useChartTheme";
 import { createBaseChartOptions } from "../lib/chartDefaults";
 import { useTimeFilter } from "../hooks/useTimeFilter";
@@ -16,25 +16,26 @@ import { useState, useMemo, useEffect } from "react";
 import { ensureChartSetup } from "../lib/chartSetup.js";
 import { formatters } from "../utils/formatters.js";
 import { toTimelinePoints, growth } from "../utils/timelineData.js";
-import { githubService } from "../services/githubService.js";
 import { SNAPSHOT_TIMEZONE } from "../constants.js";
-import { parseSafeRepoName } from "../utils/repoName.js";
+import { parseRepoRef, repoListName, withPath } from "../utils/repoRef.js";
+import { INPUT_ERROR_KEYS } from "../utils/repoErrors.js";
+import { withPlatform } from "../lib/platformText.js";
 import { localizedDayTicks } from "../lib/chartDefaults";
 import { intlLocale } from '../i18n.js';
-
-const REPO_LOOKUP_TIMEOUT_MS = 5000;
 
 export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
   const { t, i18n } = useTranslation();
   const locale = intlLocale(i18n.language);
-  const { owner, repo } = useParams();
+  // /timeline/owner/repo (GitHub) or /timeline/<allowed host>/group/…/project (GitLab)
+  const { "*": path } = useParams();
+  const { ref, error: inputProblem } = useMemo(() => parseRepoRef(path), [path]);
   const navigate = useNavigate();
   const chartTheme = useChartTheme();
-  const repoFullName = `${owner}/${repo}`;
-  // Pre-rename name passed by the Dashboard (?alias=facebook/react): GitHub maps
+  const repoFullName = ref ? repoListName(ref) : path;
+  // Pre-rename path passed by the Dashboard (?alias=facebook/react), same platform: it maps
   // old names to the canonical one, never back, so it can't be looked up.
   const [searchParams] = useSearchParams();
-  const alias = parseSafeRepoName(searchParams.get("alias"))?.join("/") ?? null;
+  const alias = (ref && withPath(ref, searchParams.get("alias"))?.path) ?? null;
   const [timeRange, setTimeRange] = useState("all");
 
   // Unlike Dashboard/Benchmark, this page's <Line> isn't behind its own
@@ -58,34 +59,21 @@ export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
   const { data, isLoading, error } = useQuery({
     queryKey: ["timeline", repoFullName, alias],
     queryFn: async () => {
-      // Renamed repos: rows before the rename are under the old name
-      // (facebook/react), newer ones under the canonical one (react/react).
-      // Route + alias are read right away; in parallel GitHub resolves the
-      // route (an old name opened from an old snapshot) to the canonical name
-      // — bounded, public repos only, and its failure just skips that step.
-      const known = [repoFullName, alias];
-      const canonicalLookup = Promise.race([
-        githubService.fetchRepository(owner, repo).then((r) => (r && !r.private ? r.full_name : null)),
-        new Promise((resolve) => setTimeout(() => resolve(null), REPO_LOOKUP_TIMEOUT_MS)),
-      ]).catch(() => null);
       let rows;
-      let canonical;
       try {
-        [rows, canonical] = await Promise.all([analytics.getMergedHistory(known), canonicalLookup]);
-        if (canonical && !known.some((n) => n?.toLowerCase() === canonical.toLowerCase())) {
-          rows = rows.concat(await analytics.getMergedHistory([canonical]).catch(() => []));
-        }
+        rows = await fetchTimelineRows(ref, alias);
       } catch {
         throw new Error(t("timeline.error.unavailable"));
       }
       const points = toTimelinePoints(rows);
 
       if (points.length === 0) {
-        throw new Error(t("timeline.error.noData"));
+        throw new Error(withPlatform(t, ref.provider)("timeline.error.noData"));
       }
       return points;
     },
     retry: 1,
+    enabled: Boolean(ref),
   });
 
   const filteredData = useTimeFilter(data, timeRange);
@@ -116,7 +104,8 @@ export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
           tension: 0.4,
           fill: true,
         },
-        {
+        // GitLab has no watchers
+        ...(ref?.provider === "gitlab" ? [] : [{
           label: t("timeline.metrics.subscribers"),
           data: series("subscribers"),
           spanGaps: true,
@@ -124,10 +113,10 @@ export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
           backgroundColor: "rgba(16, 185, 129, 0.1)",
           tension: 0.4,
           fill: true,
-        },
+        }]),
       ],
     };
-  }, [filteredData, t]);
+  }, [filteredData, t, ref?.provider]);
 
   const chartOptions = useMemo(
     () =>
@@ -172,11 +161,11 @@ export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
     return <PageLoadingState message={t("timeline.loading")} />;
   }
 
-  if (error) {
+  if (error || inputProblem) {
     return (
       <TimelineErrorState
         title={t("timeline.error.title")}
-        message={error.message}
+        message={inputProblem ? t(INPUT_ERROR_KEYS[inputProblem]) : error.message}
         backButtonLabel={t("timeline.backButton")}
         onBack={handleBack}
         isSettingsOpen={isSettingsOpen}
@@ -219,7 +208,7 @@ export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
               </h1>
             </div>
 
-            <p className="text-gray-600 dark:text-slate-400">
+            <p className="text-gray-600 dark:text-slate-400 wrap-break-word">
               {t("timeline.subtitle", { repo: repoFullName })}
             </p>
 

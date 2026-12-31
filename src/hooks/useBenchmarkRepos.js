@@ -8,7 +8,7 @@ import { toBenchmarkRepo } from '../utils/benchmarkData.js';
  * Hook customizado para buscar dados de múltiplos repositórios em paralelo
  * Usa o histórico do Supabase para obter os dados mais recentes de cada repo
  *
- * @param {Array} selectedRepos - Array de objetos { fullName, owner, repo, color }
+ * @param {Array} selectedRepos - Array de objetos { ref, fullName, aliases, color } (resolveBenchmarkRepo)
  * @returns {Object} { queries, isLoading, hasErrors, chartData }
  */
 export function useBenchmarkRepos(selectedRepos) {
@@ -18,7 +18,7 @@ export function useBenchmarkRepos(selectedRepos) {
       queryKey: ['benchmark', repo.fullName, ...(repo.aliases ?? [])],
       queryFn: async () => {
         // Renamed repos: rows saved under the typed (old) name are merged in.
-        const rows = await analytics.getMergedHistory([repo.fullName, ...(repo.aliases ?? [])]);
+        const rows = await analytics.getMergedHistory([repo.ref.path, ...(repo.aliases ?? [])], repo.ref);
         const data = toBenchmarkRepo(repo, rows);
         if (!data) {
           throw new Error(`Nenhum histórico encontrado para ${repo.fullName}`);

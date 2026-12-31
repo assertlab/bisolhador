@@ -60,7 +60,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Dashboard isSettingsOpen={isSettingsOpen} setIsSettingsOpen={setIsSettingsOpen} />} />
             <Route path="/ranking" element={<Ranking isSettingsOpen={isSettingsOpen} setIsSettingsOpen={setIsSettingsOpen} />} />
-            <Route path="/timeline/:owner/:repo" element={<Timeline isSettingsOpen={isSettingsOpen} setIsSettingsOpen={setIsSettingsOpen} />} />
+            <Route path="/timeline/*" element={<Timeline isSettingsOpen={isSettingsOpen} setIsSettingsOpen={setIsSettingsOpen} />} />
             <Route path="/benchmark" element={<Benchmark isSettingsOpen={isSettingsOpen} setIsSettingsOpen={setIsSettingsOpen} />} />
             <Route path="/guia" element={<Guide isSettingsOpen={isSettingsOpen} setIsSettingsOpen={setIsSettingsOpen} />} />
             <Route path="/guia/ia" element={<AiGuide isSettingsOpen={isSettingsOpen} setIsSettingsOpen={setIsSettingsOpen} />} />

@@ -57,6 +57,7 @@ export function toBenchmarkRepo(repo, history) {
   const latest = withReport.reduce((a, b) => (b.date > a.date ? b : a));
   return {
     fullName: repo.fullName,
+    provider: repo.ref?.provider ?? 'github',
     color: repo.color,
     ...metricsOf(latest.report),
     lastUpdate: latest.date,

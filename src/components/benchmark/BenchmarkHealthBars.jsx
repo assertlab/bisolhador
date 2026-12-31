@@ -1,4 +1,5 @@
 import { usePlatformTranslation } from '../../lib/platformText.js';
+import { shortRepoName } from '../../utils/repoRef.js';
 import { formatters } from '../../utils/formatters.js';
 import { intlLocale } from '../../i18n.js';
 
@@ -19,8 +20,8 @@ export function BenchmarkHealthBars({ repos }) {
             ></span>
             <div className="grow">
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-gray-700 dark:text-slate-300 truncate max-w-[200px]">
-                  {repo.fullName}
+                <span className="text-gray-700 dark:text-slate-300 truncate max-w-[200px]" title={repo.fullName}>
+                  {shortRepoName(repo.fullName)}
                 </span>
                 <span className="font-semibold text-shark dark:text-white">
                   {formatters.formatPercent(repo.healthScore, intlLocale(i18n.language))}
