@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.31.8 - Dashboard no celular
+- **📱 O Dashboard cabe na tela do celular:** os botões do repositório (Compartilhar, Baixar Relatório e os demais) quebram de linha em vez de passar da borda
+
 ### v3.31.7 - Compartilhar explica por que não salvou
 - **💬 Mensagem mais clara no Compartilhar** quando o GitHub ainda está calculando as estatísticas de contribuidores: diz o motivo e o que fazer, em vez de "Dados não salvos"
 

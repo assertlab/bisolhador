@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.31.8] - 2026-12-31
+
+### 🐛 Fixed
+
+- **O Dashboard cabe na tela do celular.** Os cinco botões do cartão do repositório (Ver Evolução, Compartilhar, JSON, CSV, Baixar Relatório) ficavam numa linha que não quebrava: a página ia a 717 px de largura em celulares, com botões fora da tela. Agora o nome fica em cima e os botões quebram de linha; a partir de 1280 px continuam lado a lado. Entre 768 e 1279 px, o nome e a descrição deixam de ficar espremidos.
+
+### 🧪 Tests
+
+- `smoke:csp`: falha se o Dashboard ficar mais largo que uma tela de 390 px.
+
+---
+
 ## [3.31.7] - 2026-12-30
 
 ### 🐛 Fixed

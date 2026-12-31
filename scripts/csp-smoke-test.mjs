@@ -70,6 +70,7 @@ const OTHER_ROUTES = [
   ['/guia', 'main h1'],
   ['/guia/ia', 'main h1'],
 ];
+const PHONE_VIEWPORT = { width: 390, height: 800 };
 const OTHER_ROUTE_SETTLE_MS = 1_500; // after the landmark: lets lazy charts and tooltips mount
 const OTHER_ROUTE_LANDMARK_TIMEOUT_MS = 20_000;
 const CLASSROOM_REPORT_TIMEOUT_MS = 90_000; // react-pdf (~1.2 MB) + fonts + layout on a CI runner
@@ -203,6 +204,16 @@ async function runGitlabDashboardFlow(page, baseUrl) {
   // pt-BR: gitlab.notice
   const notice = await page.getByText('Projeto do GitLab (gitlab.com)').isVisible();
   return { loaded: true, notice };
+}
+
+// The page must not scroll sideways on a phone (v3.31.8: the repository card's buttons made it 717px wide).
+async function measurePhoneOverflow(page) {
+  const original = page.viewportSize();
+  await page.setViewportSize(PHONE_VIEWPORT);
+  await page.waitForTimeout(500); // charts resize
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  await page.setViewportSize(original);
+  return overflow;
 }
 
 // States a cold page load never shows: tooltips, the settings modal, the theme switch. Strict style-src
@@ -401,6 +412,7 @@ async function runBrowserFlow(baseUrl, label) {
     datePermalinkOk: usingSnapshot ? false : null,
     routesVisited: [],
     interactiveStates: false,
+    phoneOverflowPx: null, // how much wider than a phone screen the Dashboard is (0 = fits)
     dashboardReport: null, // { filename, bytes, pdf, fonts } of the Dashboard report download
     classroomReport: null, // { filename, bytes, pdf, fonts } once the report was generated
     gitlabDashboard: null, // { loaded, notice } of a mocked gitlab.com project
@@ -463,6 +475,7 @@ async function runBrowserFlow(baseUrl, label) {
     flow.routesVisited = [];
     await exerciseInteractiveStates(page); // before leaving the Dashboard page
     flow.interactiveStates = true;
+    flow.phoneOverflowPx = await measurePhoneOverflow(page);
 
     for (const [route, landmark] of OTHER_ROUTES) {
       await page.goto(baseUrl + route, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
@@ -586,7 +599,7 @@ async function main() {
     console.log(
       `${r.flow.label}: navigationOk=${r.flow.navigationOk} searchSubmitted=${r.flow.searchSubmitted} ` +
         `dashboardLoaded=${r.flow.dashboardLoaded} pdfClicked=${r.flow.pdfClicked} downloadStarted=${r.flow.downloadStarted} datePermalinkOk=${r.flow.datePermalinkOk} ` +
-        `routes=${r.flow.routesVisited.length}/${OTHER_ROUTES.length} interactive=${r.flow.interactiveStates} ` +
+        `routes=${r.flow.routesVisited.length}/${OTHER_ROUTES.length} interactive=${r.flow.interactiveStates} phoneOverflow=${r.flow.phoneOverflowPx}px ` +
         `dashboardReport=${r.flow.dashboardReport ? `${r.flow.dashboardReport.bytes}B` : 'none'} classroomReport=${r.flow.classroomReport ? `${r.flow.classroomReport.bytes}B` : 'none'} gitlab=${r.flow.gitlabDashboard ? (r.flow.gitlabDashboard.notice ? 'ok' : 'no-notice') : 'none'} ` +
         `cspViolations=${r.cspViolations.length} gaRequests=${r.gaRequests.length} websockets=${r.websockets.length} ` +
         `pageErrors=${r.pageErrors.length} intercepted=${JSON.stringify(r.writesIntercepted)} ` +
@@ -615,6 +628,8 @@ async function main() {
     if (!f.gitlabDashboard?.loaded) problems.push('GitLab Dashboard (mocked gitlab.com) did not load');
     else if (!f.gitlabDashboard.notice) problems.push('GitLab Dashboard loaded without the GitLab notice');
     if (!f.interactiveStates) problems.push('interactive states (tooltips, settings modal, theme) were not exercised');
+    if (f.phoneOverflowPx === null) problems.push('Dashboard width on a phone was not measured');
+    else if (f.phoneOverflowPx > 0) problems.push(`Dashboard is ${f.phoneOverflowPx}px wider than a ${PHONE_VIEWPORT.width}px screen`);
     if (f.routesVisited.length !== OTHER_ROUTES.length) problems.push(`only ${f.routesVisited.length} of ${OTHER_ROUTES.length} extra routes were visited`);
     if (r.cspViolations.length) problems.push(`${r.cspViolations.length} CSP violation(s)`);
     if (r.pageErrors.length) problems.push(`${r.pageErrors.length} page error(s)`);
