@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.31.9 - Timeline e Benchmark mais rápidos
+- **⚡ Histórico leve:** Timeline e Benchmark baixam só o que mostram (o do Bisolhador caiu de 26 MB para 29 KB) e voltam a carregar os repositórios mais analisados, que falhavam por tempo
+
 ### v3.31.8 - Dashboard no celular
 - **📱 O Dashboard cabe na tela do celular:** os botões do repositório (Compartilhar, Baixar Relatório e os demais) quebram de linha em vez de passar da borda
 

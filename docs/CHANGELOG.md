@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.31.9] - 2026-12-31
+
+### 🐛 Fixed
+
+- **Timeline e Benchmark voltam a carregar os repositórios mais analisados, e bem mais rápido.** O histórico trazia o relatório inteiro de todas as análises, e o banco passou a cancelar a consulta por tempo (`assertlab/bisolhador`, `assertlab/cutucao-bot`). A nova RPC `get_repo_history_summary` devolve a última análise de cada dia, só com os campos usados: o histórico do Bisolhador cai de 26 MB para 29 KB. Os valores mostrados são os mesmos (comparados em 10 repositórios).
+- `get_repo_history` continua no banco para quem estiver com a versão anterior aberta.
+
+### 🧪 Tests
+
+- `analytics`: o histórico usa a RPC nova; nomes repetidos são consultados uma vez, e falha em todas as consultas não vira "sem histórico".
+
+---
+
 ## [3.31.8] - 2026-12-31
 
 ### 🐛 Fixed

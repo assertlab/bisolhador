@@ -233,7 +233,8 @@ const analytics = {
   },
 
   /**
-   * Busca o histórico completo de análises de um repositório para a Timeline.
+   * Histórico de um repositório para a Timeline e o Benchmark: a última análise de cada dia,
+   * com um full_report só dos campos que as duas leem (supabase-migrations/get_repo_history_summary.sql).
    * @param {string} repoName - Nome do repositório (ex: 'facebook/react')
    */
   async getRepoHistory(repoName) {
@@ -245,7 +246,7 @@ const analytics = {
     }
 
     try {
-      const { data, error } = await supabase.rpc("get_repo_history", {
+      const { data, error } = await supabase.rpc("get_repo_history_summary", {
         p_repo_name: repoName,
       });
 
@@ -262,7 +263,7 @@ const analytics = {
 
   /**
    * History rows of several names of the same repo (renames: old + canonical),
-   * case-insensitively deduplicated like get_repo_history's LOWER(). Throws
+   * case-insensitively deduplicated like get_repo_history_summary's LOWER(). Throws
    * when every lookup failed, so "Supabase unavailable" doesn't read as
    * "no history".
    */
