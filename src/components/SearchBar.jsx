@@ -20,7 +20,7 @@ export function SearchBar({ onSearch, loading }) {
       <div className="relative">
 
         {/* Ícone da Lupa */}
-        <div className="absolute inset-y-0 start-0 flex items-center ps-4 pointer-events-none">
+        <div className="absolute inset-y-0 inset-s-0 flex items-center ps-4 pointer-events-none">
           <svg className="w-5 h-5 text-gray-400" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>
@@ -30,7 +30,7 @@ export function SearchBar({ onSearch, loading }) {
         <input
           type="search"
           id="search"
-          className="block w-full p-4 ps-12 text-sm text-gray-900 dark:text-white border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 focus:ring-ocean focus:border-ocean outline-none shadow-sm transition-shadow placeholder-gray-400 dark:placeholder-slate-400"
+          className="block w-full p-4 ps-12 text-sm text-gray-900 dark:text-white border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 focus:ring-ocean focus:border-ocean outline-hidden shadow-xs transition-shadow placeholder-gray-400 dark:placeholder-slate-400"
           placeholder={t('search.placeholder')}
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
@@ -42,7 +42,7 @@ export function SearchBar({ onSearch, loading }) {
         <button
           type="submit"
           disabled={loading}
-          className={`text-white absolute end-2.5 bottom-2.5 bg-ocean dark:bg-sky-600 hover:bg-sky-600 dark:hover:bg-sky-700 focus:ring-4 focus:outline-none focus:ring-sky-300 font-medium rounded-lg text-sm px-5 py-2 transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2`}
+          className={`text-white absolute inset-e-2.5 bottom-2.5 bg-ocean dark:bg-sky-600 hover:bg-sky-600 dark:hover:bg-sky-700 focus:ring-4 focus:outline-hidden focus:ring-sky-300 font-medium rounded-lg text-sm px-5 py-2 transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2`}
         >
           {loading ? (
             <>

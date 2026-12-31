@@ -14,7 +14,7 @@ npm run smoke:csp  # CSP + PDF-export smoke test (Playwright, build + dev modes)
 ## Architecture
 
 ### Stack
-- **Frontend**: React 19 + Vite + Tailwind CSS
+- **Frontend**: React 19 + Vite + Tailwind CSS v4 (`@tailwindcss/vite`; no `tailwind.config.js` nor PostCSS: theme in `src/index.css` and `src/palette.css`). Minimum browsers: Safari 16.4, Chrome 111, Firefox 128
 - **Data Fetching**: TanStack Query (cache 5min, stale-while-revalidate)
 - **Charts**: Chart.js + react-chartjs-2 (lazy loaded via React.lazy + Suspense); the Classroom PDF report draws its own vector bars with react-pdf
 - **Database**: Supabase (analytics persistence, snapshots, leaderboard)
@@ -130,7 +130,7 @@ Score = (items present / 7) × 100%. Colors (`HealthScoreCard.jsx`): Green (≥7
 ### Code Conventions
 - React functional components with hooks (no class components)
 - PascalCase for components, camelCase for functions/variables
-- Tailwind CSS with "shark/ocean" color theme
+- Tailwind CSS with "shark/ocean" color theme. The palette is Tailwind **v3's** (`src/palette.css`), on purpose: charts and PDFs hard-code the same hex values. A color family not listed there comes from v4's different palette: add its v3 values first. `src/index.css` also keeps v3's default border color, placeholder color and button cursor. `space-y-*`/`space-x-*` put the margin **after** each child (v4), so an inline child (a link) needs `inline-block` to keep its gap, and a child's own `mt-*`/`mb-*` is no longer ignored (don't combine them)
 - ESLint with standard Vite rules
 - Conventional commits (brief and descriptive)
 

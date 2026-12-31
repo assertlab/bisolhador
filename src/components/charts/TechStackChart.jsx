@@ -46,7 +46,7 @@ function TechStackChart({ data }) {
   }), [textColor]);
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 flex flex-col h-80 hover:shadow-md transition-shadow relative overflow-visible hover:z-50">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 flex flex-col h-80 hover:shadow-md transition-shadow relative overflow-visible hover:z-50">
       <h3 className="text-sm font-medium text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
         {t('charts.techStack.title')}
         <Tooltip text={t('charts.techStack.tooltip')}>
@@ -55,7 +55,7 @@ function TechStackChart({ data }) {
           </svg>
         </Tooltip>
       </h3>
-      <div className="flex-grow relative">
+      <div className="grow relative">
         <Doughnut data={chartData} options={options} />
       </div>
       <GuideLink id="languages" className="mt-3 inline-block" />

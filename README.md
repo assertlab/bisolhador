@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.32.0 - Tailwind CSS v4
+- **🔧 Base visual atualizada**, com a mesma aparência. Navegadores mínimos: Safari 16.4, Chrome 111 e Firefox 128
+
 ### v3.31.9 - Timeline e Benchmark mais rápidos
 - **⚡ Histórico leve:** Timeline e Benchmark baixam só o que mostram (o do Bisolhador caiu de 26 MB para 29 KB) e voltam a carregar os repositórios mais analisados, que falhavam por tempo
 
@@ -371,7 +374,7 @@ Mostra o registro mais recente até o fim desse dia (fuso de Recife); o aviso no
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 18 + Vite
-- **Styling**: Tailwind CSS
+- **Styling**: Tailwind CSS v4 (navegadores: Safari 16.4+, Chrome 111+, Firefox 128+)
 - **Charts**: Chart.js + react-chartjs-2
 - **Database**: Supabase (@supabase/postgrest-js)
 - **API**: GitHub REST API v3

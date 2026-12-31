@@ -63,7 +63,7 @@ function WeekDaysChart({ weekdays, status }) {
   }), [textColor, gridColor, t]);
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 flex flex-col h-80 hover:shadow-md transition-shadow relative overflow-visible hover:z-50">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 flex flex-col h-80 hover:shadow-md transition-shadow relative overflow-visible hover:z-50">
       <h3 className="text-sm font-medium text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
         {t('charts.weekdays.title')}
         <Tooltip text={t('charts.weekdays.tooltip')}>
@@ -78,12 +78,12 @@ function WeekDaysChart({ weekdays, status }) {
             {t(weekdaysScopeKey(weekdays), { count: total, n: formatters.formatNumber(total, intlLocale(i18n.language)) })}
             {total < WEEKDAYS_MIN_SAMPLE && ` ${t('charts.weekdays.smallSample')}`}
           </p>
-          <div className="flex-grow relative">
+          <div className="grow relative">
             <Bar data={chartData} options={options} />
           </div>
         </>
       ) : (
-        <div className="flex-grow flex items-center justify-center text-center text-sm text-gray-500 dark:text-slate-400 px-4">
+        <div className="grow flex items-center justify-center text-center text-sm text-gray-500 dark:text-slate-400 px-4">
           {t(`charts.statsUnavailable.${status ?? 'notRecordedWeekdays'}`, { defaultValue: t('charts.statsUnavailable.error') })}
         </div>
       )}

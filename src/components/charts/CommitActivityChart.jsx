@@ -42,7 +42,7 @@ export default function CommitActivityChart({ data, createdAt, status }) {
 
   if (!hasData) {
     return (
-      <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 flex flex-col h-80 hover:shadow-md transition-shadow relative overflow-visible hover:z-50">
+      <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 flex flex-col h-80 hover:shadow-md transition-shadow relative overflow-visible hover:z-50">
         <h3 className="text-sm font-medium text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
           {t('charts.commitActivity.titleNoData')}
           <Tooltip text={t('charts.commitActivity.tooltip')}>
@@ -51,7 +51,7 @@ export default function CommitActivityChart({ data, createdAt, status }) {
             </svg>
           </Tooltip>
         </h3>
-        <div className="flex-grow flex items-center justify-center">
+        <div className="grow flex items-center justify-center">
           <div className="text-center text-gray-500 dark:text-slate-400">
             <svg className="w-12 h-12 mx-auto mb-4 text-gray-300 dark:text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
@@ -65,7 +65,7 @@ export default function CommitActivityChart({ data, createdAt, status }) {
   }
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 flex flex-col h-80 hover:shadow-md transition-shadow relative overflow-visible hover:z-50">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 flex flex-col h-80 hover:shadow-md transition-shadow relative overflow-visible hover:z-50">
       <h3 className="text-sm font-medium text-gray-500 dark:text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
         {t('charts.commitActivity.title', { count: weeksShown })}
         <Tooltip text={t('charts.commitActivity.tooltip')}>
@@ -74,7 +74,7 @@ export default function CommitActivityChart({ data, createdAt, status }) {
           </svg>
         </Tooltip>
       </h3>
-      <div className="flex-grow relative" style={{ height: '100%', minHeight: '200px' }}>
+      <div className="grow relative" style={{ height: '100%', minHeight: '200px' }}>
         <Line data={chartData} options={options} />
       </div>
       <GuideLink id="commit-activity" className="mt-3 inline-block" />

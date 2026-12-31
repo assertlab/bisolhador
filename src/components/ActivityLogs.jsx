@@ -23,7 +23,7 @@ export function ActivityLogs({ commits, pullRequests, isSnapshot = false }) {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow relative overflow-hidden">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 hover:shadow-md transition-shadow relative overflow-hidden">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
           {t('activity.title')}
@@ -48,7 +48,7 @@ export function ActivityLogs({ commits, pullRequests, isSnapshot = false }) {
             {commits.slice(0, 10).map((commit, index) => (
               <div key={index} className="flex items-start space-x-3 p-3 rounded-md hover:bg-gray-50 dark:hover:bg-slate-700">
                 <Avatar
-                  className="w-8 h-8 flex-shrink-0"
+                  className="w-8 h-8 shrink-0"
                   src={commit.author?.avatar_url || commit.committer?.avatar_url}
                   name={commit.commit?.author?.name}
                 />

@@ -31,7 +31,7 @@ export function BenchmarkDetailTable({ repos }) {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6">
       <div className="flex items-center justify-between mb-4">
         <h4 className="text-md font-semibold text-shark dark:text-white">
           {t('benchmark.detailTable', 'Tabela Comparativa')}
@@ -82,7 +82,7 @@ export function BenchmarkDetailTable({ repos }) {
                   <td className="px-4 py-3 whitespace-nowrap">
                     <div className="flex items-center gap-2">
                       <span
-                        className="w-2 h-2 rounded-full flex-shrink-0"
+                        className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: repo.color }}
                       ></span>
                       <span className="text-sm font-medium text-gray-900 dark:text-white">

@@ -10,7 +10,7 @@ export function StatCard({ title, value, subValue, icon, type = 'default', toolt
   const valueColor = type === 'alert' ? 'text-coral' : 'text-gray-900 dark:text-white';
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
 
       {/* Cabeçalho do Card */}
       <div className="flex items-center justify-between mb-4">
@@ -43,7 +43,7 @@ export function StatCard({ title, value, subValue, icon, type = 'default', toolt
 
       {/* Valor Secundário (Ex: Taxa de Resolução) */}
       {subValue && (
-        <div className="mt-2 text-xs font-medium text-gray-500 dark:text-slate-400 bg-gray-100 dark:bg-slate-700 inline-block px-2 py-1 rounded self-start">
+        <div className="mt-2 text-xs font-medium text-gray-500 dark:text-slate-400 bg-gray-100 dark:bg-slate-700 inline-block px-2 py-1 rounded-sm self-start">
           {subValue}
         </div>
       )}

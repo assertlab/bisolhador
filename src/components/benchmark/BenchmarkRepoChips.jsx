@@ -6,7 +6,7 @@ export function BenchmarkRepoChips({ selectedRepos, onRemoveRepo }) {
   if (selectedRepos.length === 0) return null;
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6">
       <h3 className="text-sm font-semibold text-gray-700 dark:text-slate-300 mb-3">
         {t('benchmark.selectedRepos', 'Repositórios Selecionados')}
       </h3>
@@ -18,7 +18,7 @@ export function BenchmarkRepoChips({ selectedRepos, onRemoveRepo }) {
           >
             {/* Color Dot */}
             <span
-              className="w-3 h-3 rounded-full flex-shrink-0"
+              className="w-3 h-3 rounded-full shrink-0"
               style={{ backgroundColor: repo.color }}
               aria-hidden="true"
             ></span>

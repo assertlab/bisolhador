@@ -16,7 +16,7 @@ export function TimelineErrorState({
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex flex-col">
       <Header onSettingsClick={() => setIsSettingsOpen(true)} />
-      <div className="flex-grow flex items-center justify-center">
+      <div className="grow flex items-center justify-center">
         <div className="text-center max-w-md">
           <svg
             className="mx-auto h-16 w-16 text-red-400 mb-4"

@@ -18,7 +18,7 @@ export function HelpModal({ isOpen, onClose }) {
   const example = `${GITLAB_EXAMPLE_HOST}/${t('help.examplePath')}`;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl max-w-lg w-full mx-4">
         {/* Header */}
         <div className="px-6 py-4 border-b border-gray-200 dark:border-slate-700">
@@ -56,7 +56,7 @@ export function HelpModal({ isOpen, onClose }) {
           <div>
             <h3 className={TITLE}>{t('help.token.title')}</h3>
             <p className={`${TEXT} mb-3`}>{t('help.token.description')}</p>
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-700 rounded p-3">
+            <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-700 rounded-sm p-3">
               <p className="text-sm text-yellow-800 dark:text-yellow-200">
                 <strong>{t('help.token.warning.important')}</strong> {t('help.token.warning.message')}
               </p>
@@ -100,7 +100,7 @@ export function HelpModal({ isOpen, onClose }) {
         <div className="px-6 py-4 border-t border-gray-200 dark:border-slate-700 flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm font-medium text-white bg-ocean border border-transparent rounded-md hover:bg-sky-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ocean"
+            className="px-4 py-2 text-sm font-medium text-white bg-ocean border border-transparent rounded-md hover:bg-sky-600 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-ocean"
           >
             {t('help.button.close')}
           </button>

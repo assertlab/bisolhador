@@ -14,7 +14,7 @@ import {
   coauthorExamples, detectionRows,
 } from '../utils/aiGuide.js';
 
-const CARD = 'bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-5 sm:p-6';
+const CARD = 'bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-5 sm:p-6';
 const H3 = 'text-base font-semibold text-gray-900 dark:text-white';
 const TEXT = 'text-sm text-gray-700 dark:text-slate-300';
 const CODE = 'font-mono text-xs break-all text-gray-800 dark:text-slate-100';
@@ -32,7 +32,7 @@ function useNumbers() {
 function Block({ id, children }) {
   const { t } = useTranslation();
   return (
-    <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-24 space-y-4 outline-none">
+    <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-24 space-y-4 outline-hidden">
       <h2 id={`${id}-title`} className="text-xl font-semibold text-shark dark:text-white">{t(`aiGuide.blocks.${id}`)}</h2>
       {children}
     </section>
@@ -105,7 +105,7 @@ function Declare() {
       <div className={`${CARD} space-y-3`}>
         <h3 className={H3}>{t('aiGuide.declare.manualTitle')}</h3>
         <p className={TEXT}>{t('aiGuide.declare.manual')}</p>
-        <pre className="overflow-x-auto rounded-md bg-gray-50 dark:bg-slate-900/60 border border-gray-200 dark:border-slate-700 p-3 text-xs text-gray-800 dark:text-slate-100 whitespace-pre-wrap break-words">
+        <pre className="overflow-x-auto rounded-md bg-gray-50 dark:bg-slate-900/60 border border-gray-200 dark:border-slate-700 p-3 text-xs text-gray-800 dark:text-slate-100 whitespace-pre-wrap wrap-break-word">
           {t('aiGuide.declare.manualExample')}
         </pre>
         <p className={TEXT}>{t('aiGuide.declare.manualNote')}</p>
@@ -156,7 +156,7 @@ function Detect() {
   return (
     <Block id="detect">
       <p className={TEXT}>{t('aiGuide.detect.intro', { version: AI_GUIDE_NUMBERS.registryVersion })}</p>
-      <div className={`${CARD} !p-0 overflow-hidden`}>
+      <div className={`${CARD} p-0! overflow-hidden`}>
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200 dark:divide-slate-700 text-sm">
             <caption className="sr-only">{t('aiGuide.detect.caption')}</caption>
@@ -208,7 +208,7 @@ function Detect() {
         <p className={TEXT}>{t('aiGuide.detect.gitignore')}</p>
         <ul className="flex flex-wrap gap-2">
           {GITIGNORE_EXAMPLES.map((line) => (
-            <li key={line}><code className={`${CODE} rounded bg-gray-100 dark:bg-slate-700 px-2 py-0.5`}>{line}</code></li>
+            <li key={line}><code className={`${CODE} rounded-sm bg-gray-100 dark:bg-slate-700 px-2 py-0.5`}>{line}</code></li>
           ))}
         </ul>
       </div>
@@ -247,7 +247,7 @@ function Faq({ numbers }) {
     <Block id="faq">
       <div className="space-y-2">
         {AI_GUIDE_FAQ.map((id) => (
-          <details key={id} id={`faq-${id}`} className={`${CARD} !py-3 group`}>
+          <details key={id} id={`faq-${id}`} className={`${CARD} py-3! group`}>
             <summary className="cursor-pointer text-sm font-medium text-gray-900 dark:text-white marker:text-ocean">
               {t(`aiGuide.faq.items.${id}.q`)}
             </summary>
@@ -291,9 +291,9 @@ export function AiGuide({ isSettingsOpen, setIsSettingsOpen }) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex flex-col">
       <Header onSettingsClick={() => setIsSettingsOpen(true)} />
-      <main className="flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+      <main className="grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <header className="space-y-3">
-          <Link to={guidePath('ai-tools')} className="text-sm text-ocean hover:underline">← {t('aiGuide.back')}</Link>
+          <Link to={guidePath('ai-tools')} className="inline-block text-sm text-ocean hover:underline">← {t('aiGuide.back')}</Link>
           <h1 className="text-3xl font-bold text-shark dark:text-white">{t('aiGuide.title')}</h1>
           <p className="text-gray-600 dark:text-slate-300">{t('aiGuide.intro')}</p>
           <nav aria-label={t('aiGuide.toc')} className="pt-2">

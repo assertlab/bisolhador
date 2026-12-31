@@ -120,7 +120,7 @@ export default function BenchmarkComparisonChart({ repos, metricCategory = 'popu
   }
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6">
       <h3 className="text-lg font-semibold text-shark dark:text-white mb-4">
         {t('benchmark.comparisonChart', 'Comparação de Métricas')} — {categoryTitles[metricCategory]}
       </h3>

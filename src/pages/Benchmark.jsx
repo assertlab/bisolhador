@@ -168,7 +168,7 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
     <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex flex-col">
       <Header onSettingsClick={() => setIsSettingsOpen(true)} />
 
-      <main className="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <main className="grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-8">
 
         {/* Page Title */}
         <div className="flex flex-col items-center justify-center space-y-4">
@@ -258,12 +258,12 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
                   {successfulRepos.map((repo) => (
                     <div
                       key={repo.fullName}
-                      className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow"
+                      className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-4 hover:shadow-md transition-shadow"
                     >
                       <div className="flex items-start justify-between mb-3">
                         <div className="flex items-center gap-2">
                           <span
-                            className="w-3 h-3 rounded-full flex-shrink-0"
+                            className="w-3 h-3 rounded-full shrink-0"
                             style={{ backgroundColor: repo.color }}
                           ></span>
                           <h4 className="font-semibold text-sm text-gray-900 dark:text-white truncate">
@@ -321,7 +321,7 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
 
                 <Suspense
                   fallback={
-                    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 h-80 flex items-center justify-center">
+                    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 h-80 flex items-center justify-center">
                       <div className="animate-pulse text-gray-400 dark:text-slate-500">
                         {t('benchmark.loadingCharts', 'Carregando gráficos...')}
                       </div>
@@ -352,7 +352,7 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
                           onClick={() => setMetricCategory(tab.key)}
                           className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                             metricCategory === tab.key
-                              ? 'bg-ocean text-white shadow-sm'
+                              ? 'bg-ocean text-white shadow-xs'
                               : 'bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-slate-600'
                           }`}
                         >
@@ -370,7 +370,7 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
                         <BenchmarkHealthBars repos={successfulRepos} />
 
                         {/* Language Distribution */}
-                        <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6">
+                        <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6">
                           <h4 className="text-md font-semibold text-shark dark:text-white mb-4">
                             {t('benchmark.languageDistribution', 'Linguagens')}
                           </h4>

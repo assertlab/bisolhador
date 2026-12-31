@@ -32,7 +32,7 @@ export function AiStudentTable({ students }) {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 space-y-3">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 space-y-3">
       <h4 className="text-lg font-semibold text-gray-900 dark:text-white">{t('aiProcess.students.title')}</h4>
       <div role="note" className="text-sm text-gray-700 dark:text-slate-200 bg-gray-50 dark:bg-slate-900/40 border border-gray-200 dark:border-slate-700 rounded-md p-3 space-y-1">
         <p><PlatformTrans i18nKey="aiProcess.students.notice" components={{ strong: <strong /> }} /></p>

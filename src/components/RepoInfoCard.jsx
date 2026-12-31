@@ -117,12 +117,12 @@ export function RepoInfoCard({ data, onShareSuccess, isSnapshot = false }) {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm hover:shadow-md transition-shadow p-6 animate-fade-in relative z-10">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs hover:shadow-md transition-shadow p-6 animate-fade-in relative z-10">
 
       {/* Cabeçalho do Card: Nome e Descrição */}
       <div className="mb-6 flex flex-col xl:flex-row xl:justify-between xl:items-start gap-4">
         <div className="xl:flex-1 min-w-0">
-          <h2 className="text-2xl font-bold tracking-tight text-ocean mb-2 hover:underline break-words">
+          <h2 className="text-2xl font-bold tracking-tight text-ocean mb-2 hover:underline wrap-break-word">
             <a href={data.url} target="_blank" rel="noopener noreferrer">
               {data.fullName}
             </a>
