@@ -78,7 +78,7 @@ O app inteiro trabalha com a string `owner/repo`.
 ### 1.3 Persistência (Supabase)
 
 - `analytics_searches` não tem coluna `provider` nem `host`.
-- `registrar_busca`, `buscar_snapshot_por_data`, `get_repo_history` e `get_leaderboard` (`supabase-migrations/`) filtram e agrupam por `LOWER(repo_name)`, então `gitlab.com/foo/bar` se misturaria com `github.com/foo/bar`.
+- `registrar_busca`, `buscar_snapshot_por_data`, `get_repo_history` e `get_leaderboard` (`supabase-migrations/`) filtram e agrupam por `LOWER(repo_name)`, então `gitlab.com/foo/bar` se misturaria com `github.com/foo/bar`. (Resolvido na fase 4: a chave passou a ser plataforma, host e nome.)
 - `obter_snapshot` e o DDL da tabela não estão versionados no repositório.
 - As colunas planas `subscribers`, `owner_type` (User/Organization) e `health_score` (community profile) têm semântica do GitHub.
 - **Na 1ª entrega não há colisão:** a Turma nunca grava (decisão já registrada no `AGENTS.md`) e o Dashboard do GitLab também não vai gravar (seção 3).
@@ -383,11 +383,11 @@ Feita em 2026-11-12 (v3.27.0):
 ### Fase 4: histórico (fora da 1ª entrega)
 
 - ✅ Versionar antes `obter_snapshot` e o DDL de `analytics_searches` (2026-12-31, conferidos contra a estrutura em produção).
-- Migração com `provider text default 'github'` e `host text default 'github.com'`.
-- Novas assinaturas das RPCs (DROP + CREATE, atenção ao PGRST203 de overload ambíguo) com chave `(provider, host, lower(repo_name))`.
+- ✅ Migração com `provider text default 'github'` e `host text default 'github.com'` (SQL em `supabase-migrations/`).
+- ✅ Novas assinaturas das RPCs (DROP + CREATE, atenção ao PGRST203 de overload ambíguo) com chave `(provider, host, lower(repo_name))`; sem os parâmetros novos, valem para o GitHub.
 - Ligar `saveSearch` para o GitLab, **só para `visibility: public`** (privados e internos nunca são gravados, decisão de 2026-11-14).
 - Timeline com rota splat + host; Benchmark com filtro e rótulo de plataforma.
-- **Ranking só com o GitHub** (decisão de 2026-11-14): o `get_leaderboard` passa a filtrar `provider = 'github'`, para que as análises do GitLab gravadas a partir desta fase não apareçam lá.
+- ✅ **Ranking só com o GitHub** (decisão de 2026-11-14): o `get_leaderboard` filtra `provider = 'github'`, para que as análises do GitLab gravadas a partir desta fase não apareçam lá.
 
 ### Fase 5: documentação
 
@@ -407,7 +407,7 @@ Feita em 2026-11-12 (v3.27.1); `AGENTS.md`, `CHANGELOG` e o guia foram atualizad
 2. ~~**Buscar páginas em paralelo**~~ (feito na v3.29.3). Depois da 1ª página, as seguintes vão em lotes de `GITLAB_PAGE_PARALLEL` (3), na ordem das páginas e sem passar do teto. Com `x-total-pages`, só as páginas que existem; sem ele (commits e, no gitlab.com, pipelines), o lote para na primeira página incompleta e gasta no máximo 2 requisições vazias.
 3. ~~**CI da Turma sem MRs de bots e de forks**~~ (feito na v3.30.0). Os MRs dos pipelines de MR são lidos (`iids[]`, até 100 por requisição, em geral 1 por projeto), e a regra fica igual à do GitHub: saem MRs de forks, do Dependabot ou do Renovate e com outro branch de destino; agentes de código contam.
 4. **IA no Processo:** reconhecer os commits de agentes do GitLab Duo, feitos por contas de serviço. A origem template continua não verificável no GitLab.
-5. **Fase 4 (histórico):** ~~versionar o `obter_snapshot` e o DDL de `analytics_searches`~~ (feito em 2026-12-31, em `supabase-migrations/`). A migração com `provider`/`host` vem depois, em PR separado, já com o Ranking restrito ao GitHub.
+5. **Fase 4 (histórico):** ~~versionar o `obter_snapshot` e o DDL de `analytics_searches`~~ (feito em 2026-12-31, em `supabase-migrations/`). ~~A migração com `provider`/`host`, já com o Ranking restrito ao GitHub~~ (SQL feito). Faltam gravar as análises públicas do GitLab (link permanente e busca por data), a Timeline e o Benchmark. Ao ler um snapshot, o app precisa validar o `host` contra a lista do build: o banco aceita qualquer nome de host.
 
 ### Riscos
 

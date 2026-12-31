@@ -24,10 +24,14 @@ BEGIN
     analytics_searches.created_at,
     analytics_searches.full_report
   FROM analytics_searches
-  WHERE LOWER(analytics_searches.repo_name) = LOWER(p_repo_name)
+  WHERE analytics_searches.provider = 'github' -- só clientes antigos a usam, e eles só conhecem o GitHub
+    AND LOWER(analytics_searches.repo_name) = LOWER(p_repo_name)
   ORDER BY analytics_searches.created_at ASC;
 END;
 $$;
+
+GRANT EXECUTE ON FUNCTION public.get_repo_history(text) TO anon, authenticated;
+NOTIFY pgrst, 'reload schema';
 
 -- Comentário da função
 COMMENT ON FUNCTION get_repo_history(text) IS 'Busca histórico completo de análises de um repositório ordenado por data de criação';
