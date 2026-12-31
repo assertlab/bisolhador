@@ -46,6 +46,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 
 ## 🔄 Últimas Atualizações
 
+### v3.34.1 - Singular nas contagens
+- **🐛 "1 dia", não "1 dias"**, na Linha do Tempo e em outras contagens
+
 ### v3.34.0 - Timeline e Benchmark com o GitLab
 - **✨ Linha do Tempo e Benchmark aceitam projetos públicos do GitLab**, inclusive em subgrupos. No Benchmark, um aviso aparece quando a comparação mistura GitHub e GitLab, porque parte dos indicadores é medida de outro jeito
 

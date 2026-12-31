@@ -157,7 +157,8 @@
         "na": "não se aplica",
         "unverified": "não verificado"
       },
-      "moreContributors": "e mais {{count}} contribuidores fora desta lista.",
+      "moreContributors_one": "e mais {{count}} contribuidor fora desta lista.",
+      "moreContributors_other": "e mais {{count}} contribuidores fora desta lista.",
       "method": {
         "version": "Gerado pelo Bisolhador {{version}}.",
         "registry": "Registro de ferramentas de IA: versão {{registry}}.",

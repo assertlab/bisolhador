@@ -169,13 +169,18 @@
       "noReleases": "Nenhuma release publicada no GitHub",
       "error": "Não foi possível obter os dados",
       "snapshot": "Não registrado neste snapshot",
-      "tagsNoToken": "Sem releases; {{count}} tags no GitHub (a cadência pelas tags requer token)",
-      "noStableTags": "Sem releases nem tags estáveis ({{count}} tags no GitHub)",
-      "tagDatesFailed": "Sem releases; {{count}} tags no GitHub (não foi possível obter as datas das tags)",
+      "tagsNoToken_one": "Sem releases; {{count}} tag no GitHub (a cadência pelas tags requer token)",
+      "tagsNoToken_other": "Sem releases; {{count}} tags no GitHub (a cadência pelas tags requer token)",
+      "noStableTags_one": "Sem releases nem tags estáveis ({{count}} tag no GitHub)",
+      "noStableTags_other": "Sem releases nem tags estáveis ({{count}} tags no GitHub)",
+      "tagDatesFailed_one": "Sem releases; {{count}} tag no GitHub (não foi possível obter as datas das tags)",
+      "tagDatesFailed_other": "Sem releases; {{count}} tags no GitHub (não foi possível obter as datas das tags)",
       "noRuns_gitlab": "Sem pipelines de push concluídos no branch principal",
       "noReleases_gitlab": "Nenhuma release publicada no GitLab",
-      "noStableTags_gitlab": "Sem releases nem tags estáveis ({{count}} tags no GitLab)",
-      "tagDatesFailed_gitlab": "Sem releases; {{count}} tags no GitLab (não foi possível obter as datas das tags)"
+      "noStableTags_gitlab_one": "Sem releases nem tags estáveis ({{count}} tag no GitLab)",
+      "noStableTags_gitlab_other": "Sem releases nem tags estáveis ({{count}} tags no GitLab)",
+      "tagDatesFailed_gitlab_one": "Sem releases; {{count}} tag no GitLab (não foi possível obter as datas das tags)",
+      "tagDatesFailed_gitlab_other": "Sem releases; {{count}} tags no GitLab (não foi possível obter as datas das tags)"
     },
     "releasesLast12_one": "{{count}} release em 12 meses",
     "releasesLast12_other": "{{count}} releases em 12 meses",
@@ -254,7 +259,8 @@
       "codeReviewUnavailable": "🛡️ Code Review (N/A)",
       "zombiesUnavailable": "🧟 Branches Zumbis (N/A)",
       "noZombies": "✅ Nenhuma Branch Zumbi",
-      "zombies": "🧟 {{count}} Branches Zumbis detectadas",
+      "zombies_one": "🧟 {{count}} Branch Zumbi detectada",
+      "zombies_other": "🧟 {{count}} Branches Zumbis detectadas",
       "linter": "🧹 Linter"
     },
     "alert": {
@@ -360,7 +366,8 @@
   },
   "charts": {
     "commitActivity": {
-      "title": "Commits por Semana (últimas {{count}} semanas)",
+      "title_one": "Commits por Semana (última semana)",
+      "title_other": "Commits por Semana (últimas {{count}} semanas)",
       "tooltip": "Commits por semana nas últimas 52 semanas (estatística do GitHub). Projetos jovens mostram só o período desde o primeiro commit.",
       "titleNoData": "Commits por Semana",
       "tooltip_gitlab": "Commits por semana nas últimas 52 semanas, contados a partir dos commits do branch principal (o GitLab não tem essa estatística pronta). Projetos jovens mostram só o período desde o primeiro commit."
@@ -381,7 +388,9 @@
         "Sexta",
         "Sábado"
       ],
-      "tooltipLabel": "{{day}}: {{count}} commits",
+      "tooltipLabel_zero": "{{day}}: {{count}} commits",
+      "tooltipLabel_one": "{{day}}: {{count}} commit",
+      "tooltipLabel_other": "{{day}}: {{count}} commits",
       "scope": "Todo o histórico · {{n}} commits (sem merges) · no horário de quem fez cada commit.",
       "scopeCapped": "Os {{n}} commits que o GitHub considera (limite da estatística; não é o histórico completo) · sem merges · no horário de quem fez cada commit.",
       "smallSample": "Amostra pequena: interprete com cautela.",
@@ -517,7 +526,8 @@
     "backButton": "Voltar ao Dashboard",
     "loading": "Carregando histórico...",
     "chartTitle": "Evolução de Métricas ao Longo do Tempo",
-    "dataPointsDays": "{{count}} dias com análise registrada",
+    "dataPointsDays_one": "{{count}} dia com análise registrada",
+    "dataPointsDays_other": "{{count}} dias com análise registrada",
     "filters": {
       "label": "Período:",
       "7d": "7 dias",
@@ -562,8 +572,10 @@
     "comingSoon": "Em breve",
     "loading": "Carregando dados dos repositórios...",
     "loadedRepos": "Repositórios Carregados",
-    "partialError": "{{count}} repositório(s) sem histórico. Faça uma análise primeiro na página de busca.",
-    "partialError_gitlab": "{{count}} repositório(s) sem histórico. Faça uma análise primeiro na página de busca. No GitLab, alguns projetos não são salvos, como os de mais de {{commitCap}} commits em 12 meses.",
+    "partialError_one": "{{count}} repositório sem histórico. Faça uma análise primeiro na página de busca.",
+    "partialError_other": "{{count}} repositórios sem histórico. Faça uma análise primeiro na página de busca.",
+    "partialError_gitlab_one": "{{count}} repositório sem histórico. Faça uma análise primeiro na página de busca. No GitLab, alguns projetos não são salvos, como os de mais de {{commitCap}} commits em 12 meses.",
+    "partialError_gitlab_other": "{{count}} repositórios sem histórico. Faça uma análise primeiro na página de busca. No GitLab, alguns projetos não são salvos, como os de mais de {{commitCap}} commits em 12 meses.",
     "loadingCharts": "Carregando gráficos...",
     "evolutionChart": "Evolução de",
     "comparisonChart": "Comparação de Métricas",
