@@ -101,6 +101,13 @@ export const GUIDE_SECTIONS = [
     ],
   },
   {
+    // What the database keeps and when nothing is saved (savedReport.js, shareStatus.js); reference entry.
+    id: 'saved',
+    items: [
+      { id: 'saved', chaoss: [], relation: 'none', reference: true },
+    ],
+  },
+  {
     id: 'people',
     items: [
       { id: 'bus-factor', chaoss: ['contributorAbsenceFactor'], relation: 'related' },

@@ -489,7 +489,7 @@
     },
     "gitlab": {
       "title": "GitLab projects",
-      "text": "On the Dashboard, public GitLab projects are analyzed without a token, and internal and private ones with the instance's token. The analysis of a public project is saved, with a permanent link and without people's names; internal and private ones are never saved. Timeline and Benchmark don't exist for GitLab yet, and the Ranking is GitHub-only. Some metrics are computed differently on GitLab: see \"Differences on GitLab\" in How to interpret."
+      "text": "On the Dashboard, public GitLab projects are analyzed without a token, and internal and private ones with the instance's token. The analysis of a public project is saved, with a permanent link and without people's names; internal and private ones are never saved. Timeline and Benchmark don't exist for GitLab yet, and the Ranking is GitHub-only. Some metrics are computed differently on GitLab: see \"Differences on GitLab\" in How to interpret. What is saved, and when nothing is, is explained there too."
     },
     "classroom": {
       "title": "Classroom Mode",

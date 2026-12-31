@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.33.1] - 2026-12-31
+
+### 📝 Documentation
+
+- **Guia "Como interpretar" → "O que fica salvo" (`/guia#saved`):** o que o registro público de uma análise guarda, quando nada é gravado e os limites (títulos de commits e MRs podem citar alguém; o endereço de um projeto pessoal inclui o usuário do dono). A entrada do GitLab, a ajuda e o README apontam para lá.
+
+---
+
 ## [3.33.0] - 2026-12-31
 
 ### ✨ Features

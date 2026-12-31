@@ -66,7 +66,7 @@ export function Guide({ isSettingsOpen, setIsSettingsOpen }) {
                     {['what', 'read', 'limits'].map((field) => (
                       <div key={field}>
                         <dt className="font-medium text-gray-900 dark:text-white">{t(`guide.${field}`)}</dt>
-                        <dd>{t(`guide.items.${item.id}.${field}`, item.id === 'gitlab' ? limits : undefined)}</dd>
+                        <dd>{t(`guide.items.${item.id}.${field}`, item.reference ? limits : undefined)}</dd>
                       </div>
                     ))}
                     <div>
