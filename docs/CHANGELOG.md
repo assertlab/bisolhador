@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.34.1] - 2026-12-31
+
+### 🐛 Fixes
+
+- **Singular nas contagens:** a Linha do Tempo dizia "1 dias com análise registrada". Corrigidos também os textos de branches zumbis, commits por dia da semana, semanas do gráfico de commits, tags sem release, repositórios sem histórico no Benchmark e contribuidores fora da lista no PDF.
+
+---
+
 ## [3.34.0] - 2026-12-31
 
 ### ✨ Features

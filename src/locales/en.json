@@ -169,13 +169,18 @@
       "noReleases": "No releases published on GitHub",
       "error": "Couldn't load the data",
       "snapshot": "Not recorded in this snapshot",
-      "tagsNoToken": "No releases; {{count}} tags on GitHub (cadence from tags needs a token)",
-      "noStableTags": "No releases or stable tags ({{count}} tags on GitHub)",
-      "tagDatesFailed": "No releases; {{count}} tags on GitHub (couldn't read the tag dates)",
+      "tagsNoToken_one": "No releases; {{count}} tag on GitHub (cadence from tags needs a token)",
+      "tagsNoToken_other": "No releases; {{count}} tags on GitHub (cadence from tags needs a token)",
+      "noStableTags_one": "No releases or stable tags ({{count}} tag on GitHub)",
+      "noStableTags_other": "No releases or stable tags ({{count}} tags on GitHub)",
+      "tagDatesFailed_one": "No releases; {{count}} tag on GitHub (couldn't read the tag dates)",
+      "tagDatesFailed_other": "No releases; {{count}} tags on GitHub (couldn't read the tag dates)",
       "noRuns_gitlab": "No finished push pipelines on the default branch",
       "noReleases_gitlab": "No releases published on GitLab",
-      "noStableTags_gitlab": "No releases or stable tags ({{count}} tags on GitLab)",
-      "tagDatesFailed_gitlab": "No releases; {{count}} tags on GitLab (couldn't read the tag dates)"
+      "noStableTags_gitlab_one": "No releases or stable tags ({{count}} tag on GitLab)",
+      "noStableTags_gitlab_other": "No releases or stable tags ({{count}} tags on GitLab)",
+      "tagDatesFailed_gitlab_one": "No releases; {{count}} tag on GitLab (couldn't read the tag dates)",
+      "tagDatesFailed_gitlab_other": "No releases; {{count}} tags on GitLab (couldn't read the tag dates)"
     },
     "releasesLast12_one": "{{count}} release in 12 months",
     "releasesLast12_other": "{{count}} releases in 12 months",
@@ -254,7 +259,8 @@
       "codeReviewUnavailable": "🛡️ Code Review (N/A)",
       "zombiesUnavailable": "🧟 Zombie Branches (N/A)",
       "noZombies": "✅ No Zombie Branches",
-      "zombies": "🧟 {{count}} Zombie Branches Detected",
+      "zombies_one": "🧟 {{count}} Zombie Branch Detected",
+      "zombies_other": "🧟 {{count}} Zombie Branches Detected",
       "linter": "🧹 Linter"
     },
     "alert": {
@@ -360,7 +366,8 @@
   },
   "charts": {
     "commitActivity": {
-      "title": "Commits per Week (last {{count}} weeks)",
+      "title_one": "Commits per Week (last week)",
+      "title_other": "Commits per Week (last {{count}} weeks)",
       "tooltip": "Commits per week over the last 52 weeks (GitHub statistic). Young projects show only the period since the first commit.",
       "titleNoData": "Commits per Week",
       "tooltip_gitlab": "Commits per week over the last 52 weeks, counted from the default branch's commits (GitLab has no ready-made statistic). Young projects show only the period since the first commit."
@@ -381,7 +388,9 @@
         "Friday",
         "Saturday"
       ],
-      "tooltipLabel": "{{day}}: {{count}} commits",
+      "tooltipLabel_zero": "{{day}}: {{count}} commits",
+      "tooltipLabel_one": "{{day}}: {{count}} commit",
+      "tooltipLabel_other": "{{day}}: {{count}} commits",
       "scope": "Whole history · {{n}} commits (no merges) · in each commit author's own time zone.",
       "scopeCapped": "The {{n}} commits GitHub takes into account (the statistic's cap; not the full history) · no merges · in each commit author's own time zone.",
       "smallSample": "Small sample: interpret with care.",
@@ -517,7 +526,8 @@
     "backButton": "Back to Dashboard",
     "loading": "Loading history...",
     "chartTitle": "Metrics Evolution Over Time",
-    "dataPointsDays": "{{count}} days with a recorded analysis",
+    "dataPointsDays_one": "{{count}} day with a recorded analysis",
+    "dataPointsDays_other": "{{count}} days with a recorded analysis",
     "filters": {
       "label": "Period:",
       "7d": "7 days",
@@ -562,8 +572,10 @@
     "comingSoon": "Coming soon",
     "loading": "Loading repository data...",
     "loadedRepos": "Loaded Repositories",
-    "partialError": "{{count}} repository(ies) without history. Analyze them first on the search page.",
-    "partialError_gitlab": "{{count}} repository(ies) with no history. Analyze it first on the search page. On GitLab, some projects aren't saved, such as those with more than {{commitCap}} commits in 12 months.",
+    "partialError_one": "{{count}} repository without history. Analyze it first on the search page.",
+    "partialError_other": "{{count}} repositories without history. Analyze them first on the search page.",
+    "partialError_gitlab_one": "{{count}} repository with no history. Analyze it first on the search page. On GitLab, some projects aren't saved, such as those with more than {{commitCap}} commits in 12 months.",
+    "partialError_gitlab_other": "{{count}} repositories with no history. Analyze them first on the search page. On GitLab, some projects aren't saved, such as those with more than {{commitCap}} commits in 12 months.",
     "loadingCharts": "Loading charts...",
     "evolutionChart": "Evolution of",
     "comparisonChart": "Metrics Comparison",
