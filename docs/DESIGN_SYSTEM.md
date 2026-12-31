@@ -4,9 +4,9 @@
 
 Utilizamos **React** com **Tailwind CSS** e **Vite** como bundler. Os componentes seguem o padrão de **Functional Components** com **Hooks**, utilizando a biblioteca **react-chartjs-2** para gráficos e **html2pdf.js** para exportação.
 
-## 2. Paleta de Cores (Tailwind Config)
+## 2. Paleta de Cores (Tailwind v4)
 
-As cores estão configuradas no `tailwind.config.js`:
+As cores do tema estão em `src/index.css` (`@theme`); as demais famílias (gray, slate, red…) em `src/palette.css`, com os tons do Tailwind v3, os mesmos dos gráficos e dos PDFs:
 
   * **Primary (Shark):** `#0f172a` (Backgrounds de Header, Sidebars).
   * **Action (Ocean):** `#0ea5e9` (Botões principais, Links, Destaques).
@@ -19,7 +19,7 @@ As cores estão configuradas no `tailwind.config.js`:
 ### Cards (Container)
 
 Todos os cards seguem o padrão:
-- **Estilo Base:** `bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow`
+- **Estilo Base:** `bg-white border border-gray-200 rounded-lg shadow-xs hover:shadow-md transition-shadow`
 - **Z-Index:** `hover:z-50` para suportar tooltips sem conflitos
 - **Hover:** `relative overflow-visible hover:z-50`
 - **PDF Export:** `break-inside-avoid` para evitar quebras indesejadas
@@ -51,7 +51,7 @@ Todos os cards seguem o padrão:
   - **Componente:** Inline button group com estilo segmented control
   - **Opções:** `7d`, `30d`, `60d`, `90d`, `all`
   - **Container:** `inline-flex rounded-lg border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 p-1`
-  - **Botão Ativo:** `bg-white dark:bg-slate-800 text-shark dark:text-white shadow-sm`
+  - **Botão Ativo:** `bg-white dark:bg-slate-800 text-shark dark:text-white shadow-xs`
   - **Botão Inativo:** `text-gray-600 dark:text-slate-400 hover:text-shark dark:hover:text-white`
   - **Label:** Precedido por span `text-sm text-gray-600 dark:text-slate-400 font-medium` com texto i18n ("Período:" / "Period:")
   - **Uso:** Timeline (filtra dados locais) e Benchmark (filtra history de cada repo antes de passar aos charts)
@@ -67,7 +67,7 @@ Todos os cards seguem o padrão:
 ### Tooltips
 
   - **Componente:** `<Tooltip />` customizado
-  - **Estilo:** `absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 bg-black text-white text-xs p-2 rounded w-64 z-50`
+  - **Estilo:** `absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 bg-black text-white text-xs p-2 rounded-sm w-64 z-50`
   - **Conteúdo:** Critérios explícitos de classificação para cada métrica
   - **Trigger:** `group-hover:block` com `cursor-help`
 
@@ -129,7 +129,7 @@ src/
 
 ### CSS Classes
 - **Tailwind utility-first** approach
-- **Custom config** no `tailwind.config.js` para cores do tema
+- **Tema** em `src/index.css` e `src/palette.css` (`@theme`)
 - **No CSS custom** - tudo via Tailwind classes
 
 ### Naming Conventions

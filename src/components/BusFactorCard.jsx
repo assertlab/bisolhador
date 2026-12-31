@@ -32,7 +32,7 @@ export function BusFactorCard({ busFactorAnalysis }) {
   const risk = RISK_STYLES[riskLevel] || RISK_STYLES.critical;
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow relative overflow-hidden">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 hover:shadow-md transition-shadow relative overflow-hidden">
 
       {/* Header */}
       <div className="flex items-center justify-between mb-4">

@@ -53,12 +53,12 @@ export function Header({ onSettingsClick }) {
   }, [isMenuOpen]);
 
   return (
-    <header className="bg-shark border-b border-gray-800 sticky top-0 z-[100]">
+    <header className="bg-shark border-b border-gray-800 sticky top-0 z-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           
           {/* Logo / Título */}
-          <Link to="/" className="flex-shrink-0 flex items-center gap-3">
+          <Link to="/" className="shrink-0 flex items-center gap-3">
             {/* --- NOVO: O LOGO --- */}
             <img
               src={`${import.meta.env.BASE_URL}logo_assert.png`}
@@ -69,7 +69,7 @@ export function Header({ onSettingsClick }) {
             <span className="text-xl sm:text-2xl font-bold text-white tracking-tight">
               {t('header.title')}
             </span>
-            <span className="bg-ocean/20 text-ocean text-xs font-medium px-2.5 py-0.5 rounded border border-ocean/30 hidden sm:inline-block">
+            <span className="bg-ocean/20 text-ocean text-xs font-medium px-2.5 py-0.5 rounded-sm border border-ocean/30 hidden sm:inline-block">
               v{version}
             </span>
           </Link>
@@ -146,7 +146,7 @@ export function Header({ onSettingsClick }) {
                 to={item.to}
                 end={item.to === '/'}
                 onClick={() => setIsMenuOpen(false)}
-                className={({ isActive }) => `flex items-center gap-3 px-2 py-3 text-base font-medium rounded ${isActive ? 'text-blue-400 underline underline-offset-4' : 'text-gray-200 hover:text-blue-400'}`}
+                className={({ isActive }) => `flex items-center gap-3 px-2 py-3 text-base font-medium rounded-sm ${isActive ? 'text-blue-400 underline underline-offset-4' : 'text-gray-200 hover:text-blue-400'}`}
               >
                 <span aria-hidden="true">{item.icon}</span>
                 <span>{t(item.label)}</span>

@@ -5,7 +5,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    # Um PR semanal por grupo em vez de um por pacote; majors continuam isolados, exceto nos grupos eslint, i18n e vite.
+    # Um PR semanal por grupo em vez de um por pacote; majors continuam isolados, exceto nos grupos eslint, i18n, vite e tailwind.
     groups:
       # ESLint e plugins quebram separados (peer ranges, regras novas no
       # recommended): todas as versões, majors inclusive, num PR só.
@@ -20,6 +20,9 @@ updates:
       # @vitejs/plugin-react N exige vite N (e vice-versa): #50/#52 falharam separados.
       vite:
         patterns: ['vite', '@vitejs/*', 'vitest', '@vitest/*'] # vitest também depende do major do vite
+      # tailwindcss e @tailwindcss/vite saem juntos, na mesma versão.
+      tailwind:
+        patterns: ['tailwindcss', '@tailwindcss/*']
       runtime-minor-patch:
         dependency-type: production
         update-types: [minor, patch]
@@ -27,13 +30,8 @@ updates:
       dev-minor-patch:
         dependency-type: development
         update-types: [minor, patch]
-        exclude-patterns: ['eslint', '@eslint/*', 'eslint-plugin-*', 'vite', '@vitejs/*', 'vitest', '@vitest/*']
+        exclude-patterns: ['eslint', '@eslint/*', 'eslint-plugin-*', 'vite', '@vitejs/*', 'vitest', '@vitest/*', 'tailwindcss', '@tailwindcss/*']
     ignore:
-      # O v4 é uma migração manual (utilitários renomeados em ~37 arquivos, revisão
-      # visual; ver docs/ROADMAP.md): um PR automático de major passaria em lint+build
-      # com a tela quebrada. Remover quando a migração for feita.
-      - dependency-name: tailwindcss
-        update-types: [version-update:semver-major]
       # A v6 só traz .woff2, e o gerador de PDF (react-pdf) lê .woff/.ttf: o build
       # quebra (#182; ver src/report/fonts.js). Remover se o pacote voltar a ter
       # .woff ou se o react-pdf passar a ler .woff2.

@@ -9,7 +9,7 @@ export function BenchmarkBusFactorRisk({ repos }) {
   const noneMeasured = repos.every((repo) => repo.busFactorPercentage == null);
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6">
+    <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6">
       <h4 className="text-md font-semibold text-shark dark:text-white mb-2">
         {t('benchmark.busFactorRisk', 'Risco Bus Factor')}
       </h4>
@@ -27,10 +27,10 @@ export function BenchmarkBusFactorRisk({ repos }) {
           return (
             <div key={repo.fullName} className="flex items-center gap-3">
               <span
-                className="w-3 h-3 rounded-full flex-shrink-0"
+                className="w-3 h-3 rounded-full shrink-0"
                 style={{ backgroundColor: repo.color }}
               ></span>
-              <div className="flex-grow">
+              <div className="grow">
                 <div className="flex justify-between text-sm mb-1">
                   <span className="text-gray-700 dark:text-slate-300 truncate max-w-[200px]">
                     {repo.fullName}

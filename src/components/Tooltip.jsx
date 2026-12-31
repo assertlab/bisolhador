@@ -34,7 +34,7 @@ export function Tooltip({ text, children }) {
 
       {isVisible && createPortal(
         <div
-          className="fixed z-[9999] px-2 py-1 bg-gray-900 text-white text-xs rounded shadow-lg pointer-events-none"
+          className="fixed z-9999 px-2 py-1 bg-gray-900 text-white text-xs rounded-sm shadow-lg pointer-events-none"
           style={{
             top: `${position.top}px`,
             left: `${position.left}px`,

@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
 import { parseGitlabHosts } from './src/utils/repoRef.js'
 
@@ -36,7 +37,7 @@ const gitlabCsp = (hosts) => ({
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), devInlineStyles, gitlabCsp(parseGitlabHosts(loadEnv(mode, fileURLToPath(new URL('.', import.meta.url)), 'VITE_').VITE_GITLAB_HOSTS))],
+  plugins: [react(), tailwindcss(), devInlineStyles, gitlabCsp(parseGitlabHosts(loadEnv(mode, fileURLToPath(new URL('.', import.meta.url)), 'VITE_').VITE_GITLAB_HOSTS))],
   // Servido na raiz de bisolhador.assertlab.com (GitHub Pages, domínio próprio).
   // assertlab.com/bisolhador/* redireciona para cá (Cloudflare, 301).
   base: '/',

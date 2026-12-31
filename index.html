@@ -43,8 +43,7 @@
         de produção em todas as rotas e nos dois PDFs). O servidor de desenvolvimento do Vite injeta
         <style> (@vite/client): só ele recebe 'unsafe-inline', por um plugin de vite.config.js
         (apply: 'serve'); o build e o vite preview mantêm a política estrita.
-      - font-src: 'self' — nenhuma fonte externa (sem Google Fonts/CDN, confirmado em index.css
-        e tailwind.config.js).
+      - font-src: 'self' — nenhuma fonte externa (sem Google Fonts/CDN, confirmado em index.css).
       - object-src 'none' / base-uri 'self' — hardening padrão, sem uso conhecido no app.
       Limitação conhecida: frame-ancestors, report-uri e sandbox são ignorados quando a CSP vem
       de <meta> (só funcionam via header HTTP real). GitHub Pages não permite configurar headers

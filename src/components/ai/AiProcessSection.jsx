@@ -13,7 +13,7 @@ import { aiContextGap } from '../../utils/aiProcess.js';
 import { linkTargetProps, useNewTab } from '../../lib/newTab.js';
 import { NewTabHint } from '../NewTabHint.jsx';
 
-const CARD = 'bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow';
+const CARD = 'bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 hover:shadow-md transition-shadow';
 const NOTE = 'text-xs text-gray-500 dark:text-slate-400';
 
 /**

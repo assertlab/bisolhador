@@ -189,7 +189,7 @@ export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
     <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex flex-col">
       <Header onSettingsClick={() => setIsSettingsOpen(true)} />
 
-      <div className="flex-grow py-10">
+      <div className="grow py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header Section */}
           <div className="mb-8">
@@ -247,7 +247,7 @@ export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
 
           {/* Chart Section */}
           {chartData && (
-            <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 mb-6">
+            <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 mb-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
                 <h2 className="text-lg font-semibold text-shark dark:text-white">
                   {t("timeline.chartTitle")}
@@ -276,7 +276,7 @@ export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
           {/* Stats Summary */}
           {filteredData && filteredData.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6">
+              <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 dark:text-slate-400">
@@ -302,7 +302,7 @@ export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6">
+              <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 dark:text-slate-400">
@@ -328,7 +328,7 @@ export function Timeline({ isSettingsOpen, setIsSettingsOpen }) {
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6">
+              <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 dark:text-slate-400">

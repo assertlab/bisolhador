@@ -211,7 +211,7 @@ export function Classroom({ isSettingsOpen, setIsSettingsOpen }) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex flex-col">
       <Header onSettingsClick={() => setIsSettingsOpen(true)} />
-      <main className="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <main className="grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         <header className="space-y-2">
           <h1 className="text-3xl font-bold text-shark dark:text-white">{t('classroom.title')}</h1>
           <p className="text-gray-600 dark:text-slate-300">{t('classroom.subtitle', { max: CLASSROOM_MAX_REPOS })}</p>
@@ -234,7 +234,7 @@ export function Classroom({ isSettingsOpen, setIsSettingsOpen }) {
           </div>
         )}
 
-        <form onSubmit={submit} action="/turma" className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 space-y-4">
+        <form onSubmit={submit} action="/turma" className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 space-y-4">
           <fieldset className="flex flex-wrap items-end gap-3 pb-3 border-b border-gray-100 dark:border-slate-700">
             <legend className="text-sm font-medium text-gray-700 dark:text-slate-200 mb-2">{t('classroom.importTitle')}</legend>
             <label className="text-sm text-gray-700 dark:text-slate-200">
@@ -295,7 +295,7 @@ export function Classroom({ isSettingsOpen, setIsSettingsOpen }) {
         {/* Results: every link opens in a new tab (the analysis lives only in memory; see lib/newTab.js) */}
         {total > 0 && (
           <NewTabContext.Provider value>
-            <section className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 space-y-4">
+            <section className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold text-shark dark:text-white">
                   {t('classroom.resultsTitle', { from: period.from, to: period.to })}
@@ -318,7 +318,7 @@ export function Classroom({ isSettingsOpen, setIsSettingsOpen }) {
               </div>
               {/* relative: contains the absolutely positioned sr-only spans, which otherwise widen the page.
                   The container query lets the detail panel be as wide as this box, not the table. */}
-              <div className="relative overflow-x-auto [container-type:inline-size]">
+              <div className="relative overflow-x-auto @container">
                 <table className="min-w-full divide-y divide-gray-200 dark:divide-slate-700 text-sm">
                   <thead className="bg-gray-50 dark:bg-slate-700">
                     <tr>
@@ -354,7 +354,7 @@ export function Classroom({ isSettingsOpen, setIsSettingsOpen }) {
                                   aria-controls={open ? detailId : undefined}
                                   aria-label={t(open ? 'classroom.ai.collapse' : 'classroom.ai.expand', { repo: shownName })}
                                   title={t(open ? 'classroom.ai.collapse' : 'classroom.ai.expand', { repo: shownName })}
-                                  className="mr-2 inline-flex w-5 h-5 items-center justify-center rounded border border-gray-300 dark:border-slate-600 text-xs text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700"
+                                  className="mr-2 inline-flex w-5 h-5 items-center justify-center rounded-sm border border-gray-300 dark:border-slate-600 text-xs text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700"
                                 >
                                   <span aria-hidden="true">{open ? '−' : '+'}</span>
                                 </button>
@@ -377,7 +377,7 @@ export function Classroom({ isSettingsOpen, setIsSettingsOpen }) {
                               <td colSpan={COLUMNS.length + 1} className="bg-gray-50 dark:bg-slate-900/40 px-3 py-4">
                                 {/* The cell spans the whole (scrolling) table: pin the panel to the visible part
                                     and cap it at the scroll box width (100cqw) minus the cell padding. */}
-                                <div className="sticky left-3 w-[calc(100cqw-1.5rem)] max-w-5xl space-y-4 break-words">
+                                <div className="sticky left-3 w-[calc(100cqw-1.5rem)] max-w-5xl space-y-4 wrap-break-word">
                                   <h3 className="text-base font-semibold text-shark dark:text-white">{t('aiProcess.title')} — {shownName}</h3>
                                   {/* GitLab rows read the GitLab wording (lib/platformText.js) */}
                                   <PlatformProvider provider={row.provider}>
@@ -395,7 +395,7 @@ export function Classroom({ isSettingsOpen, setIsSettingsOpen }) {
                 </table>
               </div>
               {anyPrivate && (
-                <p role="note" className="text-xs bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-300 px-3 py-2 rounded">
+                <p role="note" className="text-xs bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-300 px-3 py-2 rounded-sm">
                   🔒 {t('classroom.privateNote')}
                 </p>
               )}

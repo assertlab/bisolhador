@@ -30,7 +30,7 @@ export function Guide({ isSettingsOpen, setIsSettingsOpen }) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex flex-col">
       <Header onSettingsClick={() => setIsSettingsOpen(true)} />
-      <main className="flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <main className="grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <header className="space-y-3">
           <h1 className="text-3xl font-bold text-shark dark:text-white">{t('guide.title')}</h1>
           <p className="text-gray-600 dark:text-slate-300">{t('guide.intro')}</p>
@@ -59,7 +59,7 @@ export function Guide({ isSettingsOpen, setIsSettingsOpen }) {
                   id={item.id}
                   tabIndex={-1}
                   // :target doesn't update on pushState navigation (cards use <Link>)
-                  className={`scroll-mt-24 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm p-6 space-y-3 outline-none ${item.id === target ? 'ring-2 ring-ocean' : ''}`}
+                  className={`scroll-mt-24 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-6 space-y-3 outline-hidden ${item.id === target ? 'ring-2 ring-ocean' : ''}`}
                 >
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{t(`guide.items.${item.id}.name`)}</h3>
                   <dl className="space-y-2 text-sm text-gray-700 dark:text-slate-300">

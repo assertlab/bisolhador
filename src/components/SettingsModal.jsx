@@ -64,7 +64,7 @@ export function SettingsModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl max-w-md w-full mx-4">
         {/* Header */}
         <div className="px-6 py-4 border-b border-gray-200 dark:border-slate-700">
@@ -89,7 +89,7 @@ export function SettingsModal({ isOpen, onClose }) {
               value={token}
               onChange={(e) => setToken(e.target.value)}
               placeholder={t('settings.tokenPlaceholder')}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white rounded-md shadow-sm focus:outline-none focus:ring-ocean focus:border-ocean"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white rounded-md shadow-xs focus:outline-hidden focus:ring-ocean focus:border-ocean"
             />
           </div>
 
@@ -108,7 +108,7 @@ export function SettingsModal({ isOpen, onClose }) {
                   onChange={(e) => setGitlabTokens((prev) => ({ ...prev, [host]: e.target.value }))}
                   placeholder="glpat-xxxxxxxxxxxxxxxxxxxx"
                   autoComplete="off"
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white rounded-md shadow-sm focus:outline-none focus:ring-ocean focus:border-ocean"
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white rounded-md shadow-xs focus:outline-hidden focus:ring-ocean focus:border-ocean"
                 />
                 {gitlabChecks[host] && (
                   <p role="status" className={`mt-1 text-xs ${gitlabChecks[host].ok ? 'text-green-700 dark:text-green-400' : 'text-amber-700 dark:text-amber-400'}`}>
@@ -155,14 +155,14 @@ export function SettingsModal({ isOpen, onClose }) {
         <div className="px-6 py-4 border-t border-gray-200 dark:border-slate-700 flex justify-end space-x-3">
           <button
             onClick={handleCancel}
-            className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 bg-gray-100 dark:bg-slate-700 border border-gray-300 dark:border-slate-600 rounded-md hover:bg-gray-200 dark:hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+            className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-slate-300 bg-gray-100 dark:bg-slate-700 border border-gray-300 dark:border-slate-600 rounded-md hover:bg-gray-200 dark:hover:bg-slate-600 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
           >
             {t('settings.buttons.cancel')}
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="px-4 py-2 text-sm font-medium text-white bg-ocean border border-transparent rounded-md hover:bg-sky-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ocean"
+            className="px-4 py-2 text-sm font-medium text-white bg-ocean border border-transparent rounded-md hover:bg-sky-600 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-ocean"
           >
             {t('settings.buttons.save')}
           </button>

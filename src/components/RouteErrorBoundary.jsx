@@ -13,7 +13,7 @@ function ErrorPage({ error }) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex flex-col">
       <Header onSettingsClick={() => setIsSettingsOpen(true)} />
-      <main className="flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-4">
+      <main className="grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-4">
         <div role="alert" className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 px-4 py-3 rounded-md text-sm">
           {t(isChunkLoadError(error) ? 'errors.chunkLoad' : 'errors.pageCrash')}
         </div>

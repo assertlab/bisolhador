@@ -11,6 +11,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.32.0] - 2026-12-31
+
+### ⚠️ Navegadores mínimos
+
+- **Safari 16.4, Chrome 111 e Firefox 128** (exigência do Tailwind v4). Em versões mais antigas, o visual pode aparecer quebrado.
+
+### 🔧 Internal
+
+- **Tailwind CSS 3 → 4**, com a mesma aparência. Sai o PostCSS (`autoprefixer`, `postcss`, `tailwind.config.js`) e entra o plugin `@tailwindcss/vite`; o tema fica em `src/index.css` e `src/palette.css`. Mantidos da v3: a paleta de cores (a mesma dos gráficos e dos PDFs), a cor padrão das bordas e do texto de exemplo dos campos, e o cursor dos botões.
+- O Dependabot volta a propor versões major do Tailwind, num grupo próprio.
+
+### 🎨 Diferenças visíveis
+
+- Em telas de toque, os botões não ficam mais com a cor de "mouse em cima" depois do toque.
+- Espaçamentos de poucos pixels: +12 px acima de um link no Guia de IA, +6 px acima do link "Como interpretar" em "As fontes não concordam" (IA no Processo), −2 px nos campos de data do Modo Turma. Um bloco do esqueleto de carregamento do Dashboard passa a ter largura fixa.
+
+---
+
 ## [3.31.9] - 2026-12-31
 
 ### 🐛 Fixed

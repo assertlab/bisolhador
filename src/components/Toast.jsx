@@ -36,7 +36,7 @@ export function ToastContainer() {
             <p className="text-sm mr-3">{toast.message}</p>
             <button
               onClick={() => dismissToast(toast.id)}
-              className={`flex-shrink-0 transition-colors ${style.icon}`}
+              className={`shrink-0 transition-colors ${style.icon}`}
               aria-label={t('toast.close')}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

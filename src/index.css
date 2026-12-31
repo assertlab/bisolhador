@@ -1,6 +1,39 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Classes procuradas só em src/: por padrão a v4 varre o repositório inteiro, documentação inclusive. */
+@import 'tailwindcss' source('.');
+@import './palette.css';
+
+/* Tema escuro pela classe .dark no <html> (useTheme.js), não pela preferência do sistema. */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-shark: #0f172a; /* Nosso azul escuro institucional */
+  --color-ocean: #0ea5e9; /* Azul vibrante (Botões/Links) */
+  --color-coral: #f97316; /* Laranja (Alertas/Crunch) */
+}
+
+/* Padrões da v3 que a v4 mudou e as telas usam. */
+@layer base {
+  /* Borda sem cor definida: cinza claro (na v4, a cor do texto). */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Texto de exemplo dos campos: cinza (na v4, a cor do texto com 50%). */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  /* Mãozinha nos botões (na v4, seta). */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 /* Define o fundo cinza claro padrão estilo SaaS */
 body {

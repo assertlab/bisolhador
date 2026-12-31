@@ -23,7 +23,7 @@ export function TimeRangeFilter({
             disabled={disabled}
             className={`px-3 py-1 text-sm font-medium rounded-md transition-colors ${
               currentRange === range
-                ? "bg-white dark:bg-slate-800 text-shark dark:text-white shadow-sm"
+                ? "bg-white dark:bg-slate-800 text-shark dark:text-white shadow-xs"
                 : "text-gray-600 dark:text-slate-400 hover:text-shark dark:hover:text-white"
             } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
           >
