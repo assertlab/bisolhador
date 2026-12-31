@@ -16,12 +16,19 @@
 -- formatos são aceitos. Texto que o banco não converte é ignorado, como no app
 -- (parseFullReport): uma linha ruim não derruba o histórico inteiro.
 --
--- Só cria uma função nova; get_repo_history continua, para quem estiver com a
+-- Substitui a versão que só recebia o nome; rodar DEPOIS de analytics_searches.sql
+-- (usa provider e host). get_repo_history continua, para quem estiver com a
 -- versão antiga do app aberta. ORDEM: rodar este SQL ANTES de publicar o app.
 -- Rodar no SQL Editor do Supabase. Idempotente.
+-- p_provider/p_host (fase 4 do GitLab): sem eles, o histórico é do GitHub, como sempre foi.
+DROP FUNCTION IF EXISTS public.get_repo_history_summary(text, text, text);
 DROP FUNCTION IF EXISTS public.get_repo_history_summary(text);
 
-CREATE OR REPLACE FUNCTION public.get_repo_history_summary(p_repo_name text)
+CREATE OR REPLACE FUNCTION public.get_repo_history_summary(
+  p_repo_name text,
+  p_provider text DEFAULT 'github',
+  p_host text DEFAULT 'github.com'
+)
 RETURNS TABLE (
   id bigint,
   created_at timestamp with time zone,
@@ -42,7 +49,9 @@ BEGIN
   FOR v_row IN
     SELECT s.id, s.created_at
     FROM analytics_searches s
-    WHERE LOWER(s.repo_name) = LOWER(p_repo_name)
+    WHERE s.provider = p_provider
+      AND s.host = LOWER(p_host)
+      AND LOWER(s.repo_name) = LOWER(p_repo_name)
     ORDER BY s.created_at DESC, s.id DESC
   LOOP
     v_day := (v_row.created_at AT TIME ZONE 'America/Recife')::date;
@@ -96,11 +105,11 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE ON FUNCTION public.get_repo_history_summary(text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_repo_history_summary(text, text, text) TO anon, authenticated;
 NOTIFY pgrst, 'reload schema';
 
-COMMENT ON FUNCTION public.get_repo_history_summary(text) IS
+COMMENT ON FUNCTION public.get_repo_history_summary(text, text, text) IS
   'Histórico enxuto (Timeline e Benchmark): última análise com relatório de cada dia (America/Recife), só com os campos que o app lê.';
 
--- Esperado: exatamente UMA linha, get_repo_history_summary(text).
+-- Esperado: exatamente UMA linha, get_repo_history_summary(text, text, text).
 SELECT oid::regprocedure AS deployed_signature FROM pg_proc WHERE proname = 'get_repo_history_summary';

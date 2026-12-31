@@ -2,7 +2,8 @@
 --
 -- A tabela foi criada pelo painel do Supabase e só passou a ser versionada em
 -- 2026-12-31, a partir da estrutura em produção. Este arquivo serve de referência
--- e para recriar o banco; na tabela existente, o CREATE não faz nada.
+-- e para recriar o banco; na tabela existente, o CREATE não faz nada. Idempotente.
+-- Rodar ANTES das funções desta pasta: elas usam provider e host.
 --
 -- Acesso: só pelas RPCs SECURITY DEFINER desta pasta. RLS habilitada sem nenhuma
 -- policy é o estado correto (ver "Decisões Arquiteturais" no AGENTS.md): não criar
@@ -25,6 +26,25 @@ CREATE TABLE IF NOT EXISTS public.analytics_searches (
   -- quem lê precisa aceitar os dois (parseFullReport, get_repo_history_summary).
   full_report jsonb
 );
+
+-- Plataforma e host (fase 4 do GitLab, docs/ESTUDO_GITLAB.md). Tudo o que existia
+-- antes é do GitHub: o valor padrão preenche as linhas antigas, e também as que
+-- clientes antigos gravarem sem informar a plataforma. Um projeto é identificado
+-- por (provider, host, lower(repo_name)): o mesmo nome existe em várias instâncias.
+ALTER TABLE public.analytics_searches
+  ADD COLUMN IF NOT EXISTS provider text NOT NULL DEFAULT 'github',
+  ADD COLUMN IF NOT EXISTS host text NOT NULL DEFAULT 'github.com';
+
+ALTER TABLE public.analytics_searches DROP CONSTRAINT IF EXISTS analytics_searches_provider_host_check;
+ALTER TABLE public.analytics_searches ADD CONSTRAINT analytics_searches_provider_host_check CHECK (
+  (provider = 'github' AND host = 'github.com')
+  OR (provider = 'gitlab' AND host <> 'github.com' AND length(host) <= 260
+      AND host ~ '^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}(:[0-9]{1,5})?$')
+);
+
+-- Chave das consultas de histórico e por data.
+CREATE INDEX IF NOT EXISTS analytics_searches_project_idx
+  ON public.analytics_searches (provider, host, lower(repo_name), created_at DESC);
 
 ALTER TABLE public.analytics_searches ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.analytics_searches FROM PUBLIC, anon, authenticated;

@@ -35,6 +35,7 @@ AS $function$
     SELECT LOWER(repo_name) AS repo_key, repo_name, created_at, language, stars, health_score
     FROM analytics_searches
     WHERE status = 'success' AND repo_name IS NOT NULL
+      AND provider = 'github' -- só GitHub (decisão de 2026-11-14, AGENTS.md)
   ),
   latest_snapshots AS (
     SELECT DISTINCT ON (repo_key) repo_key, repo_name, created_at, language, stars, health_score

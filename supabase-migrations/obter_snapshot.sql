@@ -1,5 +1,5 @@
 -- obter_snapshot: lê um snapshot pelo id (link permanente /?id=).
--- Versionada em 2026-12-31 a partir da função em produção, sem mudança.
+-- Versionada em 2026-12-31 a partir da função em produção; depois ganhou provider e host.
 DROP FUNCTION IF EXISTS public.obter_snapshot(bigint);
 
 CREATE OR REPLACE FUNCTION public.obter_snapshot(p_id bigint)
@@ -13,6 +13,8 @@ AS $function$
     'full_report', full_report, -- O Frontend v2.8 vai ler isso
     -- Campos legacy para v2.7
     'repo_name', repo_name,
+    'provider', provider,
+    'host', host,
     'created_at', created_at,
     'stars', stars,
     'health_score', health_score,
