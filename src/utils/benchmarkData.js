@@ -3,8 +3,9 @@ import { normalizeSnapshotProcessMetrics, leadTimeDays, formatDuration } from '.
 import { SNAPSHOT_TIMEZONE, DAY_MS } from '../constants.js';
 import { addDeleteRatioOf } from './activityStats.js';
 
-// Benchmark data from a repo's Supabase history (get_repo_history: id,
-// created_at, full_report — no flat columns). Until 2026-10 the Benchmark read
+// Benchmark data from a repo's Supabase history (get_repo_history_summary: id,
+// created_at, full_report — no flat columns; the report has only the fields read here and in
+// timelineData.js: reading a new one means adding it to that SQL function). Until 2026-10 the Benchmark read
 // the LAST row even when it had no report, turned every missing value into 0
 // (fork health "0%", "0 ⭐" points in the line) and showed old-method values
 // (mean lead time, self-merge, all-time bus factor with bots) next to new ones.
