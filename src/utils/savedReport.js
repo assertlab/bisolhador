@@ -1,15 +1,21 @@
+import { isGitlabBot } from './gitlabData.js';
+
 /**
  * What goes to the public database, as opposed to what the page shows: anyone can
  * open a saved report (permalink, RPC), so it carries no e-mail address and only the
  * fields a snapshot renders of each commit and pull request.
  *
  * GitLab commits have no account, only the author's name, usually a real one: people
- * are saved as "person:1", "person:2"… (the contributors' order) and shown as
- * "Person 1" by nameSavedPeople. The live analysis and Classroom keep the names.
+ * are saved as "person:1", "person:2"… (the contributors' order; bots keep
+ * their name) and shown as "Person 1" by nameSavedPeople. The live analysis and Classroom keep the names.
  * Titles, branch names and descriptions are saved as written, minus e-mails.
  */
-const EMAIL = /[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,}/gi;
+// Bounded and only run on strings with an "@": commit titles are untrusted and may be huge.
+const EMAIL = /[\p{L}\p{M}\p{N}_.+-]{1,64}@(?:[\p{L}\p{M}\p{N}_-]{1,63}\.)+\p{L}{2,}/gu;
+const withoutEmails = (s) => (s.includes('@') ? s.replace(EMAIL, '[e-mail]') : s);
+const TITLE_MAX = 300;
 const PERSON = /^person:(\d+)$/;
+const person = (index) => `person:${index + 1}`;
 
 function mapStrings(value, fn) {
   if (typeof value === 'string') return fn(value);
@@ -23,42 +29,56 @@ const savedCommit = (c) => ({
   sha: c.sha,
   html_url: c.html_url,
   commit: {
-    message: String(c.commit?.message ?? '').split('\n')[0],
+    message: String(c.commit?.message ?? '').split('\n')[0].slice(0, TITLE_MAX),
     author: { name: c.commit?.author?.name ?? null, date: c.commit?.author?.date ?? null },
   },
   author: c.author ? { login: c.author.login, avatar_url: c.author.avatar_url } : null,
 });
 
-const savedPullRequest = ({ number, title, html_url, state, created_at, merged_at }) => ({ number, title, html_url, state, created_at, merged_at });
+const savedPullRequest = ({ number, title, html_url, state, created_at, merged_at }) => ({ number, title: String(title ?? '').slice(0, TITLE_MAX), html_url, state, created_at, merged_at });
 
+/**
+ * People numbered by their row in the contributors table. The table groups commits by e-mail
+ * (`key`, see contributorStats), so commits are matched by it too: names repeat and vary.
+ * keyDevelopers is the start of the same table; topContributor is its first row.
+ */
 function withoutNames(report) {
-  const ids = new Map();
-  const id = (name) => {
-    if (!name) return name;
-    if (!ids.has(name)) ids.set(name, `person:${ids.size + 1}`);
-    return ids.get(name);
+  const keys = (report.contributors ?? []).map((p) => p.key);
+  const nameOf = ({ name, email } = {}) => {
+    if (isGitlabBot({ name, email })) return name;
+    const key = (email || name || '').toLowerCase();
+    if (!key) return null;
+    if (!keys.includes(key)) keys.push(key);
+    return person(keys.indexOf(key));
   };
-  const people = (list) => list?.map((p) => ({ ...p, login: id(p.login) }));
-  // Contributors first: they set the numbering
-  const contributors = people(report.contributors);
+  const numbered = (list) => list?.map((p, i) => ({ ...p, key: undefined, login: person(i) }));
   return {
     ...report,
-    contributors: contributors ?? report.contributors,
-    ...(report.busFactor?.topContributor && { busFactor: { ...report.busFactor, topContributor: id(report.busFactor.topContributor) } }),
-    ...(report.busFactorAnalysis?.keyDevelopers && { busFactorAnalysis: { ...report.busFactorAnalysis, keyDevelopers: people(report.busFactorAnalysis.keyDevelopers) } }),
-    recentCommits: report.recentCommits?.map((c) => ({ ...c, commit: { ...c.commit, author: { ...c.commit.author, name: id(c.commit.author.name) } } })) ?? report.recentCommits,
+    contributors: numbered(report.contributors) ?? report.contributors,
+    ...(report.busFactor?.topContributor && { busFactor: { ...report.busFactor, topContributor: person(0) } }),
+    ...(report.busFactorAnalysis?.keyDevelopers && { busFactorAnalysis: { ...report.busFactorAnalysis, keyDevelopers: numbered(report.busFactorAnalysis.keyDevelopers) } }),
+    recentCommits: report.recentCommits?.map((c) => ({ ...c, commit: { ...c.commit, author: { ...c.commit?.author, name: nameOf(c.commit?.author) } } })) ?? report.recentCommits,
   };
 }
 
 /** The report as it is persisted (analytics.saveSearch). Doesn't change the one on screen. */
 export function toSavedReport(report) {
-  const slim = {
-    ...report,
-    recentCommits: report.recentCommits?.map(savedCommit) ?? report.recentCommits,
-    recentPRs: report.recentPRs?.map(savedPullRequest) ?? report.recentPRs,
-  };
-  // Names before e-mails: a GitLab author without a name goes by the e-mail
-  return mapStrings(report.provider === 'gitlab' ? withoutNames(slim) : slim, (s) => s.replace(EMAIL, '[e-mail]'));
+  // Names first: they need the e-mails the next step drops
+  const people = report.provider === 'gitlab' ? withoutNames(report) : report;
+  return mapStrings({
+    ...people,
+    recentCommits: people.recentCommits?.map(savedCommit) ?? people.recentCommits,
+    recentPRs: people.recentPRs?.map(savedPullRequest) ?? people.recentPRs,
+  }, withoutEmails);
+}
+
+/**
+ * A saved report's commit and PR links, kept only when they point to the project's own platform:
+ * anyone can write a row, and the page would send visitors wherever it says.
+ */
+export function withCheckedLinks(report, host) {
+  const checked = (list) => (Array.isArray(list) ? list.map((x) => ({ ...x, html_url: String(x?.html_url ?? '').startsWith(`https://${host}/`) ? x.html_url : null })) : list);
+  return { ...report, recentCommits: checked(report.recentCommits), recentPRs: checked(report.recentPRs) };
 }
 
 /** A saved report with "person:1" as "Person 1", in the page's language. */

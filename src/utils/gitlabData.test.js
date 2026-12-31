@@ -33,6 +33,17 @@ describe('isGitlabBot', () => {
 });
 
 describe('toRepoData', () => {
+  it('all_public only when every feature level is reported and none is members-only', () => {
+    const levels = { repository_access_level: 'enabled', merge_requests_access_level: 'enabled', issues_access_level: 'disabled', builds_access_level: 'enabled', releases_access_level: 'enabled' };
+    const all = (extra) => toRepoData({ visibility: 'public', ...levels, ...extra }).all_public;
+    expect(all({})).toBe(true);
+    for (const k of Object.keys(levels)) {
+      expect(all({ [k]: 'private' })).toBe(false);
+      expect(all({ [k]: undefined })).toBe(false);
+    }
+    expect(all({ visibility: 'internal' })).toBe(false);
+  });
+
   const project = {
     path_with_namespace: 'g/sub/p', visibility: 'public', default_branch: 'main', description: 'd', created_at: '2020-01-01T00:00:00Z',
     last_activity_at: '2026-11-01T00:00:00Z', namespace: { kind: 'group' }, star_count: 5, forks_count: 2, web_url: 'https://gitlab.com/g/sub/p',

@@ -18,6 +18,8 @@ describe('toRepoData: platform of a saved analysis', () => {
   it('GitHub: rows and reports from before the platform columns still open', () => {
     const old = { id: 2, repo_name: 'a/b', stars: 5, created_at: '2025-12-01T00:00:00Z', full_report: null };
     expect(toRepoData(old)).toMatchObject({ fullName: 'a/b', isSnapshot: true });
-    expect(toRepoData({ ...old, provider: 'github', host: 'github.com', full_report: { fullName: 'a/b', provider: 'gitlab', host: 'x' } })).toMatchObject({ provider: 'github', host: 'github.com' });
+    expect(toRepoData({ ...old, provider: 'github', host: 'github.com', full_report: { fullName: 'c/d', provider: 'gitlab', host: 'x', url: 'https://evil.example/login' } }))
+      .toMatchObject({ provider: 'github', host: 'github.com', fullName: 'a/b', url: 'https://github.com/a/b' });
+    expect(toRepoData({ ...old, repo_name: 'x', full_report: { url: 'https://evil.example' } }).url).toBeNull();
   });
 });

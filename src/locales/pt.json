@@ -600,7 +600,8 @@
     "errorGeneral": "Erro ao gerar link de compartilhamento",
     "notSavedPrivate": "Análises de repositórios privados nunca são gravadas, por isso não há link permanente. O endereço desta página só mostra a análise para quem tiver acesso ao repositório e um token salvo.",
     "notSavedContributors_gitlab": "As estatísticas de contribuidores deste projeto não puderam ser calculadas por inteiro (mais de {{commitCap}} commits nos últimos 12 meses, ou uma falha do GitLab), por isso esta análise não foi salva e não há link permanente.",
-    "errorNotSaved_gitlab": "Este resultado não foi salvo porque alguns indicadores não puderam ser carregados (veja o aviso de dados parciais), então não há link permanente. Recarregue a página em instantes."
+    "errorNotSaved_gitlab": "Este resultado não foi salvo porque alguns indicadores não puderam ser carregados (veja o aviso de dados parciais), então não há link permanente. Recarregue a página em instantes.",
+    "notSavedMembersOnly": "O projeto é público, mas alguma parte dele (commits, merge requests, issues, pipelines ou releases) é restrita aos membros, ou o GitLab não confirmou que não é. Como a análise usou o seu token, ela não foi salva, e não há link permanente."
   },
   "snapshot": {
     "title": "Modo Histórico",

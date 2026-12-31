@@ -600,7 +600,8 @@
     "errorGeneral": "Error generating share link",
     "notSavedPrivate": "Analyses of private repositories are never saved, so there is no permanent link. This page's address only shows the analysis to people with access to the repository and a saved token.",
     "notSavedContributors_gitlab": "This project's contributor statistics couldn't be fully computed (more than {{commitCap}} commits in the last 12 months, or a GitLab failure), so this analysis wasn't saved and there's no permanent link.",
-    "errorNotSaved_gitlab": "This result wasn't saved because some indicators couldn't be loaded (see the partial-data warning), so there's no permanent link. Reload the page in a moment."
+    "errorNotSaved_gitlab": "This result wasn't saved because some indicators couldn't be loaded (see the partial-data warning), so there's no permanent link. Reload the page in a moment.",
+    "notSavedMembersOnly": "The project is public, but part of it (commits, merge requests, issues, pipelines or releases) is limited to members, or GitLab didn't confirm that it isn't. Since the analysis used your token, it wasn't saved, and there's no permanent link."
   },
   "snapshot": {
     "title": "Historical Mode",

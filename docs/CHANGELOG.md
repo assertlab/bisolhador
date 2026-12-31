@@ -22,7 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **O registro salvo não leva os nomes das pessoas de projetos do GitLab**: elas aparecem numeradas ("Pessoa 1"). A análise ao vivo, os arquivos exportados dela e o Modo Turma não mudam.
 - Nas duas plataformas, o registro salvo guarda só os campos de commits e PRs que a página mostra, sem endereços de e-mail.
-- Ao abrir uma análise salva do GitLab, a plataforma, o nome e o link do projeto são conferidos contra as instâncias aceitas.
+- Projeto público do GitLab com partes restritas aos membros (commits, merge requests, issues, pipelines ou releases), analisado com token, não é gravado; se o GitLab não informar os níveis de acesso, também não.
+- Ao abrir uma análise salva, a plataforma, o nome e os links são conferidos: só apontam para a plataforma do projeto.
 
 ### 🔧 Internal
 

@@ -257,9 +257,9 @@ describe('fetchRepositoryData: GitLab', () => {
 
   it('saves no name and no e-mail, while the page keeps the names', async () => {
     const week = Math.floor(Date.now() / 1000) - 86_400;
-    const person = (login, total) => ({ author: { login, avatar_url: null, type: 'User' }, total, weeks: [{ w: week, c: total }] });
+    const person = (login, total, key) => ({ author: { key, login, avatar_url: null, type: 'User' }, total, weeks: [{ w: week, c: total }] });
     mockGitlab({
-      fetchContributorStats: vi.fn(async () => [person('Ana Souza', 30), person('bia@cin.ufpe.br', 10)]),
+      fetchContributorStats: vi.fn(async () => [person('Ana Souza', 30, 'ana@cin.ufpe.br'), person('bia@cin.ufpe.br', 10, 'bia@cin.ufpe.br')]),
       fetchCommits: vi.fn(async () => [{ sha: 'a1', html_url: 'https://gitlab.com/g/sub/p/-/commit/a1', author: null, parents: [], commit: { message: 'feat: x\n\nCo-authored-by: Caio Lima <caio@cin.ufpe.br>', author: { name: 'Ana Souza', email: 'ana@cin.ufpe.br', date: '2026-12-01T00:00:00Z' } } }]),
       fetchRecentPullRequests: vi.fn(async () => [{ number: 1, title: 'MR', html_url: 'https://gitlab.com/g/sub/p/-/merge_requests/1', state: 'open', created_at: '2026-12-01T00:00:00Z', merged_at: null, user: { login: 'asouza', type: 'User' } }]),
     });
@@ -270,6 +270,20 @@ describe('fetchRepositoryData: GitLab', () => {
     expect(saved.busFactor.topContributor).toBe('person:1');
     expect(saved.recentCommits[0].commit.author.name).toBe('person:1');
     expect(JSON.stringify(saved)).not.toMatch(/Ana Souza|Caio|asouza|@/);
+  });
+
+  it.each([
+    ['with a token and everything public', true, true, 1],
+    ['with a token and a members-only (or unconfirmed) feature', true, false, 0],
+    ['without a token, when only public data comes back', false, false, 1],
+  ])('a public project %s', async (_name, token, all_public, saves) => {
+    hasToken.value = token;
+    mockGitlab({ fetchPullRequestReviewStats: vi.fn(async () => []), fetchBranchActivity: vi.fn(async () => ({ totalCount: 2, branches: [], capped: false })), fetchTagDates: vi.fn(async () => ({ total: 0, dates: [], fullPage: false })) });
+    const base = await gitlab.fetchRepository();
+    gitlab.fetchRepository = vi.fn(async () => ({ ...base, all_public }));
+    const report = await fetchRepositoryData('gitlab.com/g/sub/p');
+    expect(saveSearch).toHaveBeenCalledTimes(saves);
+    expect(Boolean(report.membersOnly)).toBe(saves === 0);
   });
 
   it.each(['internal', 'private'])('a %s project is analyzed as private (internal counts as private): never saved, GA off', async (visibility) => {

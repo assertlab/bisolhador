@@ -6,6 +6,7 @@ import { normalizeSnapshotContributors } from '../utils/contributors.js';
 import { normalizeSnapshotActivity } from '../utils/activityStats.js';
 import { normalizeSnapshotPractices } from '../utils/projectPractices.js';
 import { normalizeSnapshotAiProcess } from '../utils/aiProcess.js';
+import { withCheckedLinks } from '../utils/savedReport.js';
 import { parseRepoRef, savedRowRef, repoWebUrl } from '../utils/repoRef.js';
 import { CACHE_STALE_TIME_MS } from '../constants.js';
 
@@ -14,7 +15,7 @@ import { CACHE_STALE_TIME_MS } from '../constants.js';
 // Exportada para os testes.
 export function toRepoData(snapshotResult) {
   const report = parseFullReport(snapshotResult.full_report, 'useSnapshot');
-  const data = report ? normalizeSnapshotAiProcess(normalizeSnapshotPractices(normalizeSnapshotActivity(normalizeSnapshotContributors(normalizeSnapshotProcessMetrics(report))))) : createMockRepoData(snapshotResult);
+  let data = report ? normalizeSnapshotAiProcess(normalizeSnapshotPractices(normalizeSnapshotActivity(normalizeSnapshotContributors(normalizeSnapshotProcessMetrics(report))))) : createMockRepoData(snapshotResult);
 
   // As colunas dizem de onde é o projeto, não o relatório. GitLab: só instâncias aceitas por este
   // build, e o link vem do par conferido (a página não aponta para um host qualquer gravado no banco).
@@ -22,9 +23,14 @@ export function toRepoData(snapshotResult) {
     const ref = savedRowRef(snapshotResult);
     if (!ref) throw new Error(`Snapshot de um projeto fora das instâncias aceitas: ${snapshotResult.host}`);
     Object.assign(data, { provider: ref.provider, host: ref.host, fullName: ref.path, url: repoWebUrl(ref) });
-  } else if (data.provider === 'gitlab') {
-    Object.assign(data, { provider: 'github', host: 'github.com' });
+  } else {
+    const github = { provider: 'github', host: 'github.com' };
+    const ref = savedRowRef({ ...snapshotResult, ...github });
+    // Sem nome válido não há link
+    Object.assign(data, github, { fullName: ref?.path ?? data.fullName, url: ref ? repoWebUrl(ref) : null });
   }
+
+  data = withCheckedLinks(data, data.host);
 
   if (typeof data === 'object') {
     data.analysisDate = snapshotResult.created_at || new Date().toISOString();
