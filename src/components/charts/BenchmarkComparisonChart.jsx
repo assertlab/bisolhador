@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Bar } from 'react-chartjs-2';
 import { usePlatformTranslation } from '../../lib/platformText.js';
+import { shortRepoName } from '../../utils/repoRef.js';
 import useChartTheme from '../../hooks/useChartTheme';
 import { createBaseChartOptions } from '../../lib/chartDefaults';
 import { intlLocale } from '../../i18n.js';
@@ -69,7 +70,7 @@ export default function BenchmarkComparisonChart({ repos, metricCategory = 'popu
   const chartData = useMemo(() => {
     const activeConfigs = datasetConfigs[metricCategory] || datasetConfigs.popularity;
     return {
-      labels: repos?.map((repo) => repo.fullName) ?? [],
+      labels: repos?.map((repo) => shortRepoName(repo.fullName)) ?? [],
       datasets: activeConfigs.map((config) => ({
         label: t(config.labelKey, config.fallback),
         data: repos?.map(config.accessor) ?? [],

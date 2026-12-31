@@ -142,6 +142,15 @@ export const ownerAndRepo = (ref) => [ref.segments.slice(0, -1).join('/'), ref.s
  */
 export const repoListName = (ref) => (ref.provider === 'github' ? ref.path : `${ref.host}/${ref.path}`);
 
+/**
+ * repoListName for tight spots (bars, chart axis): a long GitLab path keeps its end, "…/team/project".
+ * Cut at the end instead, the projects of one group would all read the same.
+ */
+export function shortRepoName(fullName) {
+  const segments = String(fullName).split('/');
+  return segments.length > 3 ? `…/${segments.slice(-2).join('/')}` : segments.join('/');
+}
+
 /** Identity across platforms: the same "foo/bar" on GitHub and on GitLab are different projects. */
 export const repoKey = (ref) => `${ref.host}/${ref.path}`.toLowerCase();
 

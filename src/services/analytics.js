@@ -202,9 +202,10 @@ const analytics = {
   /**
    * Histórico de um repositório para a Timeline e o Benchmark: a última análise de cada dia,
    * com um full_report só dos campos que as duas leem (supabase-migrations/get_repo_history_summary.sql).
-   * @param {string} repoName - Nome do repositório (ex: 'facebook/react')
+   * @param {string} repoName - Caminho do repositório (ex: 'facebook/react', 'grupo/sub/projeto')
+   * @param {{provider: string, host: string}} platform
    */
-  async getRepoHistory(repoName) {
+  async getRepoHistory(repoName, { provider, host }) {
     if (
       !import.meta.env.VITE_SUPABASE_URL ||
       !import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -215,6 +216,8 @@ const analytics = {
     try {
       const { data, error } = await supabase.rpc("get_repo_history_summary", {
         p_repo_name: repoName,
+        p_provider: provider,
+        p_host: host,
       });
 
       if (error) {
@@ -234,9 +237,9 @@ const analytics = {
    * when every lookup failed, so "Supabase unavailable" doesn't read as
    * "no history".
    */
-  async getMergedHistory(names) {
+  async getMergedHistory(names, platform) {
     const unique = [...new Set(names.filter(Boolean).map((n) => n.toLowerCase()))];
-    const results = await Promise.all(unique.map((name) => this.getRepoHistory(name)));
+    const results = await Promise.all(unique.map((name) => this.getRepoHistory(name, platform)));
     if (unique.length > 0 && results.every((r) => r === null)) {
       throw new Error("HISTORY_UNAVAILABLE");
     }

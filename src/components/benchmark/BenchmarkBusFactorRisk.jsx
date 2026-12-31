@@ -1,4 +1,6 @@
 import { usePlatformTranslation } from '../../lib/platformText.js';
+import { shortRepoName } from '../../utils/repoRef.js';
+import { savedPersonName } from '../../utils/savedReport.js';
 import { formatters } from '../../utils/formatters.js';
 import { intlLocale } from '../../i18n.js';
 import { topShareLevel, TOP_SHARE_STYLE } from '../../utils/contributors.js';
@@ -32,14 +34,14 @@ export function BenchmarkBusFactorRisk({ repos }) {
               ></span>
               <div className="grow">
                 <div className="flex justify-between text-sm mb-1">
-                  <span className="text-gray-700 dark:text-slate-300 truncate max-w-[200px]">
-                    {repo.fullName}
+                  <span className="text-gray-700 dark:text-slate-300 truncate max-w-[200px]" title={repo.fullName}>
+                  {shortRepoName(repo.fullName)}
                   </span>
                   <span className={`font-semibold ${textBadge}`}>
                     {formatters.formatPercent(pct, intlLocale(i18n.language))}
                     {repo.busFactorTopContributor && pct != null && (
                       <span className="text-xs text-gray-400 dark:text-slate-500 ml-1">
-                        ({repo.busFactorTopContributor})
+                        ({savedPersonName(repo.busFactorTopContributor, t)})
                       </span>
                     )}
                   </span>

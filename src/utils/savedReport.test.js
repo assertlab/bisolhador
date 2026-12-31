@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { toSavedReport, nameSavedPeople, withCheckedLinks } from './savedReport.js';
+import { toSavedReport, nameSavedPeople, withCheckedLinks, savedPersonName } from './savedReport.js';
 
 const commit = (name, email, message = 'fix: y') => ({
   sha: 's', html_url: 'https://x/c/s', node_id: 'n', parents: [],
@@ -88,4 +88,9 @@ describe('withCheckedLinks', () => {
     expect(out.recentCommits.map((c) => c.html_url)).toEqual([links[0], null, null, null, null]);
     expect(out.recentPRs).toBeNull();
   });
+});
+
+it('savedPersonName translates only the saved number', () => {
+  const t = (key, { n }) => `Pessoa ${n}`;
+  expect(['person:2', 'ana', ''].map((v) => savedPersonName(v, t))).toEqual(['Pessoa 2', 'ana', '']);
 });

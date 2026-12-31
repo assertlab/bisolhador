@@ -81,8 +81,14 @@ export function withCheckedLinks(report, host) {
   return { ...report, recentCommits: checked(report.recentCommits), recentPRs: checked(report.recentPRs) };
 }
 
+/** "person:1" → "Person 1", in the page's language; anything else as it is. */
+export function savedPersonName(value, t) {
+  const m = PERSON.exec(value);
+  return m ? t('people.anonymous', { n: m[1] }) : value;
+}
+
 /** A saved report with "person:1" as "Person 1", in the page's language. */
 export function nameSavedPeople(report, t) {
   if (!report || report.provider !== 'gitlab') return report;
-  return mapStrings(report, (s) => { const m = PERSON.exec(s); return m ? t('people.anonymous', { n: m[1] }) : s; });
+  return mapStrings(report, (s) => savedPersonName(s, t));
 }

@@ -1,13 +1,14 @@
 {
   "errors": {
     "privateRepo": "Este repositório é privado. O Benchmark compara o histórico gravado, e análises de repositórios privados nunca são gravadas. Analise-o no Dashboard ou no Modo Turma, com o seu token.",
+    "privateRepo_gitlab": "Este projeto é privado ou interno. O Benchmark compara o histórico gravado, e análises desses projetos nunca são gravadas. Analise-o no Dashboard ou no Modo Turma, com o seu token.",
     "repoInputInvalid": "Endereço de repositório inválido. Use owner/repo para o GitHub, ou o endereço completo (com o host) para o GitLab.",
     "repoHostRequired": "Este caminho tem mais de dois níveis, o que só existe no GitLab. Inclua o host, por exemplo gitlab.com/grupo/subgrupo/projeto.",
     "repoHostNotAllowed": "Este endereço não é do GitHub nem de uma instância GitLab habilitada no Bisolhador, por isso não foi analisado.",
     "repoNameUnsafe": "O GitHub devolveu um nome de repositório com caracteres que o Bisolhador não aceita, por isso a análise foi interrompida.",
     "providerUnavailable": "A análise de repositórios em {{host}} não está disponível.",
     "privacyCheckFailed": "Não foi possível confirmar se este repositório é público (falha de rede ou limite de requisições do GitHub). Por segurança, ele não foi adicionado — tente novamente em instantes.",
-    "invalidRepoName": "Não foi possível abrir o histórico: o nome deste repositório contém caracteres inválidos.",
+    "privacyCheckFailed_gitlab": "Não foi possível confirmar se este projeto é público (falha de rede ou do GitLab). Por segurança, ele não foi adicionado — tente novamente em instantes.",
     "snapshotUnavailable": "Não foi possível carregar este snapshot: ele não existe, o link está incorreto ou o histórico está temporariamente indisponível. Confira o link ou tente novamente em instantes.",
     "pdfExport": "Não foi possível gerar o relatório PDF. Tente novamente em instantes.",
     "pdfModuleLoad": "Não foi possível carregar o gerador de PDF, provavelmente porque o Bisolhador foi atualizado depois que esta página foi aberta. Recarregue a página e tente de novo.",
@@ -489,7 +490,7 @@
     },
     "gitlab": {
       "title": "Projetos do GitLab",
-      "text": "No Dashboard, projetos públicos do GitLab são analisados sem token, e internos e privados com o token da instância. A análise de um projeto público fica salva, com link permanente e sem os nomes das pessoas; internos e privados nunca são gravados. Linha do Tempo e Benchmark ainda não existem para o GitLab, e o Ranking é só do GitHub. Algumas métricas são calculadas de outro jeito no GitLab: veja \"Diferenças no GitLab\" em Como interpretar. O que fica salvo, e em que casos nada é gravado, também está lá."
+      "text": "No Dashboard, projetos públicos do GitLab são analisados sem token, e internos e privados com o token da instância. A análise de um projeto público fica salva, com link permanente e sem os nomes das pessoas; internos e privados nunca são gravados. A Linha do Tempo e o Benchmark usam essas análises salvas; o Ranking é só do GitHub. Algumas métricas são calculadas de outro jeito no GitLab: veja \"Diferenças no GitLab\" em Como interpretar. O que fica salvo, e em que casos nada é gravado, também está lá."
     },
     "classroom": {
       "title": "Modo Turma",
@@ -538,6 +539,7 @@
     "error": {
       "title": "Erro ao Carregar Histórico",
       "noData": "Nenhum histórico encontrado para este repositório. Faça uma análise primeiro!",
+      "noData_gitlab": "Nenhum histórico encontrado para este projeto. Faça uma análise primeiro no Dashboard. Se ela não ficar salva, o botão Compartilhar explica o motivo.",
       "unavailable": "Não foi possível carregar o histórico agora (falha temporária no banco de dados). Tente novamente em instantes."
     }
   },
@@ -545,10 +547,11 @@
     "dataFrom": "Dados de",
     "notRecorded": "Nenhum dos repositórios tem esses dados registrados com o método atual: os registros salvos são anteriores à v3.8.0/v3.9.0. Analise-os novamente na página de busca para preencher a comparação.",
     "dateGap": "Os repositórios comparados têm dados de datas diferentes (até {{days}} dias de distância): cada um mostra o último registro salvo, com a data no seu card. Para comparar o mesmo momento, analise-os novamente na página de busca.",
+    "mixedPlatforms": "A comparação mistura GitHub e GitLab (nomes com o host na frente). Health Score, divergência, Code Churn e Bus Factor são medidos de outro jeito no GitLab: compare com cuidado.",
     "title": "Benchmark de Repositórios",
     "subtitle": "Compare até 10 repositórios simultaneamente e visualize a evolução de métricas",
     "searchLabel": "Adicionar repositório",
-    "searchPlaceholder": "Ex: facebook/react, microsoft/vscode...",
+    "searchPlaceholder": "Ex: facebook/react, gitlab.com/grupo/projeto...",
     "addButton": "Adicionar",
     "reposCount": "repositórios",
     "selectedRepos": "Repositórios Selecionados",
@@ -560,6 +563,7 @@
     "loading": "Carregando dados dos repositórios...",
     "loadedRepos": "Repositórios Carregados",
     "partialError": "{{count}} repositório(s) sem histórico. Faça uma análise primeiro na página de busca.",
+    "partialError_gitlab": "{{count}} repositório(s) sem histórico. Faça uma análise primeiro na página de busca. No GitLab, alguns projetos não são salvos, como os de mais de {{commitCap}} commits em 12 meses.",
     "loadingCharts": "Carregando gráficos...",
     "evolutionChart": "Evolução de",
     "comparisonChart": "Comparação de Métricas",
@@ -577,7 +581,6 @@
     "riskModerate": "Moderado",
     "riskCritical": "Crítico",
     "alerts": {
-      "invalidFormat": "Por favor, use o formato: owner/repo",
       "alreadyAdded": "Este repositório já foi adicionado",
       "maxRepos": "Máximo de {{count}} repositórios permitidos"
     },
@@ -886,7 +889,7 @@
     "tooltip_gitlab": "Rastros que o GitLab guarda: configuração de agentes versionada (inclusive .gitlab/duo, .agent/ do Google Antigravity e .pi/ do Pi), coautoria declarada em commits, MRs abertos por agentes e revisões de bots de IA, como o GitLab Duo. Não mede quanto código foi escrito por IA."
   },
   "gitlab": {
-    "notice": "Projeto do GitLab ({{host}}). A análise fica salva, com link permanente e sem os nomes das pessoas; Linha do Tempo e Benchmark ainda não existem para o GitLab, e o Ranking é só do GitHub. Contribuidores, atividade semanal, dias da semana e churn são calculados a partir dos commits dos últimos 12 meses.",
+    "notice": "Projeto do GitLab ({{host}}). A análise fica salva, com link permanente e sem os nomes das pessoas; o Ranking é só do GitHub. Contribuidores, atividade semanal, dias da semana e churn são calculados a partir dos commits dos últimos 12 meses.",
     "noticeLive": "Projeto do GitLab ({{host}}). Contribuidores, atividade semanal, dias da semana e churn são calculados a partir dos commits dos últimos 12 meses.",
     "noticeSaved": "Análise salva de um projeto do GitLab ({{host}}). Os nomes das pessoas não são gravados: elas aparecem numeradas, na ordem de commits. Contribuidores, atividade semanal, dias da semana e churn são calculados a partir dos commits dos 12 meses anteriores à análise."
   },

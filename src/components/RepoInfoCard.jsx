@@ -8,10 +8,9 @@ import { exportJson } from '../utils/exportJson.js';
 import { exportToCsv } from '../utils/csvExporter.js';
 import { showToast } from '../hooks/useToast.js';
 import { intlLocale } from '../i18n.js';
-import { parseSafeRepoName } from '../utils/repoName.js';
 import { repoAgeText } from '../utils/repoAge.js';
 import { GuideLink } from './GuideLink.jsx';
-import { repoFileSlug } from '../utils/repoRef.js';
+import { repoFileSlug, repoListName, savedRowRef } from '../utils/repoRef.js';
 import { notSavedKey } from '../utils/shareStatus.js';
 
 export function RepoInfoCard({ data, onShareSuccess, isSnapshot = false }) {
@@ -23,11 +22,10 @@ export function RepoInfoCard({ data, onShareSuccess, isSnapshot = false }) {
   const [isExportingPdf, setIsExportingPdf] = useState(false);
   if (!data) return null;
 
-  // History (Timeline) is GitHub-only: a GitLab "foo/bar" would open GitHub foo/bar's history.
-  const isGithub = !data.provider || data.provider === 'github';
   // Private repositories are never saved, so they have no history either.
-  const timelineRoute = isGithub && !data.private ? parseSafeRepoName(data.fullName) : null;
-  const isTimelineRouteSafe = timelineRoute !== null;
+  // savedRowRef: the name may come from a saved report, so it is checked before it becomes a route.
+  const platform = { provider: data.provider ?? 'github', host: data.host ?? 'github.com' };
+  const timelineRef = data.private ? null : savedRowRef({ repo_name: data.fullName, ...platform });
 
   const handleDownloadPDF = async () => {
     setIsExportingPdf(true);
@@ -105,15 +103,10 @@ export function RepoInfoCard({ data, onShareSuccess, isSnapshot = false }) {
   };
 
   const handleViewTimeline = () => {
-    if (!isTimelineRouteSafe) {
-      console.error('Bloqueado: fullName não bate o padrão seguro de owner/repo do GitHub:', data.fullName);
-      showToast(t('errors.invalidRepoName'), 'error');
-      return;
-    }
     // The name typed in the search (facebook/react) carries the history saved
     // before the rename; the Timeline route uses the canonical name.
-    const alias = parseSafeRepoName(data.searchedName);
-    navigate(`/timeline/${timelineRoute[0]}/${timelineRoute[1]}${alias ? `?alias=${alias.join('/')}` : ''}`);
+    const alias = savedRowRef({ repo_name: data.searchedName, ...platform });
+    navigate(`/timeline/${repoListName(timelineRef)}${alias ? `?alias=${alias.path}` : ''}`);
   };
 
   return (
@@ -144,7 +137,7 @@ export function RepoInfoCard({ data, onShareSuccess, isSnapshot = false }) {
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          {isTimelineRouteSafe && (
+          {timelineRef && (
             <button
               onClick={handleViewTimeline}
               className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg border border-indigo-600 hover:border-indigo-700 focus:ring-4 focus:ring-indigo-300 transition-colors"

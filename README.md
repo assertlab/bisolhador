@@ -15,8 +15,8 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 - **📖 Como interpretar**: definição, limitações e referência às métricas CHAOSS de cada indicador
 - **🎓 Modo Turma**: compare os repositórios das equipes de uma turma no período da disciplina, do GitHub e do GitLab na mesma tabela (privados e, no GitLab, internos também, com o token de quem usa, sem salvar nada); importa uma organização do GitHub ou um grupo do GitLab com subgrupos; exportação CSV e relatório PDF
 - **🤖 IA no Processo**: rastros de IA que a plataforma guarda (configuração de agentes versionada, coautoria declarada em commits, PRs abertos por agentes, revisões de bots de IA), com cruzamento entre as fontes e o selo "Uso responsável de IA"; tudo é limite inferior (sem rastro não quer dizer sem IA). Reconhece também Google Antigravity (`.agent/`), Pi (`.pi/`) e GitLab Duo (`.gitlab/duo/` e a revisão nos MRs). No GitLab, a origem template não é verificada, e commits de agentes do GitLab Duo (contas de serviço) ainda não são reconhecidos.
-- **📊 Benchmark Multi-Repo**: Compare a evolução de até 10 repositórios lado a lado com gráficos comparativos, filtros temporais (7d, 30d, 60d, 90d, todo histórico) e tabela de métricas detalhada _(só GitHub, por enquanto)_
-- **📈 Time Machine (Histórico de Evolução)**: Visualize a evolução temporal de qualquer repositório através de gráficos interativos com filtros de período (7d, 30d, 60d, 90d, todo histórico). Acompanhe o crescimento de Stars, Forks e Watchers ao longo do tempo com dados baseados em snapshots históricos _(só GitHub, por enquanto)_
+- **📊 Benchmark Multi-Repo**: Compare a evolução de até 10 repositórios lado a lado com gráficos comparativos, filtros temporais (7d, 30d, 60d, 90d, todo histórico) e tabela de métricas detalhada _(GitHub e projetos públicos do GitLab)_
+- **📈 Time Machine (Histórico de Evolução)**: Visualize a evolução temporal de qualquer repositório através de gráficos interativos com filtros de período (7d, 30d, 60d, 90d, todo histórico). Acompanhe o crescimento de Stars, Forks e Watchers ao longo do tempo com dados baseados em snapshots históricos _(GitHub e projetos públicos do GitLab)_
 - **🔗 Compartilhamento e Histórico**: Gere links permanentes (Snapshots) para suas análises. Ideal para avaliações de disciplinas, provas ou code reviews. O link congela o estado do repositório no momento da busca, com data/hora da coleta sempre visível _(no GitLab, só projetos públicos, sem os nomes das pessoas)_
 - **🌍 Suporte Global a Fusos Horários**: As buscas por data respeitam automaticamente o fuso horário do navegador do usuário
 - **💾 Persistência Automática**: O histórico é salvo automaticamente ao carregar a análise, garantindo integridade dos dados _(no GitLab, só projetos públicos, sem os nomes das pessoas)_
@@ -45,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 - **O que muda no GitLab:** algumas métricas são calculadas a partir dos commits dos últimos 12 meses, a revisão usa notas e aprovações dos merge requests, e o CI usa os pipelines. Detalhes em *Como interpretar → Diferenças no GitLab* (`/guia#gitlab`).
 
 ## 🔄 Últimas Atualizações
+
+### v3.34.0 - Timeline e Benchmark com o GitLab
+- **✨ Linha do Tempo e Benchmark aceitam projetos públicos do GitLab**, inclusive em subgrupos. No Benchmark, um aviso aparece quando a comparação mistura GitHub e GitLab, porque parte dos indicadores é medida de outro jeito
 
 ### v3.33.1 - O que fica salvo
 - **📝 Nova entrada no guia:** o que é gravado de cada análise, quando nada é gravado e os limites (`/guia#saved`)

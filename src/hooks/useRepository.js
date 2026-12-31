@@ -3,6 +3,7 @@ import { getProvider } from '../services/providers/index.js';
 import { hasToken as hasTokenFor } from '../services/tokens.js';
 import { parseRepoRef, withPath, repoWebUrl, repoKey, ownerAndRepo } from '../utils/repoRef.js';
 import { rateLimitI18n, rateLimitInfo } from '../utils/rateLimit.js';
+import { INPUT_ERROR_KEYS, notFoundKey } from '../utils/repoErrors.js';
 import { analyzers } from '../utils/analyzers.js';
 import { analyzeReviewMetrics, analyzeLeadTime, pullRequestsDisabled } from '../utils/prReviewStats.js';
 import { analyzeContributors, peopleFromStats, peopleFromContributors } from '../utils/contributors.js';
@@ -94,9 +95,9 @@ function inputError(code, key, options) {
 }
 
 const INPUT_ERRORS = {
-    invalid: ['INVALID_REPO_INPUT', 'errors.repoInputInvalid'],
-    hostRequired: ['REPO_HOST_REQUIRED', 'errors.repoHostRequired'],
-    hostNotAllowed: ['REPO_HOST_NOT_ALLOWED', 'errors.repoHostNotAllowed'],
+    invalid: ['INVALID_REPO_INPUT', INPUT_ERROR_KEYS.invalid],
+    hostRequired: ['REPO_HOST_REQUIRED', INPUT_ERROR_KEYS.hostRequired],
+    hostNotAllowed: ['REPO_HOST_NOT_ALLOWED', INPUT_ERROR_KEYS.hostNotAllowed],
 };
 
 // Exported for tests (useRepository.test.js); the app goes through useRepository.
@@ -124,9 +125,7 @@ export async function fetchRepositoryData(repoName) {
             throw Object.assign(inputError('RATE_LIMITED', key, options), { rateLimit: info });
         }
         if (error.code === 'NOT_FOUND') {
-            // GitLab: with a token, the project is missing or that token can't see it; without one, it may need login
-            const key = requested.provider !== 'gitlab' ? 'errors.repoNotFound' : hasTokenFor(requested) ? 'errors.repoNotFoundGitlabToken' : 'errors.repoNotFoundGitlab';
-            throw inputError('REPO_NOT_FOUND', key, { host: requested.host });
+            throw inputError('REPO_NOT_FOUND', notFoundKey(requested), { host: requested.host });
         }
         throw error;
     });

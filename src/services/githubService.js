@@ -560,7 +560,7 @@ export const githubService = {
   },
 
   // --- Classroom mode (period-bounded; token required) ---------------------
-  // Owner/repo arrive validated (utils/repoName.parseSafeRepoName) and go only
+  // Owner/repo arrive validated (utils/repoRef.js) and go only
   // as GraphQL variables or encoded URL parts.
 
   // Repositories of an organization (or, if it isn't one, a user), for the

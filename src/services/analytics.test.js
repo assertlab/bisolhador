@@ -82,15 +82,15 @@ describe('repository history', () => {
 
   it('reads the summary RPC, once per name whatever the case', async () => {
     supabase.rpc.mockResolvedValue({ data: [{ id: 1 }], error: null });
-    expect(await analytics.getMergedHistory(['Facebook/React', 'facebook/react', 'react/react'])).toEqual([{ id: 1 }, { id: 1 }]);
+    expect(await analytics.getMergedHistory(['Facebook/React', 'facebook/react', 'react/react'], { provider: 'github', host: 'github.com' })).toEqual([{ id: 1 }, { id: 1 }]);
     expect(supabase.rpc.mock.calls).toEqual([
-      ['get_repo_history_summary', { p_repo_name: 'facebook/react' }],
-      ['get_repo_history_summary', { p_repo_name: 'react/react' }],
+      ['get_repo_history_summary', { p_repo_name: 'facebook/react', p_provider: 'github', p_host: 'github.com' }],
+      ['get_repo_history_summary', { p_repo_name: 'react/react', p_provider: 'github', p_host: 'github.com' }],
     ]);
   });
 
   it('every lookup failed → error, not "no history"', async () => {
     supabase.rpc.mockResolvedValue({ data: null, error: { message: 'canceling statement due to statement timeout' } });
-    await expect(analytics.getMergedHistory(['o/r'])).rejects.toThrow('HISTORY_UNAVAILABLE');
+    await expect(analytics.getMergedHistory(['o/r'], { provider: 'github', host: 'github.com' })).rejects.toThrow('HISTORY_UNAVAILABLE');
   });
 });

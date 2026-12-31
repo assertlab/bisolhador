@@ -2,9 +2,10 @@ import { useState, useMemo, useCallback, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Header } from '../components/Header';
 import { SettingsModal } from '../components/SettingsModal';
-import { githubService, hasGithubToken } from '../services/githubService';
-import { rateLimitI18n, rateLimitInfo } from '../utils/rateLimit.js';
-import { withExponentialBackoff } from '../utils/retry.js';
+import { GuideLink } from '../components/GuideLink';
+import { resolveBenchmarkRepo } from '../services/repoHistory.js';
+import { shortRepoName } from '../utils/repoRef.js';
+import { withPlatform } from '../lib/platformText.js';
 import { useBenchmarkRepos } from '../hooks/useBenchmarkRepos';
 import { useTimeFilter } from '../hooks/useTimeFilter';
 import { TimeRangeFilter } from '../components/TimeRangeFilter';
@@ -78,16 +79,6 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
 
     if (!repoName) return;
 
-    if (!repoName.includes('/')) {
-      showToast(t('benchmark.alerts.invalidFormat', 'Por favor, use o formato: owner/repo'), 'warning');
-      return;
-    }
-
-    if (selectedRepos.some(r => r.fullName === repoName)) {
-      showToast(t('benchmark.alerts.alreadyAdded', 'Este repositório já foi adicionado'), 'warning');
-      return;
-    }
-
     if (selectedRepos.length >= MAX_BENCHMARK_REPOS) {
       showToast(t('benchmark.alerts.maxRepos', { count: MAX_BENCHMARK_REPOS }), 'warning');
       return;
@@ -101,60 +92,19 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
       console.warn('[Benchmark] Chart.js prefetch failed (non-fatal, will retry on chart mount):', err);
     });
 
-    const [owner, repo] = repoName.split('/');
-
-    // Privacy gate: the Benchmark page has its own entry path (it reads history
-    // straight from Supabase and never calls useRepository.js), so it needs its
-    // own live check against GitHub before a private repo can ever be selected.
-    // Transient failures (rate limit, network blips) are retried with backoff;
-    // baseDelay is shortened from the util's 1000ms default to keep the worst
-    // case around ~3s instead of ~10s (isCheckingRepo below keeps the button
-    // disabled with a spinner for the duration either way).
-    // A refused token or a missing repository (codes from githubService) isn't
-    // retried (withExponentialBackoff) and gets its own message; both still refuse.
     setIsCheckingRepo(true);
-    let canonicalName = repoName;
-    try {
-      const repoInfo = await withExponentialBackoff(
-        () => githubService.fetchRepository(owner, repo),
-        3,
-        300
-      );
-      if (repoInfo?.private === true) {
-        showToast(t('errors.privateRepo'), 'error');
-        return;
-      }
-      // Snapshots are saved under the canonical name (renames: facebook/react
-      // → react/react); looking history up by the typed name finds stale rows.
-      canonicalName = repoInfo?.full_name || repoName;
-    } catch (error) {
-      // Fail closed: we can't confirm this repo is public, so we refuse to add it.
-      if (error?.code === 'RATE_LIMITED') {
-        const { key, options } = rateLimitI18n(rateLimitInfo(error, { noToken: !hasGithubToken() }));
-        showToast(t(key, options), 'error');
-        return;
-      }
-      const key = error?.code === 'TOKEN_REJECTED' ? 'errors.tokenRejected' : error?.code === 'NOT_FOUND' ? 'errors.repoNotFound' : 'errors.privacyCheckFailed';
-      showToast(t(key, { host: error?.host }), 'error');
+    const { repo, error } = await resolveBenchmarkRepo(repoName).finally(() => setIsCheckingRepo(false));
+    if (error) {
+      showToast(withPlatform(t, error.provider)(error.key, error.options), 'error');
       return;
-    } finally {
-      setIsCheckingRepo(false);
     }
 
-    if (selectedRepos.some(r => r.fullName.toLowerCase() === canonicalName.toLowerCase())) {
+    if (selectedRepos.some(r => r.fullName.toLowerCase() === repo.fullName.toLowerCase())) {
       showToast(t('benchmark.alerts.alreadyAdded', 'Este repositório já foi adicionado'), 'warning');
       return;
     }
 
-    const [canonicalOwner, canonicalRepo] = canonicalName.split('/');
-    const newRepo = {
-      fullName: canonicalName,
-      // Rows saved before the rename are under the typed name (facebook/react)
-      aliases: canonicalName.toLowerCase() === `${owner}/${repo}`.toLowerCase() ? [] : [`${owner}/${repo}`],
-      owner: canonicalOwner,
-      repo: canonicalRepo,
-      color: generateColor(selectedRepos.length)
-    };
+    const newRepo = { ...repo, color: generateColor(selectedRepos.length) };
 
     setSelectedRepos([...selectedRepos, newRepo]);
     setSearchInput('');
@@ -203,7 +153,7 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
         {hasErrors && errorCount > 0 && (
           <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 text-yellow-700 dark:text-yellow-400 px-4 py-3 rounded-md">
             <p className="text-sm">
-              ⚠️ {t('benchmark.partialError', `${errorCount} repositório(s) sem histórico. Faça uma análise primeiro na página de busca.`)}
+              ⚠️ {withPlatform(t, selectedRepos.some((r) => r.ref.provider === 'gitlab') ? 'gitlab' : 'github')('benchmark.partialError', { count: errorCount })}
             </p>
           </div>
         )}
@@ -248,6 +198,13 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
               </div>
             )}
 
+            {/* Same indicator, other method: say so before the numbers are compared */}
+            {new Set(successfulRepos.map((r) => r.provider)).size > 1 && (
+              <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 px-4 py-3 rounded-md text-sm">
+                {t('benchmark.mixedPlatforms')} <GuideLink id="gitlab" />
+              </div>
+            )}
+
             {/* Repository Preview Cards */}
             {successfulRepos.length > 0 && (
               <div>
@@ -261,12 +218,12 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
                       className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xs p-4 hover:shadow-md transition-shadow"
                     >
                       <div className="flex items-start justify-between mb-3">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
                           <span
                             className="w-3 h-3 rounded-full shrink-0"
                             style={{ backgroundColor: repo.color }}
                           ></span>
-                          <h4 className="font-semibold text-sm text-gray-900 dark:text-white truncate">
+                          <h4 className="font-semibold text-sm text-gray-900 dark:text-white min-w-0 wrap-anywhere">
                             {repo.fullName}
                           </h4>
                         </div>
@@ -382,8 +339,8 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
                                     className="w-2 h-2 rounded-full"
                                     style={{ backgroundColor: repo.color }}
                                   ></span>
-                                  <span className="text-gray-700 dark:text-slate-300 truncate max-w-[150px]">
-                                    {repo.fullName.split('/')[1]}
+                                  <span className="text-gray-700 dark:text-slate-300 truncate max-w-[200px]" title={repo.fullName}>
+                                    {shortRepoName(repo.fullName)}
                                   </span>
                                 </div>
                                 <span className="font-medium text-gray-900 dark:text-white">
