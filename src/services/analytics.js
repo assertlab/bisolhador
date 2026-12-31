@@ -1,6 +1,5 @@
 import ReactGA from "react-ga4";
 import { supabase } from "./supabase.js";
-import { withExponentialBackoff } from "../utils/retry.js";
 import { parseRepoRef } from "../utils/repoRef.js";
 import { hasToken } from "./tokens.js";
 
@@ -80,6 +79,8 @@ const analytics = {
     try {
       const rpcPayload = {
         p_repo_name: data.name,
+        p_provider: data.provider ?? "github",
+        p_host: data.host ?? "github.com",
         p_owner_type: data.ownerType,
         p_language: data.language || null,
         p_stars: parseInt(data.stars) || 0,
@@ -129,42 +130,6 @@ const analytics = {
     }
   },
 
-  trackSearch(data) {
-    ReactGA.event({
-      category: "Search",
-      action: "Analyze Repo",
-      label: data.name,
-    });
-
-    // Send to Supabase if available (fire and forget with retry to not block UI)
-    if (
-      import.meta.env.VITE_SUPABASE_URL &&
-      import.meta.env.VITE_SUPABASE_ANON_KEY
-    ) {
-      const rpcPayload = {
-        p_repo_name: data.name,
-        p_owner_type: data.ownerType,
-        p_language: data.language || null,
-        p_stars: parseInt(data.stars) || 0,
-        p_forks: parseInt(data.forks) || 0,
-        p_issues: parseInt(data.issues) || 0,
-        p_subscribers: parseInt(data.subscribers) || 0,
-        p_health_score: parseFloat(data.healthScore) || 0,
-        p_last_push_at: data.lastPush || null,
-      };
-
-      withExponentialBackoff(async () => {
-        const { error } = await supabase.rpc("registrar_busca", rpcPayload);
-        if (error) throw error;
-      }).catch((error) => {
-        console.warn(
-          "[Analytics] Failed to track search after retries:",
-          error.message,
-        );
-      });
-    }
-  },
-
   async getSnapshot(id) {
     if (
       !import.meta.env.VITE_SUPABASE_URL ||
@@ -188,7 +153,7 @@ const analytics = {
     }
   },
 
-  async getSnapshotByDate(repoName, dateString) {
+  async getSnapshotByDate({ path, provider, host }, dateString) {
     if (
       !import.meta.env.VITE_SUPABASE_URL ||
       !import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -201,8 +166,10 @@ const analytics = {
       // the server (supabase-migrations/buscar_snapshot_por_data.sql): the same
       // link shows the same record in any timezone. Used to send the browser's.
       const { data, error } = await supabase.rpc("buscar_snapshot_por_data", {
-        p_repo_name: repoName,
+        p_repo_name: path,
         p_date: dateString,
+        p_provider: provider,
+        p_host: host,
       });
 
       if (error) {

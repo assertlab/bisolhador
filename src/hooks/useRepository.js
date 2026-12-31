@@ -9,6 +9,7 @@ import { analyzeContributors, peopleFromStats, peopleFromContributors } from '..
 import { analyzeBranches } from '../utils/branches.js';
 import { analyzeMaturity, mergeProfileWithTree, hasIssueTemplate, treePathsOf, treeStatusOf } from '../utils/repoTree.js';
 import { buildAiProcess, parseAiRepoContext, fromRestCommit } from '../utils/aiProcess.js';
+import { toSavedReport } from '../utils/savedReport.js';
 import { statsStatus, weekdaysFromPunchCard, addDeleteRatio, closedShare, recentCommitsOf } from '../utils/activityStats.js';
 import { analyzeCiRuns, analyzeConventionalCommits, analyzeReleases, analyzeTagCadence, RELEASES_PAGE } from '../utils/projectPractices.js';
 import analytics from '../services/analytics.js';
@@ -350,7 +351,9 @@ export async function fetchRepositoryData(repoName) {
       withToken: detailed,
     };
 
-    // One report object: shown on screen and persisted as the snapshot's full_report.
+    const membersOnly = ref.provider === 'gitlab' && !isPrivate && hasToken && repoData.all_public !== true;
+
+    // Shown on screen; toSavedReport makes the persisted copy (full_report): no e-mails, no GitLab names.
     const report = {
       fullName,
       // GitHub reports from before v3.26.0 have neither: read as GitHub.
@@ -358,6 +361,7 @@ export async function fetchRepositoryData(repoName) {
       host: ref.host,
       // Analyzed with the user's token, never saved (the page shows a notice; no permalink nor Timeline)
       ...(isPrivate && { private: true }),
+      ...(membersOnly && { membersOnly: true }), // never saved either (Share says why)
       // Typed name when it differs (renamed repo): Timeline merges its history
       ...(requested.path.toLowerCase() !== fullName.toLowerCase() && { searchedName: requested.path }),
       url: repoWebUrl(ref),
@@ -425,19 +429,20 @@ export async function fetchRepositoryData(repoName) {
     const blockers = warnings.filter((w) => PERSIST_BLOCKERS.includes(w));
     // Private repositories are never persisted (privacy gate above). Kept first and unconditional.
     if (repoData.private !== false) blockers.unshift('private repository');
+    // GitLab: a public project may keep commits or MRs to its members, and the token reads them.
+    if (membersOnly) blockers.push('members-only content (or not confirmed)');
     // Fallback contributor data (all-time, no window) is a different method:
     // persisting it would mix methods in Timeline/Benchmark history.
     if (contributorAnalysis?.partial) blockers.push('contributors (partial)');
     // Health that the tree couldn't confirm (tree failed/truncated) may undercount.
     if (health.uncertain) blockers.push('healthScore (tree unconfirmed)');
     if (leadTime.reason === 'error') blockers.push('leadTime');
-    // History (Supabase) is GitHub-only until phase 4 of docs/ESTUDO_GITLAB.md:
-    // GitLab "foo/bar" would mix with GitHub "foo/bar" in every history view.
-    if (ref.provider !== 'github') blockers.push(`provider ${ref.provider}`);
     let searchId = null;
     if (blockers.length === 0) {
         searchId = await analytics.saveSearch({
             name: fullName,
+            provider: ref.provider,
+            host: ref.host,
             ownerType: repoData.owner.type,
             language: repoData.language,
             stars: repoData.stargazers_count || 0,
@@ -446,7 +451,7 @@ export async function fetchRepositoryData(repoName) {
             subscribers: repoData.subscribers_count || 0,
             lastPush: repoData.pushed_at,
             healthScore: health.score
-        }, report);
+        }, toSavedReport(report));
     } else {
         console.warn('[useRepository] Snapshot not saved, unavailable:', blockers.join(', '));
     }

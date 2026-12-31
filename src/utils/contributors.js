@@ -38,7 +38,8 @@ export function peopleFromStats(stats, { nowSeconds = Date.now() / 1000, recentW
       botsExcluded++;
       continue;
     }
-    const person = { login: entry.author.login, avatar_url: entry.author.avatar_url };
+    // key (GitLab only): the e-mail commits are grouped by; used to number people when saving, never saved
+    const person = { ...(entry.author.key && { key: entry.author.key }), login: entry.author.login, avatar_url: entry.author.avatar_url };
     allTime.push({ ...person, commits: entry.total });
     const recentCommits = (entry.weeks ?? []).filter((w) => w.w >= since).reduce((sum, w) => sum + w.c, 0);
     if (recentCommits > 0) recent.push({ ...person, commits: recentCommits });

@@ -6,13 +6,31 @@ import { normalizeSnapshotContributors } from '../utils/contributors.js';
 import { normalizeSnapshotActivity } from '../utils/activityStats.js';
 import { normalizeSnapshotPractices } from '../utils/projectPractices.js';
 import { normalizeSnapshotAiProcess } from '../utils/aiProcess.js';
+import { withCheckedLinks } from '../utils/savedReport.js';
+import { parseRepoRef, savedRowRef, repoWebUrl } from '../utils/repoRef.js';
 import { CACHE_STALE_TIME_MS } from '../constants.js';
 
 // Converte o registro do Supabase no formato que o Dashboard renderiza:
 // full_report (JSON completo) quando existe, senão um mock a partir das colunas.
-function toRepoData(snapshotResult) {
+// Exportada para os testes.
+export function toRepoData(snapshotResult) {
   const report = parseFullReport(snapshotResult.full_report, 'useSnapshot');
-  const data = report ? normalizeSnapshotAiProcess(normalizeSnapshotPractices(normalizeSnapshotActivity(normalizeSnapshotContributors(normalizeSnapshotProcessMetrics(report))))) : createMockRepoData(snapshotResult);
+  let data = report ? normalizeSnapshotAiProcess(normalizeSnapshotPractices(normalizeSnapshotActivity(normalizeSnapshotContributors(normalizeSnapshotProcessMetrics(report))))) : createMockRepoData(snapshotResult);
+
+  // As colunas dizem de onde é o projeto, não o relatório. GitLab: só instâncias aceitas por este
+  // build, e o link vem do par conferido (a página não aponta para um host qualquer gravado no banco).
+  if (snapshotResult.provider === 'gitlab') {
+    const ref = savedRowRef(snapshotResult);
+    if (!ref) throw new Error(`Snapshot de um projeto fora das instâncias aceitas: ${snapshotResult.host}`);
+    Object.assign(data, { provider: ref.provider, host: ref.host, fullName: ref.path, url: repoWebUrl(ref) });
+  } else {
+    const github = { provider: 'github', host: 'github.com' };
+    const ref = savedRowRef({ ...snapshotResult, ...github });
+    // Sem nome válido não há link
+    Object.assign(data, github, { fullName: ref?.path ?? data.fullName, url: ref ? repoWebUrl(ref) : null });
+  }
+
+  data = withCheckedLinks(data, data.host);
 
   if (typeof data === 'object') {
     data.analysisDate = snapshotResult.created_at || new Date().toISOString();
@@ -22,9 +40,12 @@ function toRepoData(snapshotResult) {
 }
 
 async function fetchSnapshot({ id, repo, date }) {
+  // ?repo= aceita as mesmas formas da busca: owner/repo (GitHub) ou host/grupo/projeto (GitLab)
+  const { ref } = id ? {} : parseRepoRef(repo);
+  if (!id && !ref) throw new Error(`Repositório inválido: ${repo}`);
   const snapshotResult = id
     ? await analytics.getSnapshot(Number(id))
-    : await analytics.getSnapshotByDate(repo, date);
+    : await analytics.getSnapshotByDate(ref, date);
 
   // Lança em vez de retornar null: o TanStack cachearia null como sucesso
   // (com staleTime Infinity para ?id=), e uma falha momentânea do Supabase

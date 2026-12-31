@@ -33,12 +33,18 @@ const authorOf = (user) => (user ? { login: user.username, __typename: isGitlabB
  * Watchers don't exist on GitLab (null, shown as N/A); GitLab has no primary
  * language field (null).
  */
+// Features whose content a report may hold. "private" = only project members, even in a public project.
+const FEATURE_LEVELS = ['repository', 'merge_requests', 'issues', 'builds', 'releases'].map((f) => `${f}_access_level`);
+
 export function toRepoData(project, flags = null) {
   const visibility = project.visibility ?? flags?.visibility?.toLowerCase() ?? null;
   return {
     full_name: project.path_with_namespace,
     private: visibility === null ? null : visibility !== 'public',
     visibility,
+    // Everything the report reads is open to anyone. false when a feature is members-only or its
+    // level wasn't reported; matters only with a token (without one, only public data comes back).
+    all_public: visibility === 'public' && FEATURE_LEVELS.every((k) => ['enabled', 'disabled'].includes(project[k])),
     default_branch: project.default_branch ?? null,
     description: project.description ?? null,
     language: null,
@@ -190,7 +196,7 @@ export function contributorStats(commits, { nowMs = Date.now(), weeks = 52 } = {
     let p = people.get(key);
     if (!p) {
       const bot = isGitlabBot({ name: c.author_name, email: c.author_email });
-      p = { author: { login: c.author_name || c.author_email, avatar_url: null, type: bot ? 'Bot' : 'User' }, total: 0, counts: new Array(weeks).fill(0) };
+      p = { author: { key, login: c.author_name || c.author_email, avatar_url: null, type: bot ? 'Bot' : 'User' }, total: 0, counts: new Array(weeks).fill(0) };
       people.set(key, p);
     }
     p.total++;
