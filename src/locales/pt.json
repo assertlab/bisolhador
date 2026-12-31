@@ -371,7 +371,15 @@
     "weekdays": {
       "title": "Commits por Dia da Semana",
       "tooltip": "Distribuição de todos os commits do histórico (sem merges) pelos dias da semana, no fuso de quem fez cada commit (estatística punch card do GitHub). Inclui commits de bots: a API não permite separá-los.",
-      "days": ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"],
+      "days": [
+        "Domingo",
+        "Segunda",
+        "Terça",
+        "Quarta",
+        "Quinta",
+        "Sexta",
+        "Sábado"
+      ],
       "tooltipLabel": "{{day}}: {{count}} commits",
       "scope": "Todo o histórico · {{n}} commits (sem merges) · no horário de quem fez cada commit.",
       "scopeCapped": "Os {{n}} commits que o GitHub considera (limite da estatística; não é o histórico completo) · sem merges · no horário de quem fez cada commit.",
@@ -470,7 +478,10 @@
     "usage": {
       "title": "Como usar",
       "intro": "Digite o repositório e clique em \"Buscar\" (ou pressione Enter):",
-      "addresses": ["GitHub: owner/repo, ou cole a URL (https://github.com/owner/repo)", "GitLab: escreva o host antes do caminho, como {{example}}, ou cole a URL do projeto"],
+      "addresses": [
+        "GitHub: owner/repo, ou cole a URL (https://github.com/owner/repo)",
+        "GitLab: escreva o host antes do caminho, como {{example}}, ou cole a URL do projeto"
+      ],
       "outro": "Aguarde a análise e explore as métricas e os gráficos"
     },
     "button": {
@@ -478,7 +489,7 @@
     },
     "gitlab": {
       "title": "Projetos do GitLab",
-      "text": "No Dashboard, projetos públicos do GitLab são analisados sem token, e internos e privados com o token da instância. A análise do GitLab não é gravada (não há link permanente, Linha do Tempo, Benchmark nem Ranking). Algumas métricas são calculadas de outro jeito no GitLab: veja \"Diferenças no GitLab\" em Como interpretar."
+      "text": "No Dashboard, projetos públicos do GitLab são analisados sem token, e internos e privados com o token da instância. A análise de um projeto público fica salva, com link permanente e sem os nomes das pessoas; internos e privados nunca são gravados. Linha do Tempo e Benchmark ainda não existem para o GitLab, e o Ranking é só do GitHub. Algumas métricas são calculadas de outro jeito no GitLab: veja \"Diferenças no GitLab\" em Como interpretar."
     },
     "classroom": {
       "title": "Modo Turma",
@@ -588,14 +599,18 @@
     "notSavedContributors": "O GitHub ainda não entregou as estatísticas completas de contribuidores (é comum logo depois de um push), por isso esta análise não foi salva e não há link permanente. Recarregue a página em instantes.",
     "errorGeneral": "Erro ao gerar link de compartilhamento",
     "notSavedPrivate": "Análises de repositórios privados nunca são gravadas, por isso não há link permanente. O endereço desta página só mostra a análise para quem tiver acesso ao repositório e um token salvo.",
-    "notSavedGitlab": "Análises de projetos do GitLab ainda não são gravadas, por isso não há link permanente. Copie o endereço desta página para compartilhar a análise ao vivo."
+    "notSavedContributors_gitlab": "As estatísticas de contribuidores deste projeto não puderam ser calculadas por inteiro (mais de {{commitCap}} commits nos últimos 12 meses, ou uma falha do GitLab), por isso esta análise não foi salva e não há link permanente.",
+    "errorNotSaved_gitlab": "Este resultado não foi salvo porque alguns indicadores não puderam ser carregados (veja o aviso de dados parciais), então não há link permanente. Recarregue a página em instantes."
   },
   "snapshot": {
     "title": "Modo Histórico",
     "byDate": "Visualizando o registro mais recente até {{date}}. Estes dados são estáticos e não refletem o estado atual do GitHub.",
     "byDateRecorded": "Visualizando o registro mais recente até {{date}} (registrado em {{recordedAt}}, horário de Recife). Estes dados são estáticos e não refletem o estado atual do GitHub.",
     "byId": "Visualizando registro #{{id}}. Estes dados são estáticos e não refletem o estado atual do GitHub.",
-    "closeAlert": "Fechar alerta"
+    "closeAlert": "Fechar alerta",
+    "byDate_gitlab": "Visualizando o registro mais recente até {{date}}. Estes dados são estáticos e não refletem o estado atual do GitLab.",
+    "byDateRecorded_gitlab": "Visualizando o registro mais recente até {{date}} (registrado em {{recordedAt}}, horário de Recife). Estes dados são estáticos e não refletem o estado atual do GitLab.",
+    "byId_gitlab": "Visualizando registro #{{id}}. Estes dados são estáticos e não refletem o estado atual do GitLab."
   },
   "busFactor": {
     "sectionTitle": "Análise de Risco",
@@ -870,9 +885,14 @@
     "tooltip_gitlab": "Rastros que o GitLab guarda: configuração de agentes versionada (inclusive .gitlab/duo, .agent/ do Google Antigravity e .pi/ do Pi), coautoria declarada em commits, MRs abertos por agentes e revisões de bots de IA, como o GitLab Duo. Não mede quanto código foi escrito por IA."
   },
   "gitlab": {
-    "notice": "Projeto do GitLab ({{host}}). O histórico (link permanente, Linha do Tempo e Benchmark) ainda não existe para o GitLab: esta análise não é gravada. O Ranking é só do GitHub. Contribuidores, atividade semanal, dias da semana e churn são calculados a partir dos commits dos últimos 12 meses."
+    "notice": "Projeto do GitLab ({{host}}). A análise fica salva, com link permanente e sem os nomes das pessoas; Linha do Tempo e Benchmark ainda não existem para o GitLab, e o Ranking é só do GitHub. Contribuidores, atividade semanal, dias da semana e churn são calculados a partir dos commits dos últimos 12 meses.",
+    "noticeLive": "Projeto do GitLab ({{host}}). Contribuidores, atividade semanal, dias da semana e churn são calculados a partir dos commits dos últimos 12 meses.",
+    "noticeSaved": "Análise salva de um projeto do GitLab ({{host}}). Os nomes das pessoas não são gravados: elas aparecem numeradas, na ordem de commits. Contribuidores, atividade semanal, dias da semana e churn são calculados a partir dos commits dos 12 meses anteriores à análise."
   },
   "privateNotice": {
     "text": "Repositório privado (no GitLab, privado ou interno), analisado com o seu token. Nada desta análise é gravado no Bisolhador, e o Google Analytics fica desligado nesta página até ela ser fechada. Quem abrir este endereço só vê a análise se tiver acesso ao repositório. O PDF, o CSV e o JSON exportados contêm os dados: compartilhe só com quem já tem acesso."
+  },
+  "people": {
+    "anonymous": "Pessoa {{n}}"
   }
 }

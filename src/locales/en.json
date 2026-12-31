@@ -371,7 +371,15 @@
     "weekdays": {
       "title": "Commits by Weekday",
       "tooltip": "Distribution of all commits in the history (no merges) across weekdays, in each commit author's time zone (GitHub punch card statistic). Includes bot commits: the API can't separate them.",
-      "days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "days": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
       "tooltipLabel": "{{day}}: {{count}} commits",
       "scope": "Whole history · {{n}} commits (no merges) · in each commit author's own time zone.",
       "scopeCapped": "The {{n}} commits GitHub takes into account (the statistic's cap; not the full history) · no merges · in each commit author's own time zone.",
@@ -470,7 +478,10 @@
     "usage": {
       "title": "How to use",
       "intro": "Type the repository and click \"Search\" (or press Enter):",
-      "addresses": ["GitHub: owner/repo, or paste the URL (https://github.com/owner/repo)", "GitLab: write the host before the path, like {{example}}, or paste the project URL"],
+      "addresses": [
+        "GitHub: owner/repo, or paste the URL (https://github.com/owner/repo)",
+        "GitLab: write the host before the path, like {{example}}, or paste the project URL"
+      ],
       "outro": "Wait for the analysis and explore the metrics and charts"
     },
     "button": {
@@ -478,7 +489,7 @@
     },
     "gitlab": {
       "title": "GitLab projects",
-      "text": "On the Dashboard, public GitLab projects are analyzed without a token, and internal and private ones with the instance's token. GitLab analyses aren't saved (no permanent link, Timeline, Benchmark or Ranking). Some metrics are computed differently on GitLab: see \"Differences on GitLab\" in How to interpret."
+      "text": "On the Dashboard, public GitLab projects are analyzed without a token, and internal and private ones with the instance's token. The analysis of a public project is saved, with a permanent link and without people's names; internal and private ones are never saved. Timeline and Benchmark don't exist for GitLab yet, and the Ranking is GitHub-only. Some metrics are computed differently on GitLab: see \"Differences on GitLab\" in How to interpret."
     },
     "classroom": {
       "title": "Classroom Mode",
@@ -588,14 +599,18 @@
     "notSavedContributors": "GitHub hasn't delivered the full contributor statistics yet (common right after a push), so this analysis wasn't saved and there's no permanent link. Reload the page in a moment.",
     "errorGeneral": "Error generating share link",
     "notSavedPrivate": "Analyses of private repositories are never saved, so there is no permanent link. This page's address only shows the analysis to people with access to the repository and a saved token.",
-    "notSavedGitlab": "GitLab project analyses aren't saved yet, so there is no permanent link. Copy this page's address to share the live analysis."
+    "notSavedContributors_gitlab": "This project's contributor statistics couldn't be fully computed (more than {{commitCap}} commits in the last 12 months, or a GitLab failure), so this analysis wasn't saved and there's no permanent link.",
+    "errorNotSaved_gitlab": "This result wasn't saved because some indicators couldn't be loaded (see the partial-data warning), so there's no permanent link. Reload the page in a moment."
   },
   "snapshot": {
     "title": "Historical Mode",
     "byDate": "Viewing the most recent record up to {{date}}. This data is static and doesn't reflect GitHub's current state.",
     "byDateRecorded": "Viewing the most recent record up to {{date}} (recorded on {{recordedAt}}, Recife time). This data is static and doesn't reflect GitHub's current state.",
     "byId": "Viewing record #{{id}}. This data is static and does not reflect the current GitHub state.",
-    "closeAlert": "Close alert"
+    "closeAlert": "Close alert",
+    "byDate_gitlab": "Viewing the most recent record up to {{date}}. This data is static and doesn't reflect GitLab's current state.",
+    "byDateRecorded_gitlab": "Viewing the most recent record up to {{date}} (recorded on {{recordedAt}}, Recife time). This data is static and doesn't reflect GitLab's current state.",
+    "byId_gitlab": "Viewing record #{{id}}. This data is static and does not reflect the current GitLab state."
   },
   "busFactor": {
     "sectionTitle": "Risk Analysis",
@@ -870,9 +885,14 @@
     "tooltip_gitlab": "Traces GitLab keeps: versioned AI agent configuration (including .gitlab/duo, Google Antigravity's .agent/ and Pi's .pi/), co-authorship declared in commits, MRs opened by agents and reviews by AI bots, such as GitLab Duo. It does not measure how much code AI wrote."
   },
   "gitlab": {
-    "notice": "GitLab project ({{host}}). History (permanent link, Timeline and Benchmark) doesn't exist for GitLab yet: this analysis is not saved. The Ranking is GitHub-only. Contributors, weekly activity, weekdays and churn are computed from the commits of the last 12 months."
+    "notice": "GitLab project ({{host}}). The analysis is saved, with a permanent link and without people's names; Timeline and Benchmark don't exist for GitLab yet, and the Ranking is GitHub-only. Contributors, weekly activity, weekdays and churn are computed from the commits of the last 12 months.",
+    "noticeLive": "GitLab project ({{host}}). Contributors, weekly activity, weekdays and churn are computed from the commits of the last 12 months.",
+    "noticeSaved": "Saved analysis of a GitLab project ({{host}}). People's names aren't saved: they are numbered, in order of commits. Contributors, weekly activity, weekdays and churn are computed from the commits of the 12 months before the analysis."
   },
   "privateNotice": {
     "text": "Private repository (on GitLab, private or internal), analyzed with your token. Nothing from this analysis is saved in Bisolhador, and Google Analytics stays off on this page until it is closed. Anyone opening this address only sees the analysis if they have access to the repository. Exported PDF, CSV and JSON files contain the data: share them only with people who already have access."
+  },
+  "people": {
+    "anonymous": "Person {{n}}"
   }
 }

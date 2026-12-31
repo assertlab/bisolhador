@@ -11,6 +11,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.33.0] - 2026-12-31
+
+### ✨ Features
+
+- **Projetos públicos do GitLab são gravados** (etapa 3 da fase 4): link permanente (`/?id=`) e busca por data (`/?repo=gitlab.com/grupo/projeto&date=AAAA-MM-DD`). Internos e privados continuam sem gravar nada. Timeline e Benchmark ainda são só do GitHub, e o Ranking continua assim.
+- Projetos com mais de 1.000 commits nos últimos 12 meses não são gravados, porque os contribuidores ficam parciais; o botão Compartilhar explica.
+
+### 🔒 Privacy
+
+- **O registro salvo não leva os nomes das pessoas de projetos do GitLab**: elas aparecem numeradas ("Pessoa 1"). A análise ao vivo, os arquivos exportados dela e o Modo Turma não mudam.
+- Nas duas plataformas, o registro salvo guarda só os campos de commits e PRs que a página mostra, sem endereços de e-mail.
+- Ao abrir uma análise salva do GitLab, a plataforma, o nome e o link do projeto são conferidos contra as instâncias aceitas.
+
+### 🔧 Internal
+
+- Plataforma e host nas análises gravadas (colunas, índice e parâmetros das RPCs; SQL em `supabase-migrations/`), e a tabela e a `obter_snapshot` passam a ser versionadas.
+- Removido o `trackSearch`, que ninguém usava.
+
+---
+
 ## [3.32.0] - 2026-12-31
 
 ### ⚠️ Navegadores mínimos

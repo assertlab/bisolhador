@@ -241,18 +241,35 @@ describe('fetchRepositoryData: GitLab', () => {
     hasToken.value = false;
   });
 
-  it('a public project is analyzed with namespace "g/sub" and project "p", and never saved', async () => {
+  it('a public project is analyzed with namespace "g/sub" and project "p", and saved with its platform and host', async () => {
     mockGitlab({ detailsWithoutToken: true, fetchPullRequestReviewStats: vi.fn(async () => []), fetchBranchActivity: vi.fn(async () => ({ totalCount: 2, branches: [], capped: false })) });
     const report = await fetchRepositoryData('https://gitlab.com/g/sub/p/-/tree/main');
     expect(gitlab.fetchRepository).toHaveBeenCalledWith('g/sub', 'p');
     expect(gitlab.fetchCommits).toHaveBeenCalledWith('g/sub', 'p');
-    expect(report).toMatchObject({ fullName: 'g/sub/p', provider: 'gitlab', host: 'gitlab.com', url: 'https://gitlab.com/g/sub/p', subscribers: null, searchId: null });
+    expect(report).toMatchObject({ fullName: 'g/sub/p', provider: 'gitlab', host: 'gitlab.com', url: 'https://gitlab.com/g/sub/p', subscribers: null, searchId: 42 });
     expect(report.stats).toMatchObject({ prs: 4, merges: 3 });
-    expect(saveSearch).not.toHaveBeenCalled();
+    expect(saveSearch).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'g/sub/p', provider: 'gitlab', host: 'gitlab.com' }), expect.objectContaining({ provider: 'gitlab', host: 'gitlab.com' }));
     // No token needed for the GraphQL details on GitLab
     expect(gitlab.fetchPullRequestReviewStats).toHaveBeenCalledWith('g/sub', 'p');
     expect(gitlab.fetchBranchActivity).toHaveBeenCalled();
     expect(report.codeReview.reason).not.toBe('noToken');
+  });
+
+  it('saves no name and no e-mail, while the page keeps the names', async () => {
+    const week = Math.floor(Date.now() / 1000) - 86_400;
+    const person = (login, total) => ({ author: { login, avatar_url: null, type: 'User' }, total, weeks: [{ w: week, c: total }] });
+    mockGitlab({
+      fetchContributorStats: vi.fn(async () => [person('Ana Souza', 30), person('bia@cin.ufpe.br', 10)]),
+      fetchCommits: vi.fn(async () => [{ sha: 'a1', html_url: 'https://gitlab.com/g/sub/p/-/commit/a1', author: null, parents: [], commit: { message: 'feat: x\n\nCo-authored-by: Caio Lima <caio@cin.ufpe.br>', author: { name: 'Ana Souza', email: 'ana@cin.ufpe.br', date: '2026-12-01T00:00:00Z' } } }]),
+      fetchRecentPullRequests: vi.fn(async () => [{ number: 1, title: 'MR', html_url: 'https://gitlab.com/g/sub/p/-/merge_requests/1', state: 'open', created_at: '2026-12-01T00:00:00Z', merged_at: null, user: { login: 'asouza', type: 'User' } }]),
+    });
+    const report = await fetchRepositoryData('gitlab.com/g/sub/p');
+    expect(report.contributors.map((c) => c.login)).toEqual(['Ana Souza', 'bia@cin.ufpe.br']);
+    const saved = saveSearch.mock.calls[0][1];
+    expect(saved.contributors.map((c) => c.login)).toEqual(['person:1', 'person:2']);
+    expect(saved.busFactor.topContributor).toBe('person:1');
+    expect(saved.recentCommits[0].commit.author.name).toBe('person:1');
+    expect(JSON.stringify(saved)).not.toMatch(/Ana Souza|Caio|asouza|@/);
   });
 
   it.each(['internal', 'private'])('a %s project is analyzed as private (internal counts as private): never saved, GA off', async (visibility) => {

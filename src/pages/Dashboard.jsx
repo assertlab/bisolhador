@@ -26,6 +26,7 @@ import { GuideLink } from '../components/GuideLink.jsx';
 import { rateLimitI18n } from '../utils/rateLimit.js';
 import { intlLocale } from '../i18n.js';
 import analytics from '../services/analytics.js';
+import { nameSavedPeople } from '../utils/savedReport.js';
 
 // Lazy-loaded chart components (Code Splitting). Each also waits on
 // ensureChartSetup() so chart.js registration — now dynamically imported
@@ -79,7 +80,9 @@ export function Dashboard({ isSettingsOpen, setIsSettingsOpen }) {
   const snapshot = useSnapshot(snapshotParams);
   const { data: repoData, loading, error, errorI18n, errorRateLimit } = useRepository(isSnapshotUrl ? null : searchParams.get('q'));
   const rateLimitText = (info) => { const { key, options } = rateLimitI18n(info); return t(key, options); };
-  const displayData = isSnapshotUrl ? snapshot.data : repoData;
+  const savedData = useMemo(() => nameSavedPeople(snapshot.data, t), [snapshot.data, t]);
+  const displayData = isSnapshotUrl ? savedData : repoData;
+  const snapshotT = withPlatform(t, savedData?.provider); // "current state of GitHub/GitLab"
   const displayLoading = isSnapshotUrl ? snapshot.loading : loading;
   const displayError = isSnapshotUrl
     ? (snapshot.failed ? t('errors.snapshotUnavailable') : null)
@@ -148,12 +151,12 @@ export function Dashboard({ isSettingsOpen, setIsSettingsOpen }) {
                       {snapshotParams.date
                         ? displayData?.analysisDate
                           // Recife time, like the day boundary in buscar_snapshot_por_data
-                          ? t('snapshot.byDateRecorded', {
+                          ? snapshotT('snapshot.byDateRecorded', {
                               date: snapshotParams.date,
                               recordedAt: formatters.formatDateTime(displayData.analysisDate, intlLocale(i18n.language), SNAPSHOT_TIMEZONE),
                             })
-                          : t('snapshot.byDate', { date: snapshotParams.date })
-                        : t('snapshot.byId', { id: snapshotParams.id })
+                          : snapshotT('snapshot.byDate', { date: snapshotParams.date })
+                        : snapshotT('snapshot.byId', { id: snapshotParams.id })
                       }
                     </p>
                   </div>
@@ -215,11 +218,11 @@ export function Dashboard({ isSettingsOpen, setIsSettingsOpen }) {
             </div>
           )}
 
-          {/* GitLab: no history yet, and some charts are computed from commits */}
+          {/* GitLab: what is saved, and some charts are computed from commits */}
           {displayData?.provider === 'gitlab' && (
             <div className="w-full max-w-2xl mx-auto">
               <p role="note" className="bg-sky-50 border border-sky-200 text-sky-800 dark:bg-sky-900/20 dark:border-sky-700 dark:text-sky-200 px-4 py-3 rounded-md text-sm">
-                {t('gitlab.notice', { host: displayData.host })}{' '}
+                {t(isSnapshotUrl ? 'gitlab.noticeSaved' : displayData.searchId ? 'gitlab.notice' : 'gitlab.noticeLive', { host: displayData.host })}{' '}
                 <GuideLink id="gitlab" />
               </p>
             </div>

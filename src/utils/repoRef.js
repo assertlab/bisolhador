@@ -111,6 +111,16 @@ export function withPath(ref, path) {
 }
 
 /**
+ * A saved row's project (columns repo_name/provider/host) → ref, or null when it isn't one the app
+ * accepts. The database takes any host name, so the host is checked against this build's list.
+ */
+export function savedRowRef({ repo_name: path, provider, host }, { gitlabHosts = GITLAB_HOSTS } = {}) {
+  if (provider === 'gitlab' && !gitlabHosts.includes(host)) return null;
+  if (provider !== 'gitlab' && provider !== 'github') return null;
+  return refFromSegments(provider, host, String(path ?? '').split('/')).ref ?? null;
+}
+
+/**
  * A GitLab group as typed for the Classroom import: "<allowed host>/group[/sub…]"
  * (an https:// URL works too). → { host, path } or null. Same segment rules as projects.
  */
