@@ -382,7 +382,7 @@ Feita em 2026-11-12 (v3.27.0):
 
 ### Fase 4: histórico (fora da 1ª entrega)
 
-- Versionar antes `obter_snapshot` e o DDL de `analytics_searches`.
+- ✅ Versionar antes `obter_snapshot` e o DDL de `analytics_searches` (2026-12-31, conferidos contra a estrutura em produção).
 - Migração com `provider text default 'github'` e `host text default 'github.com'`.
 - Novas assinaturas das RPCs (DROP + CREATE, atenção ao PGRST203 de overload ambíguo) com chave `(provider, host, lower(repo_name))`.
 - Ligar `saveSearch` para o GitLab, **só para `visibility: public`** (privados e internos nunca são gravados, decisão de 2026-11-14).
@@ -407,7 +407,7 @@ Feita em 2026-11-12 (v3.27.1); `AGENTS.md`, `CHANGELOG` e o guia foram atualizad
 2. ~~**Buscar páginas em paralelo**~~ (feito na v3.29.3). Depois da 1ª página, as seguintes vão em lotes de `GITLAB_PAGE_PARALLEL` (3), na ordem das páginas e sem passar do teto. Com `x-total-pages`, só as páginas que existem; sem ele (commits e, no gitlab.com, pipelines), o lote para na primeira página incompleta e gasta no máximo 2 requisições vazias.
 3. ~~**CI da Turma sem MRs de bots e de forks**~~ (feito na v3.30.0). Os MRs dos pipelines de MR são lidos (`iids[]`, até 100 por requisição, em geral 1 por projeto), e a regra fica igual à do GitHub: saem MRs de forks, do Dependabot ou do Renovate e com outro branch de destino; agentes de código contam.
 4. **IA no Processo:** reconhecer os commits de agentes do GitLab Duo, feitos por contas de serviço. A origem template continua não verificável no GitLab.
-5. **Fase 4 (histórico):** começa por um PR que só versiona o `obter_snapshot` e o DDL de `analytics_searches` em `supabase-migrations/`, sem mudar o banco. A migração com `provider`/`host` vem depois, em PR separado, já com o Ranking restrito ao GitHub.
+5. **Fase 4 (histórico):** ~~versionar o `obter_snapshot` e o DDL de `analytics_searches`~~ (feito em 2026-12-31, em `supabase-migrations/`). A migração com `provider`/`host` vem depois, em PR separado, já com o Ranking restrito ao GitHub.
 
 ### Riscos
 
