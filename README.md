@@ -26,6 +26,7 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 - ** Monitoramento de Uso**: Rastreamento de acessos e eventos (Buscas, Exports) com Google Analytics 4
 - **🛡️ Security-First (RPC Validation)**: Implementação de RPC segura no Supabase com validação de dados
 - **🔒 Repositórios privados nunca são gravados**: o Dashboard e o Modo Turma analisam repositórios privados (e, no GitLab, internos) no navegador, com o token de quem usa, sem gravar nada no Bisolhador; o Google Analytics fica desligado nessas buscas. Link permanente, Linha do Tempo, Benchmark e Ranking são só de repositórios públicos
+- **🗂️ O que fica salvo**: o registro de cada análise pública é aberto a quem tiver o link, sem e-mails e, no GitLab, sem os nomes das pessoas (títulos de commits e MRs são salvos como foram escritos e podem citar alguém). Projetos do GitLab com mais de 1.000 commits em 12 meses, ou analisados com token e com partes restritas aos membros, não são salvos. Detalhes em *Como interpretar → O que fica salvo* (`/guia#saved`)
 - **🛡️ Fail-Safe**: Tratamento robusto de erros e rate limits
 - **♿ Acessibilidade (WCAG AA)**: Semântica de tabelas, aria-label/aria-hidden em ícones, suporte a leitores de tela
 - **⚡ Performance Otimizada**: useMemo para gráficos, code splitting e skeleton screens
@@ -44,6 +45,9 @@ Dashboard de análise de repositórios do **GitHub** e do **GitLab** (gitlab.com
 - **O que muda no GitLab:** algumas métricas são calculadas a partir dos commits dos últimos 12 meses, a revisão usa notas e aprovações dos merge requests, e o CI usa os pipelines. Detalhes em *Como interpretar → Diferenças no GitLab* (`/guia#gitlab`).
 
 ## 🔄 Últimas Atualizações
+
+### v3.33.1 - O que fica salvo
+- **📝 Nova entrada no guia:** o que é gravado de cada análise, quando nada é gravado e os limites (`/guia#saved`)
 
 ### v3.33.0 - Link permanente para projetos do GitLab
 - **✨ Análises de projetos públicos do GitLab ficam salvas**, com link permanente e busca por data. Os nomes das pessoas não são gravados: no link salvo, elas aparecem como "Pessoa 1", "Pessoa 2"

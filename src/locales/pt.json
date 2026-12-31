@@ -489,7 +489,7 @@
     },
     "gitlab": {
       "title": "Projetos do GitLab",
-      "text": "No Dashboard, projetos públicos do GitLab são analisados sem token, e internos e privados com o token da instância. A análise de um projeto público fica salva, com link permanente e sem os nomes das pessoas; internos e privados nunca são gravados. Linha do Tempo e Benchmark ainda não existem para o GitLab, e o Ranking é só do GitHub. Algumas métricas são calculadas de outro jeito no GitLab: veja \"Diferenças no GitLab\" em Como interpretar."
+      "text": "No Dashboard, projetos públicos do GitLab são analisados sem token, e internos e privados com o token da instância. A análise de um projeto público fica salva, com link permanente e sem os nomes das pessoas; internos e privados nunca são gravados. Linha do Tempo e Benchmark ainda não existem para o GitLab, e o Ranking é só do GitHub. Algumas métricas são calculadas de outro jeito no GitLab: veja \"Diferenças no GitLab\" em Como interpretar. O que fica salvo, e em que casos nada é gravado, também está lá."
     },
     "classroom": {
       "title": "Modo Turma",
