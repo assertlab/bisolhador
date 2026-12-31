@@ -120,9 +120,9 @@ export function RepoInfoCard({ data, onShareSuccess, isSnapshot = false }) {
     <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm hover:shadow-md transition-shadow p-6 animate-fade-in relative z-10">
 
       {/* Cabeçalho do Card: Nome e Descrição */}
-      <div className="mb-6 flex justify-between items-start">
-        <div className="flex-1">
-          <h2 className="text-2xl font-bold tracking-tight text-ocean mb-2 hover:underline">
+      <div className="mb-6 flex flex-col xl:flex-row xl:justify-between xl:items-start gap-4">
+        <div className="xl:flex-1 min-w-0">
+          <h2 className="text-2xl font-bold tracking-tight text-ocean mb-2 hover:underline break-words">
             <a href={data.url} target="_blank" rel="noopener noreferrer">
               {data.fullName}
             </a>
@@ -143,7 +143,7 @@ export function RepoInfoCard({ data, onShareSuccess, isSnapshot = false }) {
             </div>
           )}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {isTimelineRouteSafe && (
             <button
               onClick={handleViewTimeline}

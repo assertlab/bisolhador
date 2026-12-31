@@ -89,6 +89,9 @@ Todos os cards seguem o padrão:
 - `sm:` (640px) - Tablets
 - `md:` (768px) - Small desktops
 - `lg:` (1024px) - Large desktops
+- `xl:` (1280px) - Cartão do repositório: nome e botões lado a lado; abaixo disso, empilhados
+
+Grupos de botões usam `flex flex-wrap`: a página nunca rola para o lado no celular (o `smoke:csp` confere o Dashboard em 390px).
 
 ## 6. Interações e Estados
 
