@@ -7,6 +7,7 @@ vi.mock('react-ga4', () => ({ default: { initialize: vi.fn(), gtag: vi.fn(), sen
 vi.mock('./supabase.js', () => ({ supabase: { rpc: vi.fn() } }));
 vi.mock('./tokens.js', () => ({ hasToken: (ref) => tokens.has(ref.provider === 'github' ? 'github' : ref.host) }));
 
+import ReactGA from 'react-ga4';
 import analytics, { searchMayBePrivate } from './analytics.js';
 import { supabase } from './supabase.js';
 
@@ -69,6 +70,32 @@ describe('GA switched off for a possibly private search', () => {
     analytics.disable();
     analytics.trackPageView('/ranking');
     expect(ReactGA.send).not.toHaveBeenCalled();
+  });
+});
+
+describe('Timeline address (the name is in the path)', () => {
+  it.each([
+    ['/timeline/gitlab.com/g/sub/p', 'gitlab.com', true],
+    ['/timeline/o/r?alias=a/b', 'github', true],
+    ['/timeline/o/r', 'gitlab.com', false],
+    ['/ranking', 'github', false],
+  ])('%s with a token for %s → GA off: %s', (path, token, off) => {
+    tokens.add(token);
+    analytics.trackPageView(path);
+    expect(Boolean(flag())).toBe(off);
+  });
+
+  it('the hit carries /timeline, never the name', () => {
+    ReactGA.send.mockClear();
+    analytics.trackPageView('/timeline/o/r?alias=a/b');
+    expect(ReactGA.send).toHaveBeenCalledWith({ hitType: 'pageview', page: '/timeline', location: 'https://bisolhador.assertlab.com/timeline' });
+  });
+
+  it('opened directly: off before the first hit', () => {
+    tokens.add('gitlab.com');
+    window.location.pathname = '/timeline/gitlab.com/g/p';
+    analytics.initialize();
+    expect(flag()).toBe(true);
   });
 });
 

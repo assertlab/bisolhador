@@ -201,7 +201,7 @@ export function Benchmark({ isSettingsOpen, setIsSettingsOpen }) {
             {/* Same indicator, other method: say so before the numbers are compared */}
             {new Set(successfulRepos.map((r) => r.provider)).size > 1 && (
               <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 px-4 py-3 rounded-md text-sm">
-                {t('benchmark.mixedPlatforms')} <GuideLink id="gitlab" />
+                {t('benchmark.mixedPlatforms')} <GuideLink id="gitlab" newTab />
               </div>
             )}
 

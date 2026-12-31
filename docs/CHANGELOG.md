@@ -23,6 +23,7 @@ As duas telas leem as análises salvas (públicas, desde a v3.33.0), então um p
 ### 🐛 Fixes
 
 - **Benchmark:** se a plataforma não informar a visibilidade do repositório, ele não é adicionado. Endereço colado do GitHub também é aceito.
+- **Privacidade:** com um token salvo para a plataforma, o Google Analytics também é desligado ao abrir a Linha do Tempo, porque o endereço leva o nome do projeto; sem token, a visita é registrada só como `/timeline`.
 - **Celular:** o filtro de período não passa mais da borda na Linha do Tempo.
 
 ---

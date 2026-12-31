@@ -35,8 +35,17 @@ export function searchMayBePrivate(name) {
   return Boolean(ref && hasToken(ref));
 }
 
-/** origin + path, never the query string or hash (see initialize). */
-export const pathOnlyLocation = (path) => `${window.location.origin}${String(path).split(/[?#]/)[0]}`;
+/** The Timeline has the name in the path (/timeline/<name>): same rule, for an address typed or opened directly. */
+function disableIfPrivateTimeline(path) {
+  const name = /^\/timeline\/([^?#]+)/.exec(String(path))?.[1];
+  if (name && searchMayBePrivate(name)) disable();
+}
+
+/** The path GA gets: no query string or hash, and no repository name (/timeline/<name> → /timeline). */
+const pathForGa = (path) => String(path).split(/[?#]/)[0].replace(/^\/timeline\/.*/, '/timeline');
+
+/** origin + path (see initialize). */
+export const pathOnlyLocation = (path) => `${window.location.origin}${pathForGa(path)}`;
 
 const analytics = {
   // GA4 attaches the current URL (page_location) to every hit. With the
@@ -47,6 +56,7 @@ const analytics = {
   // site search read the real URL/links), hence disableIfClassroom.
   initialize() {
     disableIfClassroom(window.location.pathname);
+    disableIfPrivateTimeline(window.location.pathname);
     // A Dashboard link opened directly (/?q=…) that may be private: off before any hit
     if (searchMayBePrivate(new URLSearchParams(window.location.search).get("q"))) disable();
     ReactGA.initialize(import.meta.env.VITE_GA_ID, {
@@ -63,9 +73,10 @@ const analytics = {
 
   trackPageView(path) {
     if (disableIfClassroom(path)) return;
+    disableIfPrivateTimeline(path);
     const location = pathOnlyLocation(path);
     ReactGA.gtag("set", { page_location: location });
-    ReactGA.send({ hitType: "pageview", page: path, location });
+    ReactGA.send({ hitType: "pageview", page: pathForGa(path), location });
   },
 
   async saveSearch(data, fullData = null) {
